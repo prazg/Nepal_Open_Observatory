@@ -85,17 +85,6 @@ python scripts/sync_kalimati.py --dry-run
 
 ---
 
-## 1-Click GitHub Pages Deployment
-
-Live GitHub Pages site: **https://prazg.github.io/Nepal_Open_Observatory/**
-
-1. Fork or push this repository to GitHub (default branch `main`).
-2. Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Push to `main` or manually trigger **Actions → Deploy Prakriti Nepal to GitHub Pages → Run workflow**.
-4. Optionally enable **Actions → Sync Nepal Open Data Snapshots** (scheduled daily at `01:00 UTC` / `~06:45 NPT`) to refresh live weather, biodiversity, fire/hazard, and Kalimati price snapshots automatically after passing `scripts/validate.py`.
-
----
-
 ## Repository Structure
 
 ```text
