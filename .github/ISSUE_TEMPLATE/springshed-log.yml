@@ -1,0 +1,103 @@
+name: "Springshed Discharge & Water Log (Mul / Dhara)"
+description: "Log Himalayan mid-hill spring discharge, seasonal drying trends, and recharge actions following the ICIMOD 6-Step Springshed Protocol."
+title: "[Springshed] "
+labels: ["citizen-science", "springshed", "water"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Nepal Springshed Monitoring Log (मुहान तथा पानी बहाव अभिलेख)
+        Mid-hill springs (*mul*, *kuuwa*, *dhunge dhara*) supply drinking and irrigation water to millions across Nepal. Use the bucket-and-stopwatch method (volume in liters ÷ fill time in seconds × 60 = L/min).
+
+  - type: input
+    id: spring_name
+    attributes:
+      label: Local Spring Name (मुहानको नाम)
+      placeholder: "e.g., Seti Mul / Ranipauwa Dhara"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District, Municipality & Ward (जिल्ला, स्थानीय तह र वडा)
+      placeholder: "e.g., Kabhrepalanchok — Namobuddha Municipality, Ward 4"
+    validations:
+      required: true
+
+  - type: input
+    id: bs_date
+    attributes:
+      label: Measurement Date (BS & AD)
+      placeholder: "e.g., 2081-12-20 BS / 2025-04-02 AD (Pre-monsoon dry low)"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (Latitude, Longitude in WGS84)
+      description: "Inside Nepal bounding box (Lat 26.35–30.45, Lon 80.06–88.20)."
+      placeholder: "e.g., 27.5719, 85.5812"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Spring Outlet Elevation (m asl)
+      placeholder: "e.g., 1620"
+    validations:
+      required: true
+
+  - type: input
+    id: discharge_lpm
+    attributes:
+      label: Measured Discharge (Liters per Minute, L/min)
+      placeholder: "e.g., 4.2 L/min (10L bucket filled in 143 seconds)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: trend_status
+    attributes:
+      label: Multi-Year Spring Condition (मुहानको प्रवृत्ति)
+      options:
+        - "Perennial — Stable flow"
+        - "Perennial — Declining dry-season discharge"
+        - "Seasonal — Dries in Chaitra–Jestha"
+        - "Dried up completely (Extinct)"
+        - "Revived following recharge ponds / trenches"
+    validations:
+      required: true
+
+  - type: textarea
+    id: hydrogeology_notes
+    attributes:
+      label: Households Served, Land Use & Recharge Interventions
+      placeholder: "Serves 38 households. Community dug 12 contour recharge trenches and 2 recharge ponds upslope in 2080 BS."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Open-Science Data Consent
+      options:
+        - label: "I consent to releasing this springshed log under CC-BY-4.0 in Prakriti Nepal · Nepal Open Observatory."
+          required: true

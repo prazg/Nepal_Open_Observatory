@@ -1,0 +1,103 @@
+name: "Himalayan Phenology Observation (Bloom, Migration & Crops)"
+description: "Log seasonal biological timing across Nepal's elevation gradient (Lali Gurans bloom, Kaphal Pakyo arrival, crop flowering/harvest)."
+title: "[Phenology] "
+labels: ["citizen-science", "phenology"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Himalayan Phenology Observation (हिमाली ऋतुविज्ञान अवलोकन)
+        Help monitor elevation-dependent climate shifts across Nepal (60 m – 5,000 m), building on Himalayan phenology benchmarks (Shrestha et al., 2012; Ranjitkar et al., 2013).
+
+  - type: dropdown
+    id: indicator_type
+    attributes:
+      label: Phenological Indicator (ऋतुविज्ञान सूचक)
+      options:
+        - "Rhododendron arboreum (Lali Gurans / लालीगुराँस) Flowering"
+        - "Indian Cuckoo / Eurasian Cuckoo (Kaphal Pakyo / काफल पाक्यो) First Call"
+        - "Myrica esculenta (Kaphal / काफल) Ripening"
+        - "High-Hill Apple / Citrus / Mustard Flowering"
+        - "Monsoon Paddy (Ropain / रोपाइँ) Transplanting or Harvest"
+        - "Migratory Bird Arrival / Departure"
+        - "First High-Altitude Butterfly Emergence"
+        - "Other Seasonal Event"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phenophase
+    attributes:
+      label: Observed Phenophase Stage (अवस्था)
+      options:
+        - "First bud / onset"
+        - "Peak bloom / peak activity (>50%)"
+        - "Late / senescence / departure"
+        - "Anomalously early compared to local memory"
+        - "Anomalously late compared to local memory"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District & Village / Ridge Name (जिल्ला र स्थान)
+      placeholder: "e.g., Myagdi — Ghorepani / Poon Hill Ridge"
+    validations:
+      required: true
+
+  - type: input
+    id: bs_date
+    attributes:
+      label: Observation Date (Bikram Sambat BS & Gregorian AD)
+      placeholder: "e.g., 2081-11-18 BS / 2025-03-02 AD"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (Latitude, Longitude in WGS84)
+      description: "Inside Nepal bounding box (Lat 26.35–30.45, Lon 80.06–88.20)."
+      placeholder: "e.g., 28.4014, 83.6993"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Elevation (m asl) & Slope Aspect
+      placeholder: "e.g., 2874 m, South-facing slope"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context_notes
+    attributes:
+      label: Ecological & Weather Context (Winter Snow/Rain, Photo Link)
+      placeholder: "Dry winter with minimal snow; blooms appeared ~2 weeks earlier than usual in this elevation band."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Open-Science Data Consent
+      options:
+        - label: "I consent to releasing this phenology observation under CC-BY-4.0 in Prakriti Nepal · Nepal Open Observatory."
+          required: true

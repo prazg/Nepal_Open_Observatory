@@ -1,0 +1,239 @@
+{
+  "metadata": {
+    "title": "Nepal Monsoon Climatology & Major River Basin Hydrology",
+    "titleNe": "नेपाल मनसुन जलवायु र प्रमुख नदी बेसिन जलविज्ञान",
+    "baselinePeriod": "1991–2020 (DHM 2021 Revised 30-Year Normals)",
+    "source": "Department of Hydrology and Meteorology (DHM), Government of Nepal",
+    "dhmFloodHotline": "1155",
+    "dhmPortalUrl": "https://hydrology.gov.np/",
+    "methodologyNote": "Onset/withdrawal dates and gauge Warning/Danger thresholds follow official DHM Nepal records. Monthly basin rainfall profiles represent curated regional windward/mid-basin climatology illustrating Nepal's east-to-west monsoon gradient and west-to-east winter western-disturbance signal; station totals vary sharply by elevation and aspect."
+  },
+  "monsoonNormals": {
+    "normalOnsetDate": "June 13",
+    "normalOnsetDateNe": "जुन १३ (करिब जेठ ३०)",
+    "previousOnsetDate": "June 10",
+    "normalWithdrawalDate": "October 2",
+    "normalWithdrawalDateNe": "अक्टोबर २ (करिब असोज १६)",
+    "previousWithdrawalDate": "September 23",
+    "normalDurationDays": 112,
+    "previousDurationDays": 106,
+    "jjasSharePercent": 80,
+    "revisionYear": 2021,
+    "onsetRegion": "Eastern Nepal (Koshi Province)"
+  },
+  "onsetProgression": [
+    {
+      "id": "east_koshi",
+      "region": "Eastern Nepal (Koshi)",
+      "regionNe": "पूर्वी नेपाल (कोशी)",
+      "normalWindow": "June 13",
+      "bsApprox": "Jestha 30",
+      "lagDays": 0,
+      "lat": 26.85,
+      "lon": 87.65,
+      "notes": "Bay of Bengal monsoon branch first enters Ilam, Jhapa, Morang, and Taplejung."
+    },
+    {
+      "id": "central_ktm_pkr",
+      "region": "Central Nepal (Kathmandu & Pokhara)",
+      "regionNe": "मध्य नेपाल (काठमाडौं र पोखरा)",
+      "normalWindow": "June 15–17",
+      "bsApprox": "Ashadh 1–3",
+      "lagDays": 3,
+      "lat": 27.90,
+      "lon": 84.80,
+      "notes": "Advances across Bagmati and Gandaki mid-hills; intense orographic surge along southern Annapurna."
+    },
+    {
+      "id": "midwest_karnali",
+      "region": "Mid-West Nepal (Karnali)",
+      "regionNe": "मध्य-पश्चिम नेपाल (कर्णाली)",
+      "normalWindow": "June 18–20",
+      "bsApprox": "Ashadh 4–6",
+      "lagDays": 6,
+      "lat": 28.60,
+      "lon": 82.10,
+      "notes": "Spreads into Lumbini lowlands and Karnali river valleys with lower mean rainfall intensity than the east."
+    },
+    {
+      "id": "farwest_sudurpashchim",
+      "region": "Far-West Nepal (Sudurpashchim)",
+      "regionNe": "सुदूरपश्चिम नेपाल",
+      "normalWindow": "June 20–22",
+      "bsApprox": "Ashadh 6–8",
+      "lagDays": 8,
+      "lat": 29.05,
+      "lon": 80.55,
+      "notes": "Completes nationwide coverage across Doti, Dadeldhura, Kailali, and Kanchanpur within ~7–9 days of onset."
+    }
+  ],
+  "riverGauges": [
+    {
+      "id": "koshi_chatara",
+      "basin": "Koshi",
+      "basinNe": "कोशी बेसिन",
+      "river": "Saptakoshi",
+      "station": "Chatara",
+      "stationNe": "सप्तकोशी — चतरा",
+      "districts": "Sunsari / Udayapur",
+      "province": "Koshi",
+      "lat": 26.866,
+      "lon": 87.158,
+      "elevM": 115,
+      "warningLevelM": null,
+      "dangerLevelM": null,
+      "thresholdDisplay": "Datum-dependent (discharge / design flood monitored)",
+      "thresholdDisplayNe": "डेटम-आधारित (प्रवाह र डिजाइन बाढी मापन)",
+      "color": "#0f6e8c",
+      "catchmentNote": "Major outlet of 7 Himalayan tributaries (Sun Koshi, Arun, Tamor, Dudh Koshi, Tama Koshi, Indrawati, Likhu). Monitored via stage datum and discharge thresholds ahead of Koshi Barrage.",
+      "glofasNote": "Ideal GloFAS discharge benchmark for eastern Himalayan snowmelt + monsoon surge."
+    },
+    {
+      "id": "gandaki_devghat",
+      "basin": "Gandaki / Narayani",
+      "basinNe": "गण्डकी / नारायणी बेसिन",
+      "river": "Narayani",
+      "station": "Devghat",
+      "stationNe": "नारायणी — देवघाट",
+      "districts": "Chitwan / Tanahun",
+      "province": "Bagmati / Gandaki",
+      "lat": 27.747,
+      "lon": 84.421,
+      "elevM": 180,
+      "warningLevelM": 7.30,
+      "dangerLevelM": 9.00,
+      "thresholdDisplay": "Warning 7.30 m · Danger 9.00 m",
+      "thresholdDisplayNe": "सतर्कता ७.३० मि · खतरा ९.०० मि",
+      "color": "#394989",
+      "catchmentNote": "Confluence gauge for Kali Gandaki, Seti, Marsyangdi, Budhi Gandaki, and Trishuli draining central Nepal's wettest Annapurna–Manaslu slopes.",
+      "glofasNote": "Key flood early-warning control point for Bharatpur, Chitwan, and Nawalparasi plains."
+    },
+    {
+      "id": "karnali_chisapani",
+      "basin": "Karnali",
+      "basinNe": "कर्णाली बेसिन",
+      "river": "Karnali",
+      "station": "Chisapani",
+      "stationNe": "कर्णाली — चिसापानी",
+      "districts": "Kailali / Bardiya",
+      "province": "Sudurpashchim / Lumbini",
+      "lat": 28.641,
+      "lon": 81.281,
+      "elevM": 191,
+      "warningLevelM": 10.00,
+      "dangerLevelM": 10.80,
+      "thresholdDisplay": "Warning 10.00 m · Danger 10.80 m",
+      "thresholdDisplayNe": "सतर्कता १०.०० मि · खतरा १०.८० मि",
+      "color": "#1b5e43",
+      "catchmentNote": "Deep gorge exit of Nepal's longest river system; rapid stage rise gives 2–4 hours lead time to downstream Bardiya and Kailali floodplains.",
+      "glofasNote": "Strong multi-day flood wave response during active monsoon troughs over western Nepal."
+    },
+    {
+      "id": "mahakali_parigaun",
+      "basin": "Mahakali",
+      "basinNe": "महाकाली बेसिन",
+      "river": "Mahakali",
+      "station": "Parigaun",
+      "stationNe": "महाकाली — परिगाउँ",
+      "districts": "Dadeldhura / Kanchanpur",
+      "province": "Sudurpashchim",
+      "lat": 29.147,
+      "lon": 80.268,
+      "elevM": 320,
+      "warningLevelM": 6.80,
+      "dangerLevelM": 8.00,
+      "thresholdDisplay": "Warning 6.80 m · Danger 8.00 m",
+      "thresholdDisplayNe": "सतर्कता ६.८० मि · खतरा ८.०० मि",
+      "color": "#b86f09",
+      "catchmentNote": "Western transboundary river gauge protecting Kanchanpur lowlands; sensitive to late-monsoon cloudbursts and winter western disturbances.",
+      "glofasNote": "Monitors steep far-west high-gradient catchment inflows."
+    }
+  ],
+  "monthlyRainfallNormals": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "monthsBsApprox": ["Poush/Magh", "Magh/Falgun", "Falgun/Chaitra", "Chaitra/Baisakh", "Baisakh/Jestha", "Jestha/Ashadh", "Ashadh/Shrawan", "Shrawan/Bhadra", "Bhadra/Ashwin", "Ashwin/Kartik", "Kartik/Mangsir", "Mangsir/Poush"],
+    "unit": "mm",
+    "basins": [
+      {
+        "id": "koshi",
+        "name": "Koshi Basin (East)",
+        "nameNe": "कोशी बेसिन (पूर्व)",
+        "color": "#0f6e8c",
+        "annualApproxMm": 2142,
+        "monthlyMm": [14, 22, 42, 95, 210, 365, 520, 440, 315, 92, 16, 11]
+      },
+      {
+        "id": "gandaki",
+        "name": "Gandaki Basin (Central)",
+        "nameNe": "गण्डकी बेसिन (मध्य)",
+        "color": "#394989",
+        "annualApproxMm": 2288,
+        "monthlyMm": [18, 26, 44, 78, 165, 385, 595, 530, 340, 80, 14, 13]
+      },
+      {
+        "id": "karnali",
+        "name": "Karnali Basin (Mid-West)",
+        "nameNe": "कर्णाली बेसिन (मध्य-पश्चिम)",
+        "color": "#1b5e43",
+        "annualApproxMm": 1344,
+        "monthlyMm": [32, 42, 48, 45, 75, 185, 340, 325, 175, 45, 12, 20]
+      },
+      {
+        "id": "mahakali",
+        "name": "Mahakali Basin (Far-West)",
+        "nameNe": "महाकाली बेसिन (सुदूरपश्चिम)",
+        "color": "#b86f09",
+        "annualApproxMm": 1544,
+        "monthlyMm": [42, 54, 58, 42, 68, 195, 410, 390, 205, 46, 10, 24]
+      }
+    ]
+  },
+  "asar15RopaiBenchmarks": {
+    "festivalDateBs": "Ashadh 15 (असार १५ — राष्ट्रिय धान दिवस)",
+    "approxGregorian": "June 29",
+    "rainfedTargetMinMm": 250,
+    "rainfedTargetOptimalMm": 350,
+    "criticalDeficitMm": 180,
+    "window": "Cumulative May–June (Baisakh–Ashadh) rainfall",
+    "advisoryTiers": [
+      {
+        "tier": "optimal",
+        "minMm": 300,
+        "labelEn": "Optimal Ropai Readiness",
+        "labelNe": "रोपाइँका लागि उत्कृष्ट अवस्था",
+        "guidanceEn": "Bunded khet soils are saturated for timely puddling and Asar 15 transplanting of full-season paddy varieties.",
+        "guidanceNe": "असार १५ को रोपाइँका लागि खेतमा पर्याप्त चिस्यान र पानी उपलब्ध छ; नियमित धान जात रोप्न उपयुक्त।"
+      },
+      {
+        "tier": "adequate",
+        "minMm": 250,
+        "labelEn": "Target Met — Ready for Transplanting",
+        "labelNe": "लक्ष्य पूरा — रोपाइँ सुरु गर्न उपयुक्त",
+        "guidanceEn": "Within the 250–350 mm May–June rainfed benchmark. Prioritize lower bunded terraces first and maintain 3–5 cm standing water.",
+        "guidanceNe": "२५०–३५० मिमि लक्ष्य भित्र छ। तल्लो खेतबाट रोपाइँ सुरु गरी गह्रामा ३–५ सेमि पानी कायम राख्नुहोस्।"
+      },
+      {
+        "tier": "borderline",
+        "minMm": 180,
+        "labelEn": "Borderline — Staggered Transplanting",
+        "labelNe": "मध्यम — क्रमशः रोपाइँ र सिँचाइ सहयोग",
+        "guidanceEn": "Rainfed khet needs supplemental canal/pump irrigation or awaiting active monsoon pulse. Keep seedbeds moist to prevent aged seedlings.",
+        "guidanceNe": "आकाशे खेतमा थप सिँचाइ वा मनसुनको अर्को झरी कुर्नुपर्ने अवस्था। ब्याडमा चिस्यान जोगाइराख्नुहोस्।"
+      },
+      {
+        "tier": "deficit",
+        "minMm": 0,
+        "labelEn": "Delayed Monsoon Risk",
+        "labelNe": "मनसुन ढिलाइ जोखिम",
+        "guidanceEn": "Severe soil moisture deficit for rainfed khet. Prepare short-duration / drought-tolerant NARC varieties (e.g., Sukkha Dhan-3/6) or direct-seeded rice (DSR).",
+        "guidanceNe": "आकाशे खेतमा सुख्खा जोखिम। सुख्खा सहने नार्क जात (सुख्खा धान-३/६) वा छरुवा धान प्रविधि अपनाउने तयारी गर्नुहोस्।"
+      }
+    ]
+  },
+  "districtBasinMap": {
+    "Koshi": ["Taplejung", "Panchthar", "Ilam", "Jhapa", "Morang", "Sunsari", "Dhankuta", "Terhathum", "Sankhuwasabha", "Bhojpur", "Solukhumbu", "Khotang", "Okhaldhunga", "Udayapur", "Saptari", "Siraha", "Sindhuli", "Ramechhap", "Dolakha", "Sindhupalchok", "Kabhrepalanchok"],
+    "Gandaki": ["Dhanusha", "Mahottari", "Sarlahi", "Rautahat", "Bara", "Parsa", "Lalitpur", "Bhaktapur", "Kathmandu", "Nuwakot", "Rasuwa", "Dhading", "Makawanpur", "Chitawan", "Gorkha", "Lamjung", "Manang", "Kaski", "Tanahu", "Syangja", "Parbat", "Baglung", "Myagdi", "Mustang", "Nawalparasi East", "Palpa", "Nawalparasi West", "Rupandehi", "Kapilbastu", "Arghakhanchi", "Gulmi"],
+    "Karnali": ["Rukum East", "Rolpa", "Pyuthan", "Dang", "Banke", "Bardiya", "Rukum West", "Salyan", "Surkhet", "Jajarkot", "Dailekh", "Dolpa", "Jumla", "Kalikot", "Mugu", "Humla", "Bajura", "Achham", "Doti", "Kailali"],
+    "Mahakali": ["Bajhang", "Kanchanpur", "Dadeldhura", "Baitadi", "Darchula"]
+  }
+}

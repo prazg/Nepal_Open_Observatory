@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "title": "Nepal Landslide Rainfall Thresholds & High-Risk Highway Corridors",
+    "titleNe": "नेपाल पहिरो वर्षा सीमा र उच्च जोखिम राजमार्ग करिडोर",
+    "sources": [
+      "Dahal, R. K. & Hasegawa, S. (2008). Representative rainfall thresholds for landslides in the Nepal Himalaya. Geomorphology 100(3-4): 429–443. DOI: 10.1016/j.geomorph.2008.01.014",
+      "JICA / Department of Roads (DoR) Narayangadh–Mugling Road Slope Management Guidelines",
+      "DHM Nepal Extreme Rainfall Summaries (Sept 2024 & 1993) & BIPAD Portal (NDRRMA)",
+      "NASA Global Landslide Catalog (COOLR)"
+    ]
+  },
+  "thresholds": {
+    "dahalHasegawa2008": {
+      "citation": "Dahal & Hasegawa (2008), Geomorphology 100:429–443",
+      "doi": "10.1016/j.geomorph.2008.01.014",
+      "formulaText": "I = 73.90 × D^(-0.79)",
+      "alpha": 73.90,
+      "beta": -0.79,
+      "sampleSizeLandslides": 193,
+      "ruleOfThumb24hMm": 144,
+      "ruleOfThumb24hIntensity": 6.0,
+      "durationBenchmarks": [
+        { "hours": 6, "intensityMmHr": 17.93, "totalRainMm": 107.6 },
+        { "hours": 12, "intensityMmHr": 10.37, "totalRainMm": 124.5 },
+        { "hours": 24, "intensityMmHr": 6.00, "totalRainMm": 144.0 },
+        { "hours": 48, "intensityMmHr": 3.47, "totalRainMm": 166.6 },
+        { "hours": 72, "intensityMmHr": 2.52, "totalRainMm": 181.4 }
+      ]
+    },
+    "narayangadhMuglingJica": {
+      "corridor": "Narayangadh–Mugling Corridor (36 km)",
+      "ruleSummary": ">200 mm Day-2 rainfall following antecedent monsoon rainfall triggers severe rockslide / debris-flow hazard along the gorge.",
+      "day2ThresholdMm": 200
+    }
+  },
+  "highwayCorridors": [
+    {
+      "id": "bp_highway",
+      "name": "BP Highway (Dhulikhel–Nepalthok–Sindhuli)",
+      "nameNe": "बी.पी. राजमार्ग (धुलिखेल–नेपालथोक–सिन्धुली)",
+      "riskLevel": "Extreme",
+      "color": "#b8323e",
+      "lengthKm": 160,
+      "riverValley": "Roshi Khola / Sun Koshi",
+      "districts": ["Kabhrepalanchok", "Sindhuli", "Mahottari"],
+      "geology": "Steeply incised Lesser Himalaya & Siwalik-MBT boundary along the narrow Roshi Khola alluvial corridor.",
+      "keyBottlenecks": ["Nepalthok", "Chowkidanda", "Ghumawane", "Mangaltar–Roshi Khola"],
+      "recentMilestone": "Sept 26–28, 2024 extreme cloudburst & Roshi Khola flood washed out ~8.5–13 km of road at Nepalthok, Chowkidanda, and Ghumawane.",
+      "coords": [
+        [85.554, 27.622],
+        [85.660, 27.550],
+        [85.775, 27.465],
+        [85.855, 27.412],
+        [85.920, 27.255],
+        [85.895, 26.995]
+      ],
+      "hotspotMarker": { "lat": 27.412, "lon": 85.855, "label": "Nepalthok / Roshi Khola" }
+    },
+    {
+      "id": "prithvi_highway",
+      "name": "Prithvi Highway (Naubise–Mugling–Pokhara)",
+      "nameNe": "पृथ्वी राजमार्ग (नौबिसे–मुग्लिन–पोखरा)",
+      "riskLevel": "Very High",
+      "color": "#c94432",
+      "lengthKm": 174,
+      "riverValley": "Trishuli & Marsyangdi",
+      "districts": ["Kathmandu", "Dhading", "Gorkha", "Tanahu", "Kaski"],
+      "geology": "Fragile Lesser Himalaya phyllites, schists, and slates destabilized by deep road cuts and intense monsoon pore pressure.",
+      "keyBottlenecks": ["Jhyaple Khola (Nagdhunga)", "Krishnabhir", "Jogimara–Mauwa Khola", "Aanboo Khaireni"],
+      "recentMilestone": "Sept 2024 Jhyaple Khola landslide buried passenger vehicles causing 35 fatalities; Nagdhunga tunnel & widening works progressing.",
+      "coords": [
+        [85.205, 27.695],
+        [85.145, 27.720],
+        [84.825, 27.810],
+        [84.560, 27.855],
+        [84.405, 27.945],
+        [84.240, 27.990],
+        [83.985, 28.209]
+      ],
+      "hotspotMarker": { "lat": 27.705, "lon": 85.190, "label": "Jhyaple Khola" }
+    },
+    {
+      "id": "narayangadh_mugling",
+      "name": "Narayangadh–Mugling Corridor",
+      "nameNe": "नारायणगढ–मुग्लिन सडक खण्ड",
+      "riskLevel": "Extreme",
+      "color": "#9b1c26",
+      "lengthKm": 36,
+      "riverValley": "Trishuli Gorge",
+      "districts": ["Chitawan", "Tanahu"],
+      "geology": "36 km steep gorge cutting across the Main Boundary Thrust (MBT) with heavily jointed meta-sandstones and fractured phyllites.",
+      "keyBottlenecks": ["Kalikhola", "Tuin Khola", "Simaltal", "Charkilo–Panchkilo"],
+      "recentMilestone": "Chronic wet monsoon debris flows and dry-season rockfalls; JICA rule flags >200 mm Day-2 rain after antecedent rain.",
+      "coords": [
+        [84.428, 27.702],
+        [84.442, 27.752],
+        [84.482, 27.795],
+        [84.518, 27.826],
+        [84.560, 27.855]
+      ],
+      "hotspotMarker": { "lat": 27.795, "lon": 84.482, "label": "Simaltal / Kalikhola" }
+    },
+    {
+      "id": "siddhartha_highway",
+      "name": "Siddhartha Highway / Siddhababa (Butwal–Tansen–Pokhara)",
+      "nameNe": "सिद्धार्थ राजमार्ग / सिद्धबाबा (बुटवल–तानसेन–पोखरा)",
+      "riskLevel": "High (Tunnel Mitigating)",
+      "color": "#b86f09",
+      "lengthKm": 181,
+      "riverValley": "Tinau Khola Gorge",
+      "districts": ["Rupandehi", "Palpa", "Syangja", "Kaski"],
+      "geology": "Steeply dipping (70–85°) Siwalik sandstone beds interlayered with weak weathered mudstone above Tinau Khola.",
+      "keyBottlenecks": ["Siddhababa Cliff (3 km rockfall zone)", "Dobhan", "Jhumsa"],
+      "recentMilestone": "Breakthrough Milestone: 1,126 m Siddhababa Tunnel achieved main breakthrough in January 2025 to bypass the lethal rockfall zone.",
+      "coords": [
+        [83.465, 27.700],
+        [83.470, 27.742],
+        [83.545, 27.868],
+        [83.735, 27.975],
+        [83.865, 28.095],
+        [83.985, 28.209]
+      ],
+      "hotspotMarker": { "lat": 27.742, "lon": 83.470, "label": "Siddhababa Tunnel (1,126 m)" }
+    },
+    {
+      "id": "araniko_highway",
+      "name": "Araniko Highway (Kathmandu–Dolalghat–Kodari)",
+      "nameNe": "अरनिको राजमार्ग (काठमाडौं–दोलालघाट–कोदारी)",
+      "riskLevel": "Extreme",
+      "color": "#7b2cbf",
+      "lengthKm": 114,
+      "riverValley": "Bhote Koshi / Sun Koshi",
+      "districts": ["Kathmandu", "Kabhrepalanchok", "Sindhupalchok"],
+      "geology": "Active Main Central Thrust (MCT) & Bhote Koshi gorge with 2015 earthquake-fractured slopes and transboundary GLOF exposure.",
+      "keyBottlenecks": ["Jure Landslide (2014)", "Jambu–Bahrabise", "Larcha / Liping / Ghatte Khola"],
+      "recentMilestone": "Sept 2024 floods destroyed Larcha, Liping, and Ghatte Khola bridges; corridor previously severed by the 2014 Jure landslide.",
+      "coords": [
+        [85.324, 27.700],
+        [85.554, 27.622],
+        [85.706, 27.641],
+        [85.825, 27.740],
+        [85.902, 27.790],
+        [85.948, 27.955]
+      ],
+      "hotspotMarker": { "lat": 27.880, "lon": 85.925, "label": "Larcha / Kodari" }
+    },
+    {
+      "id": "karnali_highway",
+      "name": "Karnali Highway (Surkhet–Kalikot–Jumla)",
+      "nameNe": "कर्णाली राजमार्ग (सुर्खेत–कालिकोट–जुम्ला)",
+      "riskLevel": "Very High",
+      "color": "#0f6e8c",
+      "lengthKm": 233,
+      "riverValley": "Karnali & Tila Gorge",
+      "districts": ["Surkhet", "Dailekh", "Kalikot", "Jumla"],
+      "geology": "Narrow steep fractured hillslope cut along Karnali and Tila gorges in weathered Lesser Himalayan schists and quartzites.",
+      "keyBottlenecks": ["Gagan Khola", "Sunnigaad–Manma", "Nagma–Jumla"],
+      "recentMilestone": "Chronic monsoon slope failures and rockfalls cause recurring multi-day isolation of Kalikot and Jumla high-hill supply lines.",
+      "coords": [
+        [81.617, 28.600],
+        [81.610, 28.840],
+        [81.575, 29.020],
+        [81.620, 29.150],
+        [81.895, 29.180],
+        [82.193, 29.274]
+      ],
+      "hotspotMarker": { "lat": 29.150, "lon": 81.620, "label": "Kalikot / Manma" }
+    }
+  ],
+  "stormBenchmarks": [
+    {
+      "id": "ktm_tia_2024",
+      "name": "Kathmandu TIA (Sept 2024)",
+      "shortLabel": "KTM TIA '24",
+      "date": "2024-09-28",
+      "district": "Kathmandu",
+      "rainMm": 239.7,
+      "durationHours": 24,
+      "note": "Broke 54-year station record (previous 177 mm in 2002); widespread Bagmati/Hanumante/Nakkhu flooding."
+    },
+    {
+      "id": "chapagaun_2024",
+      "name": "Chapagaun, Lalitpur (Sept 2024)",
+      "shortLabel": "Chapagaun '24",
+      "date": "2024-09-28",
+      "district": "Lalitpur",
+      "rainMm": 323.0,
+      "durationHours": 24,
+      "note": "Southern Kathmandu Valley cloudburst causing devastating Godawari, Lele, and Nakkhu debris flows."
+    },
+    {
+      "id": "daman_2024",
+      "name": "Daman, Makwanpur (Sept 2024)",
+      "shortLabel": "Daman '24",
+      "date": "2024-09-28",
+      "district": "Makawanpur",
+      "rainMm": 410.0,
+      "durationHours": 24,
+      "note": "Extreme Mahabharat Range deluge driving severe Roshi Khola washouts and Kulekhani inflows."
+    },
+    {
+      "id": "mugling_48h",
+      "name": "Narayangadh–Mugling 48h Benchmark",
+      "shortLabel": "Mugling 48h",
+      "date": "Monsoon Extreme Benchmark",
+      "district": "Chitawan",
+      "rainMm": 265.0,
+      "durationHours": 48,
+      "note": "Multi-day gorge storm exceeding Dahal–Hasegawa 48h threshold (~167 mm) and approaching JICA Day-2 alert."
+    },
+    {
+      "id": "tistung_1993",
+      "name": "1993 Kulekhani–Tistung Cloudburst",
+      "shortLabel": "Tistung '93",
+      "date": "1993-07-20",
+      "district": "Makawanpur",
+      "rainMm": 540.0,
+      "durationHours": 24,
+      "note": "Historic Nepal extreme cloudburst benchmark (540 mm/24h at Tistung), devastating Kulekhani and Bagmati plains."
+    },
+    {
+      "id": "mild_rain_safe",
+      "name": "Mild Monsoon Rain (Safe Benchmark)",
+      "shortLabel": "Mild Rain",
+      "date": "Reference",
+      "district": "All Mid-Hills",
+      "rainMm": 65.0,
+      "durationHours": 24,
+      "note": "Routine moderate monsoon shower (2.7 mm/hr over 24h) — safely below the 144 mm/24h Dahal–Hasegawa exceedance line."
+    }
+  ]
+}

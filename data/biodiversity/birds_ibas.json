@@ -1,0 +1,559 @@
+{
+  "metadata": {
+    "title": "Birds of Nepal, Priority IBAs & Acoustic Ecology",
+    "titleNe": "नेपालका चराहरू, महत्वपूर्ण पक्षी क्षेत्र (IBAs) र ध्वनि पारिस्थितिकी",
+    "officialSpeciesCount": 892,
+    "workingTotalRange": "886–899+",
+    "ibaCount": 42,
+    "ramsarCount": 10,
+    "gbifAvesTaxonKey": 212,
+    "iNatAvesTaxonId": 3,
+    "xenoCanto": {
+      "apiEndpoint": "https://xeno-canto.org/api/3/recordings",
+      "webBase": "https://xeno-canto.org/explore?query=",
+      "authNote": "Xeno-canto API v3 requires a free personal API key; individual recordings carry Creative Commons licenses (check per recording). Web search links open directly without a key."
+    },
+    "license": "CC-BY-4.0",
+    "sources": [
+      "Bird Conservation Nepal (BCN) & DNPWC — Official Checklist of Birds of Nepal (892 official spp.; 886–899+ working total).",
+      "BirdLife International DataZone — 42 Important Bird & Biodiversity Areas (IBAs) of Nepal.",
+      "Ramsar Convention Secretariat — 10 Ramsar Wetlands of International Importance in Nepal.",
+      "Government of Nepal — National Parks and Wildlife Conservation (NPWC) Act 1973 (2029 BS), Schedule 1 (9 strictly protected birds).",
+      "GBIF Backbone Taxonomy (Aves taxonKey=212), iNaturalist (taxon_id=3), and Xeno-canto Foundation (API v3)."
+    ]
+  },
+  "npwcProtectedBirds": [
+    {
+      "id": "lophophorus-impejanus",
+      "common": "Himalayan Monal",
+      "scientific": "Lophophorus impejanus",
+      "nepali": "डाँफे (Danphe — National Bird)",
+      "iucn": "LC",
+      "cites": "Appendix I",
+      "habitat": "Subalpine rhododendron & birch forests, alpine meadows (2,100–4,500 m)"
+    },
+    {
+      "id": "tragopan-satyra",
+      "common": "Satyr Tragopan",
+      "scientific": "Tragopan satyra",
+      "nepali": "मुनाल (Munal)",
+      "iucn": "NT",
+      "cites": "Appendix III (Nepal)",
+      "habitat": "Moist temperate oak, rhododendron & ringal bamboo forests (1,800–4,200 m)"
+    },
+    {
+      "id": "catreus-wallichii",
+      "common": "Cheer Pheasant",
+      "scientific": "Catreus wallichii",
+      "nepali": "चिर (Chir)",
+      "iucn": "VU",
+      "cites": "Appendix I",
+      "habitat": "Steep open grassy slopes, scrub & crags in western/central hills (1,400–3,000 m)"
+    },
+    {
+      "id": "antigone-antigone",
+      "common": "Sarus Crane",
+      "scientific": "Antigone antigone",
+      "nepali": "सारस (Saras)",
+      "iucn": "VU",
+      "cites": "Appendix II",
+      "habitat": "Western & central Terai marshes, Lumbini–Kapilvastu–Rupandehi wet paddies (60–300 m)"
+    },
+    {
+      "id": "houbaropsis-bengalensis",
+      "common": "Bengal Florican",
+      "scientific": "Houbaropsis bengalensis",
+      "nepali": "खरमजुर (Khar Majur)",
+      "iucn": "CR",
+      "cites": "Appendix I",
+      "habitat": "Alluvial Terai tall grasslands (<100 individuals left in Nepal: Koshi, Chitwan, Bardiya, Shuklaphanta)"
+    },
+    {
+      "id": "sypheotides-indicus",
+      "common": "Lesser Florican",
+      "scientific": "Sypheotides indicus",
+      "nepali": "सानो खरमजुर (Sano Khar Majur)",
+      "iucn": "CR",
+      "cites": "Appendix II",
+      "habitat": "Rare monsoon visitor to western & central Terai grasslands (Shuklaphanta, Chitwan, Koshi)"
+    },
+    {
+      "id": "buceros-bicornis",
+      "common": "Great Hornbill",
+      "scientific": "Buceros bicornis",
+      "nepali": "राजधनेश (Raj Dhanesh)",
+      "iucn": "VU",
+      "cites": "Appendix I",
+      "habitat": "Old-growth lowland Sal & riverine fruiting fig forests (100–1,000 m)"
+    },
+    {
+      "id": "ciconia-nigra",
+      "common": "Black Stork",
+      "scientific": "Ciconia nigra",
+      "nepali": "कालो स्टर्क / कालो गरुड (Kalo Stork)",
+      "iucn": "LC",
+      "cites": "Appendix II",
+      "habitat": "Winter visitor & passage migrant along quiet Terai and mid-hill rivers"
+    },
+    {
+      "id": "ciconia-ciconia",
+      "common": "White Stork",
+      "scientific": "Ciconia ciconia",
+      "nepali": "सेतो स्टर्क / सेतो गरुड (Seto Stork)",
+      "iucn": "LC",
+      "cites": "Not listed",
+      "habitat": "Rare winter visitor & passage migrant to open Terai wetlands and marshes"
+    }
+  ],
+  "priorityIbas": [
+    {
+      "code": "NP012",
+      "name": "Koshi Tappu Wildlife Reserve",
+      "nepali": "कोशी टप्पु वन्यजन्तु आरक्ष",
+      "lat": 26.650,
+      "lon": 87.000,
+      "areaHa": 17600,
+      "elevRange": "75–81 m",
+      "ramsar": true,
+      "ramsarBadge": "Ramsar #1 (1987)",
+      "speciesCount": "480–500+",
+      "districts": ["Sunsari", "Saptari", "Udayapur"],
+      "province": "Koshi / Madhesh",
+      "triggerSpecies": ["Bengal Florican", "Swamp Francolin", "Lesser Adjutant", "Baer's Pochard", "Greater Spotted Eagle"],
+      "highlight": "Nepal's first Ramsar site (1987) and premier eastern alluvial floodplain wetland for migratory waterfowl and threatened grassland specialists."
+    },
+    {
+      "code": "NP004",
+      "name": "Chitwan National Park",
+      "nepali": "चितवन राष्ट्रिय निकुञ्ज",
+      "lat": 27.530,
+      "lon": 84.450,
+      "areaHa": 95263,
+      "elevRange": "100–815 m",
+      "ramsar": true,
+      "ramsarBadge": "UNESCO WHS · Beeshazari Ramsar",
+      "speciesCount": "~544",
+      "districts": ["Chitawan", "Nawalparasi East", "Parsa", "Makawanpur"],
+      "province": "Bagmati / Gandaki / Madhesh",
+      "triggerSpecies": ["Bengal Florican", "Great Hornbill", "Slender-billed Babbler", "Grey-crowned Prinia", "Lesser Adjutant"],
+      "highlight": "Highest recorded avian richness of any Nepali protected area (~544 spp.), integrating alluvial floodplains, Sal forests, and the Beeshazari Ramsar lake complex."
+    },
+    {
+      "code": "NP019",
+      "name": "Phulchoki Mountain Forest",
+      "nepali": "फुलचोकी पहाडी वन",
+      "lat": 27.571,
+      "lon": 85.405,
+      "areaHa": 5050,
+      "elevRange": "1,400–2,800 m",
+      "ramsar": false,
+      "ramsarBadge": "Mid-Hill Oak Cloud Forest IBA",
+      "speciesCount": "~300",
+      "districts": ["Lalitpur", "Kabhrepalanchok"],
+      "province": "Bagmati",
+      "triggerSpecies": ["Spiny Babbler", "Himalayan Cutia", "Red-headed Laughingthrush", "Wood Snipe"],
+      "highlight": "Highest peak rimming the Kathmandu Valley; famous stronghold for Nepal's sole strict endemic bird (Spiny Babbler) and Kaiser-i-Hind butterflies."
+    },
+    {
+      "code": "NP024",
+      "name": "Shivapuri-Nagarjun National Park",
+      "nepali": "शिवपुरी-नागार्जुन राष्ट्रिय निकुञ्ज",
+      "lat": 27.812,
+      "lon": 85.385,
+      "areaHa": 15900,
+      "elevRange": "1,366–2,732 m",
+      "ramsar": false,
+      "ramsarBadge": "Watershed National Park IBA",
+      "speciesCount": "~318",
+      "districts": ["Kathmandu", "Nuwakot", "Sindhupalchok", "Dhading"],
+      "province": "Bagmati",
+      "triggerSpecies": ["Spiny Babbler", "Yellow-rumped Honeyguide", "Hoary-throated Barwing", "Kalij Pheasant"],
+      "highlight": "Northern forested rim protecting Kathmandu's drinking watershed and accessible oak-rhododendron mid-hill avifauna."
+    },
+    {
+      "code": "NP009",
+      "name": "Jagadishpur Reservoir",
+      "nepali": "जगदीशपुर ताल",
+      "lat": 27.583,
+      "lon": 83.083,
+      "areaHa": 225,
+      "elevRange": "197–225 m",
+      "ramsar": true,
+      "ramsarBadge": "Ramsar Wetland (2003) · Bird Sanctuary",
+      "speciesCount": "~168",
+      "districts": ["Kapilbastu"],
+      "province": "Lumbini",
+      "triggerSpecies": ["Sarus Crane (nearby wetlands)", "Ferruginous Duck", "Lesser Adjutant", "Cotton Pygmy-goose"],
+      "highlight": "Largest constructed wetland reservoir in Nepal, declared Lumbini Province's Bird Sanctuary and winter refuge for tens of thousands of waterbirds."
+    },
+    {
+      "code": "NP021",
+      "name": "Rara National Park",
+      "nepali": "रारा राष्ट्रिय निकुञ्ज",
+      "lat": 29.529,
+      "lon": 82.093,
+      "areaHa": 10600,
+      "elevRange": "1,800–4,039 m",
+      "ramsar": true,
+      "ramsarBadge": "High-Altitude Ramsar Lake (2007)",
+      "speciesCount": "~296",
+      "districts": ["Mugu", "Jumla"],
+      "province": "Karnali",
+      "triggerSpecies": ["Himalayan Monal", "Cheer Pheasant", "Red-crested Pochard", "Black-necked Grebe"],
+      "highlight": "Surrounds Nepal's deepest and largest alpine lake (2,990 m), serving as an essential staging lake for trans-Himalayan waterbirds and western Himalayan pheasants."
+    },
+    {
+      "code": "NP001",
+      "name": "Annapurna Conservation Area",
+      "nepali": "अन्नपूर्ण संरक्षण क्षेत्र",
+      "lat": 28.596,
+      "lon": 83.820,
+      "areaHa": 762900,
+      "elevRange": "790–8,091 m",
+      "ramsar": false,
+      "ramsarBadge": "Nepal's Largest PA (7,629 km²)",
+      "speciesCount": ">500",
+      "districts": ["Kaski", "Lamjung", "Manang", "Mustang", "Myagdi"],
+      "province": "Gandaki",
+      "triggerSpecies": ["All 6 Himalayan Pheasants (Monal, Satyr, Cheer, Koklass, Blood, Kalij)", "Lammergeier", "Himalayan Griffon", "Spiny Babbler"],
+      "highlight": "Spans subtropical valleys to arid trans-Himalayan Mustang; the only protected area in Nepal harboring all six Himalayan pheasant species plus Kali Gandaki raptor migration flyway."
+    },
+    {
+      "code": "NP015",
+      "name": "Mai Valley Forests",
+      "nepali": "माई उपत्यका वन",
+      "lat": 27.000,
+      "lon": 87.917,
+      "areaHa": 30000,
+      "elevRange": "600–3,000 m",
+      "ramsar": true,
+      "ramsarBadge": "Includes Mai Pokhari Ramsar (2008)",
+      "speciesCount": "~300+",
+      "districts": ["Ilam", "Panchthar"],
+      "province": "Koshi",
+      "triggerSpecies": ["Spiny Babbler", "Satyr Tragopan", "Wood Snipe", "Rufous-throated Wren-babbler"],
+      "highlight": "Critical eastern Himalayan broadleaf corridor connecting Kanchenjunga foothills to Singalila Ridge, harboring wet-forest eastern Himalayan biome specialists."
+    },
+    {
+      "code": "NP025",
+      "name": "Shuklaphanta National Park",
+      "nepali": "शुक्लाफाँटा राष्ट्रिय निकुञ्ज",
+      "lat": 28.900,
+      "lon": 80.200,
+      "areaHa": 30500,
+      "elevRange": "90–1,384 m",
+      "ramsar": false,
+      "ramsarBadge": "Largest Terai Grassland Phanta",
+      "speciesCount": "~450+",
+      "districts": ["Kanchanpur"],
+      "province": "Sudurpashchim",
+      "triggerSpecies": ["Bengal Florican", "Jerdon's Babbler", "Swamp Francolin", "Bristled Grassbird", "Finn's Weaver"],
+      "highlight": "Contains Nepal's largest continuous Terai phanta (open tall grassland), sustaining globally threatened grassland obligates and a major Swamp Deer population."
+    }
+  ],
+  "focalBirds": [
+    {
+      "id": "spiny-babbler",
+      "common": "Spiny Babbler",
+      "scientific": "Argya nipalensis",
+      "nepali": "काँडे भ्याकुर",
+      "summerElevMin": 375,
+      "summerElevMax": 2135,
+      "winterElevMin": 375,
+      "winterElevMax": 2135,
+      "migrationType": "Endemic Resident",
+      "iucn": "LC",
+      "npwcProtected": false,
+      "callMnemonic": "Bubbly rolling churr followed by melodious 'wee-oo, chee-chee-churr!' from dense mid-hill secondary scrub.",
+      "synthNotes": [
+        { "freq": 1568, "dur": 0.14, "gap": 0.05, "wave": "sine" },
+        { "freq": 1318, "dur": 0.18, "gap": 0.08, "wave": "sine" },
+        { "freq": 1760, "dur": 0.10, "gap": 0.04, "wave": "triangle" },
+        { "freq": 1760, "dur": 0.10, "gap": 0.05, "wave": "triangle" },
+        { "freq": 1175, "dur": 0.24, "gap": 0.12, "wave": "sine" }
+      ],
+      "xenoCantoQuery": "Argya+nipalensis",
+      "ecologyNote": "Nepal's sole strict country-endemic bird species; surprisingly adaptable in regenerating mid-hill thorny scrub around Phulchoki, Shivapuri, Pokhara, and western hills."
+    },
+    {
+      "id": "himalayan-monal",
+      "common": "Himalayan Monal",
+      "scientific": "Lophophorus impejanus",
+      "nepali": "डाँफे",
+      "summerElevMin": 3000,
+      "summerElevMax": 4500,
+      "winterElevMin": 2100,
+      "winterElevMax": 3200,
+      "migrationType": "Altitudinal Vertical Migrant",
+      "iucn": "LC",
+      "npwcProtected": true,
+      "callMnemonic": "Clear, ringing curlew-like rising whistle 'klee-oo, klee-oo, klee-eek!' across misty alpine ridges.",
+      "synthNotes": [
+        { "freq": 1480, "dur": 0.22, "gap": 0.08, "wave": "sine", "glideTo": 1975 },
+        { "freq": 1480, "dur": 0.22, "gap": 0.08, "wave": "sine", "glideTo": 1975 },
+        { "freq": 1660, "dur": 0.30, "gap": 0.15, "wave": "sine", "glideTo": 2349 }
+      ],
+      "xenoCantoQuery": "Lophophorus+impejanus",
+      "ecologyNote": "National Bird of Nepal & NPWC Schedule 1 protected; descends 900–1,300 m downslope in winter below deep snowpacks to dig tubers in temperate forest soil."
+    },
+    {
+      "id": "satyr-tragopan",
+      "common": "Satyr Tragopan",
+      "scientific": "Tragopan satyra",
+      "nepali": "मुनाल",
+      "summerElevMin": 2600,
+      "summerElevMax": 4200,
+      "winterElevMin": 1800,
+      "winterElevMax": 2800,
+      "migrationType": "Altitudinal Vertical Migrant",
+      "iucn": "NT",
+      "npwcProtected": true,
+      "callMnemonic": "Deep, haunting wailing 'wah-oo, wah-oo, waaah!' echoing from rhododendron-bamboo cloud forests at dawn.",
+      "synthNotes": [
+        { "freq": 622, "dur": 0.32, "gap": 0.14, "wave": "triangle", "glideTo": 466 },
+        { "freq": 659, "dur": 0.34, "gap": 0.14, "wave": "triangle", "glideTo": 466 },
+        { "freq": 698, "dur": 0.45, "gap": 0.18, "wave": "triangle", "glideTo": 440 }
+      ],
+      "xenoCantoQuery": "Tragopan+satyra",
+      "ecologyNote": "Crimson-and-white spotted male inflates blue fleshy lappets during spring courtship; sensitive indicator of intact temperate bamboo-oak understories."
+    },
+    {
+      "id": "sarus-crane",
+      "common": "Sarus Crane",
+      "scientific": "Antigone antigone",
+      "nepali": "सारस",
+      "summerElevMin": 60,
+      "summerElevMax": 300,
+      "winterElevMin": 60,
+      "winterElevMax": 300,
+      "migrationType": "Lowland Resident",
+      "iucn": "VU",
+      "npwcProtected": true,
+      "callMnemonic": "Resonant, bugling territorial duet 'krr-roo-ooo! krr-roo!' ringing across Lumbini and Kapilvastu farmlands.",
+      "synthNotes": [
+        { "freq": 784, "dur": 0.28, "gap": 0.06, "wave": "sawtooth", "glideTo": 932 },
+        { "freq": 880, "dur": 0.38, "gap": 0.14, "wave": "sawtooth", "glideTo": 740 },
+        { "freq": 830, "dur": 0.32, "gap": 0.15, "wave": "sawtooth", "glideTo": 988 }
+      ],
+      "xenoCantoQuery": "Antigone+antigone",
+      "ecologyNote": "World's tallest flying bird; Lumbini, Rupandehi, and Kapilvastu (around Jagadishpur) hold Nepal's core breeding stronghold in mosaic marshes and paddyfields."
+    },
+    {
+      "id": "bengal-florican",
+      "common": "Bengal Florican",
+      "scientific": "Houbaropsis bengalensis",
+      "nepali": "खरमजुर",
+      "summerElevMin": 75,
+      "summerElevMax": 200,
+      "winterElevMin": 75,
+      "winterElevMax": 200,
+      "migrationType": "Lowland Resident",
+      "iucn": "CR",
+      "npwcProtected": true,
+      "callMnemonic": "Quiet, clipped croaking 'chik-chik-chik' paired with fluttering wing-hums during vertical spring display jumps.",
+      "synthNotes": [
+        { "freq": 520, "dur": 0.08, "gap": 0.08, "wave": "square" },
+        { "freq": 520, "dur": 0.08, "gap": 0.08, "wave": "square" },
+        { "freq": 490, "dur": 0.10, "gap": 0.18, "wave": "square" },
+        { "freq": 540, "dur": 0.09, "gap": 0.12, "wave": "square" }
+      ],
+      "xenoCantoQuery": "Houbaropsis+bengalensis",
+      "ecologyNote": "Critically Endangered bustard with fewer than 100 individuals remaining in Nepal, restricted to carefully managed alluvial tall grasslands in Koshi Tappu, Chitwan, Bardiya, and Shuklaphanta."
+    },
+    {
+      "id": "bar-headed-goose",
+      "common": "Bar-headed Goose",
+      "scientific": "Anser indicus",
+      "nepali": "खोया हाँस",
+      "summerElevMin": 4000,
+      "summerElevMax": 7200,
+      "winterElevMin": 75,
+      "winterElevMax": 300,
+      "migrationType": "Trans-Himalayan Winter Migrant",
+      "iucn": "LC",
+      "npwcProtected": false,
+      "callMnemonic": "Musical, nasal honking 'aang-aang, hank-hank!' audible overhead during nocturnal trans-Himalayan crossings.",
+      "synthNotes": [
+        { "freq": 587, "dur": 0.20, "gap": 0.10, "wave": "sawtooth", "glideTo": 523 },
+        { "freq": 622, "dur": 0.22, "gap": 0.14, "wave": "sawtooth", "glideTo": 554 },
+        { "freq": 587, "dur": 0.24, "gap": 0.15, "wave": "sawtooth", "glideTo": 494 }
+      ],
+      "xenoCantoQuery": "Anser+indicus",
+      "ecologyNote": "Physiological marvel equipped with high-oxygen-affinity hemoglobin; crosses Himalayan passes above 7,000 m between Tibetan breeding lakes and Nepal's lowland Terai rivers (75–300 m)."
+    },
+    {
+      "id": "indian-cuckoo",
+      "common": "Indian Cuckoo (Kaphal Pakyo)",
+      "scientific": "Cuculus micropterus",
+      "nepali": "काफल पाक्यो",
+      "summerElevMin": 600,
+      "summerElevMax": 2500,
+      "winterElevMin": 100,
+      "winterElevMax": 600,
+      "migrationType": "Summer Breeding Migrant",
+      "iucn": "LC",
+      "npwcProtected": false,
+      "callMnemonic": "Iconic 4-note whistling cadence 'ka-phal pak-yo!' (Baisakh–Jestha / Apr–May herald of ripening Myrica esculenta bayberries).",
+      "synthNotes": [
+        { "freq": 1397, "dur": 0.17, "gap": 0.06, "wave": "sine" },
+        { "freq": 1397, "dur": 0.17, "gap": 0.09, "wave": "sine" },
+        { "freq": 1245, "dur": 0.19, "gap": 0.06, "wave": "sine" },
+        { "freq": 988, "dur": 0.34, "gap": 0.28, "wave": "sine" }
+      ],
+      "xenoCantoQuery": "Cuculus+micropterus",
+      "ecologyNote": "Culturally iconic phenological indicator across Nepal's mid-hills; its persistent four-note spring call tells farmers that bayberries (kaphal) are ripe and pre-monsoon maize sowing has arrived."
+    },
+    {
+      "id": "great-hornbill",
+      "common": "Great Hornbill",
+      "scientific": "Buceros bicornis",
+      "nepali": "राजधनेश",
+      "summerElevMin": 100,
+      "summerElevMax": 1000,
+      "winterElevMin": 100,
+      "winterElevMax": 1000,
+      "migrationType": "Lowland Resident",
+      "iucn": "VU",
+      "npwcProtected": true,
+      "callMnemonic": "Deep, reverberating bark 'kok! kok-kok!' accompanied by rhythmic, locomotive-like whooshing wingbeats.",
+      "synthNotes": [
+        { "freq": 330, "dur": 0.16, "gap": 0.14, "wave": "sawtooth", "glideTo": 247 },
+        { "freq": 349, "dur": 0.14, "gap": 0.08, "wave": "sawtooth", "glideTo": 262 },
+        { "freq": 330, "dur": 0.20, "gap": 0.18, "wave": "sawtooth", "glideTo": 233 }
+      ],
+      "xenoCantoQuery": "Buceros+bicornis",
+      "ecologyNote": "Keystone 'farmer of the forest' dispersing large fig and laurel seeds across Chitwan, Parsa, and Bardiya; requires huge ancient cavity trees for nesting."
+    },
+    {
+      "id": "cheer-pheasant",
+      "common": "Cheer Pheasant",
+      "scientific": "Catreus wallichii",
+      "nepali": "चिर",
+      "summerElevMin": 1400,
+      "summerElevMax": 3000,
+      "winterElevMin": 1400,
+      "winterElevMax": 3000,
+      "migrationType": "Mid-Hill Specialist Resident",
+      "iucn": "VU",
+      "npwcProtected": true,
+      "callMnemonic": "Shrill, penetrating dawn chorus 'chir-a-pir, chir-a-pir, chir-chir!' echoing across open grassy cliffs.",
+      "synthNotes": [
+        { "freq": 2093, "dur": 0.12, "gap": 0.04, "wave": "sine" },
+        { "freq": 1760, "dur": 0.10, "gap": 0.04, "wave": "sine" },
+        { "freq": 2217, "dur": 0.14, "gap": 0.12, "wave": "sine" },
+        { "freq": 2093, "dur": 0.12, "gap": 0.04, "wave": "sine" },
+        { "freq": 1760, "dur": 0.10, "gap": 0.04, "wave": "sine" },
+        { "freq": 2217, "dur": 0.16, "gap": 0.16, "wave": "sine" }
+      ],
+      "xenoCantoQuery": "Catreus+wallichii",
+      "ecologyNote": "Unlike forest-dwelling pheasants, inhabits steep open successional grassy hillsides (Dhorpatan, Rara, Annapurna); surveyed globally via dawn call-count censuses."
+    },
+    {
+      "id": "wallcreeper",
+      "common": "Wallcreeper",
+      "scientific": "Tichodroma muraria",
+      "nepali": "पुतलीचरा / भित्तेचरा",
+      "summerElevMin": 3600,
+      "summerElevMax": 5200,
+      "winterElevMin": 300,
+      "winterElevMax": 1800,
+      "migrationType": "Altitudinal Vertical Migrant",
+      "iucn": "LC",
+      "npwcProtected": false,
+      "callMnemonic": "Delicate, pure ascending-descending whistle 'tsee-tsee-tseeu' while flicking crimson-splashed wings along sheer rock walls.",
+      "synthNotes": [
+        { "freq": 2637, "dur": 0.15, "gap": 0.07, "wave": "sine", "glideTo": 2960 },
+        { "freq": 2794, "dur": 0.15, "gap": 0.07, "wave": "sine", "glideTo": 3136 },
+        { "freq": 2960, "dur": 0.28, "gap": 0.15, "wave": "sine", "glideTo": 2349 }
+      ],
+      "xenoCantoQuery": "Tichodroma+muraria",
+      "ecologyNote": "Classic Himalayan vertical migrant descending over 3,000 vertical meters from high alpine cliffs (3,600–5,200 m) in summer down to warm mid-hill gorges and river boulders (300–1,800 m) in winter."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1-kaphal-pakyo",
+      "promptEn": "Listen to this iconic 4-note whistling cadence heard across Nepal's mid-hills (600–2,500 m) in April–May as wild bayberries ripen. Which summer breeding migrant sings it?",
+      "promptNe": "वैशाख–जेठमा नेपालको मध्यपहाड (६००–२,५०० मि.) मा काफल पाक्ने बेला सुनिने यो प्रसिद्ध ४-स्वरको भाका कुन ग्रीष्मकालीन आगन्तुक चराले गाउँछ?",
+      "audioBirdId": "indian-cuckoo",
+      "options": [
+        "Indian Cuckoo (Cuculus micropterus — Kaphal Pakyo)",
+        "Spiny Babbler (Argya nipalensis — Kande Bhyakur)",
+        "Satyr Tragopan (Tragopan satyra — Munal)",
+        "Wallcreeper (Tichodroma muraria — Bhittechara)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Indian Cuckoo (Cuculus micropterus) delivers the unmistakable 4-note 'ka-phal pak-yo!' whistle across Nepal's mid-hills every Apr–May."
+    },
+    {
+      "id": "q2-endemic",
+      "promptEn": "Which bird is Nepal's sole strict country-endemic species, regularly found in hillside scrub around Phulchoki (NP019) and Shivapuri-Nagarjun (NP024) between 375 m and 2,135 m?",
+      "promptNe": "कुन चरा नेपालमा मात्र पाइने एकमात्र रैथाने (strict endemic) पक्षी हो, जुन ३७५–२,१३५ मि. उचाइको फुलचोकी र शिवपुरी क्षेत्रको झाडीमा पाइन्छ?",
+      "audioBirdId": "spiny-babbler",
+      "options": [
+        "Himalayan Monal (Lophophorus impejanus)",
+        "Spiny Babbler (Argya nipalensis)",
+        "Cheer Pheasant (Catreus wallichii)",
+        "Bengal Florican (Houbaropsis bengalensis)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Spiny Babbler (Argya nipalensis / काँडे भ्याकुर) is the only bird strictly endemic to Nepal; Himalayan Monal is the national bird but ranges across the wider Himalaya."
+    },
+    {
+      "id": "q3-vertical-migrant",
+      "promptEn": "Which cliff-dwelling crimson-winged specialist performs one of the most extreme vertical migrations in Nepal, dropping from 3,600–5,200 m in summer to 300–1,800 m in winter?",
+      "promptNe": "गर्मीमा ३,६००–५,२०० मि. को उच्च हिमाली भीरबाट जाडोमा ३००–१,८०० मि. को खोँचमा झर्ने तीव्र उचाइ-बसाइँसराइ गर्ने चरा कुन हो?",
+      "audioBirdId": "wallcreeper",
+      "options": [
+        "Sarus Crane (Antigone antigone)",
+        "Great Hornbill (Buceros bicornis)",
+        "Wallcreeper (Tichodroma muraria)",
+        "Bengal Florican (Houbaropsis bengalensis)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wallcreeper (Tichodroma muraria) breeds on high alpine cliff faces (3,600–5,200 m) and descends more than 3,000 m downslope to river gorges and valley cliffs (300–1,800 m) in winter."
+    },
+    {
+      "id": "q4-ramsar-iba",
+      "promptEn": "Which Priority IBA became Nepal's very first Ramsar Wetland of International Importance in 1987, hosting 480–500+ bird species including Bengal Florican and Swamp Francolin?",
+      "promptNe": "सन् १९८७ मा नेपालको पहिलो रामसार सिमसार घोषित भएको र ४८०–५००+ प्रजातिका चरा पाइने महत्वपूर्ण पक्षी क्षेत्र (IBA) कुन हो?",
+      "audioBirdId": null,
+      "options": [
+        "NP009 Jagadishpur Reservoir",
+        "NP021 Rara National Park",
+        "NP012 Koshi Tappu Wildlife Reserve",
+        "NP015 Mai Valley Forests"
+      ],
+      "correctIndex": 2,
+      "explanation": "NP012 Koshi Tappu Wildlife Reserve (~17,600 ha, 75–81 m) was designated Nepal's first Ramsar site in December 1987 and anchors eastern Nepal's floodplain bird diversity."
+    },
+    {
+      "id": "q5-trans-himalayan",
+      "promptEn": "Which migratory waterfowl crosses Himalayan passes above 7,000 m using specialized high-affinity hemoglobin before wintering along Nepal's Terai rivers (75–300 m)?",
+      "promptNe": "७,००० मि. भन्दा अग्ला हिमाली भन्ज्याङ पार गरेर जाडो याममा नेपालको तराईका नदीहरू (७५–३०० मि.) मा आउने आगन्तुक जलपक्षी कुन हो?",
+      "audioBirdId": "bar-headed-goose",
+      "options": [
+        "Bar-headed Goose (Anser indicus)",
+        "Great Hornbill (Buceros bicornis)",
+        "Himalayan Monal (Lophophorus impejanus)",
+        "Satyr Tragopan (Tragopan satyra)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bar-headed Goose (Anser indicus / खोया हाँस) is celebrated for extreme high-altitude trans-Himalayan flights (>7,000 m) between Tibetan breeding grounds and South Asian lowland wintering rivers."
+    },
+    {
+      "id": "q6-critically-endangered",
+      "promptEn": "With fewer than 100 individuals remaining in Nepal's lowland alluvial grasslands (75–200 m), which NPWC Act 1973 Schedule 1 protected bird is globally Critically Endangered (CR)?",
+      "promptNe": "नेपालको तराईको घाँसे मैदान (७५–२०० मि.) मा १०० भन्दा कम संख्यामा बाँकी रहेको, NPWC ऐन १९७३ अनुसूची १ मा संरक्षित र विश्वव्यापी अति संकटापन्न (CR) चरा कुन हो?",
+      "audioBirdId": "bengal-florican",
+      "options": [
+        "Himalayan Monal (Lophophorus impejanus)",
+        "Bengal Florican (Houbaropsis bengalensis)",
+        "Sarus Crane (Antigone antigone)",
+        "Cheer Pheasant (Catreus wallichii)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bengal Florican (Houbaropsis bengalensis / खरमजुर) is IUCN Critically Endangered (CR), strictly protected under NPWC Act 1973 Schedule 1, and numbers <100 birds in Nepal."
+    }
+  ]
+}

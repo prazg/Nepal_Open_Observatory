@@ -1,0 +1,203 @@
+{
+  "metadata": {
+    "title": "Nepal Pre-Monsoon Wildfire (Dadhelo) & Air Quality Observatory",
+    "titleNe": "नेपाल प्रि-मनसुन डढेलो र वायु गुणस्तर वेधशाला",
+    "sources": [
+      "ICIMOD / Department of Forests and Soil Conservation (DoFSC) SERVIR-HKH Forest Fire Detection & Monitoring System",
+      "NASA FIRMS (VIIRS 375m & MODIS 1km Active Fire Data)",
+      "Open-Meteo CAMS Global Air Quality API",
+      "OpenAQ v3 Nepal Monitoring Network (countries_id=145)"
+    ],
+    "methodologyNote": "Annual wildfire incident counts reflect ICIMOD/DoFSC SERVIR-HKH seasonal benchmarks. Monthly wildfire index (0–100) and Valley/Terai PM2.5 curves represent curated seasonal climatology demonstrating Nepal's bimodal air-quality cycle; use the Live Open-Meteo CAMS button for real-time hourly model conditions."
+  },
+  "dadheloBenchmarks": {
+    "peakSeasonEn": "March – May (Chaitra – Baisakh)",
+    "peakSeasonNe": "मार्च – मे (चैत – वैशाख)",
+    "incidents2021": ">6,000",
+    "incidents2021Numeric": 6000,
+    "incidents2024": ">5,000",
+    "incidents2024Numeric": 5000,
+    "primaryFuelTypes": [
+      "Dry deciduous Sal (Shorea robusta) leaf litter across Chure/Siwalik & Terai",
+      "Resin-rich Chir Pine (Pinus roxburghii) forests in Mid-Hills (1,000–2,000 m)",
+      "Pre-monsoon agricultural residue & dry pasture burning"
+    ],
+    "whoPm25Guideline24h": 15,
+    "nepalNaaqsPm2524h": 40
+  },
+  "monthlySeasonality": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "monthsBs": ["Poush/Magh", "Magh/Falgun", "Falgun/Chaitra", "Chaitra/Baisakh", "Baisakh/Jestha", "Jestha/Ashadh", "Ashadh/Shrawan", "Shrawan/Bhadra", "Bhadra/Ashwin", "Ashwin/Kartik", "Kartik/Mangsir", "Mangsir/Poush"],
+    "wildfireRelativeIndex": [6, 14, 62, 100, 74, 18, 2, 1, 2, 5, 11, 8],
+    "valleyPm25TypicalUgM3": [88, 76, 84, 105, 68, 34, 18, 17, 22, 42, 68, 84],
+    "teraiPm25TypicalUgM3": [108, 85, 78, 82, 60, 38, 22, 20, 25, 48, 86, 104],
+    "regimes": [
+      {
+        "id": "winter_inversion",
+        "months": "Dec – Feb (Poush – Falgun)",
+        "labelEn": "Winter Thermal Inversion",
+        "labelNe": "हिउँदे तापीय इन्भर्सन",
+        "descEn": "Cold morning bowl inversions in Kathmandu Valley and dense Indo-Gangetic Plain fog trap urban/biomass PM2.5 near the surface."
+      },
+      {
+        "id": "premonsoon_dadhelo",
+        "months": "Mar – May (Chaitra – Baisakh)",
+        "labelEn": "Pre-Monsoon Dadhelo Smoke Peak",
+        "labelNe": "प्रि-मनसुन डढेलो धुवाँ उच्च विन्दु",
+        "descEn": "Thousands of Chure and Mid-Hill forest fires pump dense black-carbon haze into valleys before monsoon rains arrive."
+      },
+      {
+        "id": "monsoon_washout",
+        "months": "Jul – Sep (Ashadh – Ashwin)",
+        "labelEn": "Monsoon Wet Scavenging",
+        "labelNe": "मनसुनी वर्षा सफाइ",
+        "descEn": "Sustained monsoon rainfall suppresses forest ignition and washes suspended particulates out of the atmosphere."
+      }
+    ]
+  },
+  "monitoringRegions": [
+    {
+      "id": "ktm_valley",
+      "name": "Kathmandu Valley (Pulchowk / Shankapark)",
+      "nameNe": "काठमाडौं उपत्यका (पुल्चोक / शंखपार्क)",
+      "province": "Bagmati",
+      "districts": ["Kathmandu", "Lalitpur", "Bhaktapur"],
+      "lat": 27.700,
+      "lon": 85.324,
+      "category": "Urban Bowl / AQI",
+      "liveAqiPreset": true,
+      "riskSeason": "Dec–Feb & Mar–May",
+      "driver": "Topographic bowl traps winter thermal inversion emissions plus spring Chure/Mid-Hill Dadhelo smoke inflow."
+    },
+    {
+      "id": "pokhara_valley",
+      "name": "Pokhara Valley (GBS / Airport)",
+      "nameNe": "पोखरा उपत्यका (जिबिएस / विमानस्थल)",
+      "province": "Gandaki",
+      "districts": ["Kaski"],
+      "lat": 28.209,
+      "lon": 83.985,
+      "category": "Mid-Hill Valley / AQI",
+      "liveAqiPreset": true,
+      "riskSeason": "Mar–May",
+      "driver": "Pre-monsoon visibility collapse from regional Mid-Hill wildfire haze trapped against the Annapurna wall."
+    },
+    {
+      "id": "chitwan_parsa",
+      "name": "Chitwan–Parsa Chure Belt",
+      "nameNe": "चितवन–पर्सा चुरे क्षेत्र",
+      "province": "Bagmati / Madhesh",
+      "districts": ["Chitawan", "Parsa", "Makawanpur"],
+      "lat": 27.530,
+      "lon": 84.480,
+      "category": "Forest Fire Hotspot",
+      "liveAqiPreset": false,
+      "riskSeason": "Mar–May",
+      "driver": "High-density VIIRS active-fire corridor in dry Sal (Shorea robusta) forests and Chure foothills."
+    },
+    {
+      "id": "bardiya_banke",
+      "name": "Bardiya–Banke Forest Belt",
+      "nameNe": "बर्दिया–बाँके वन क्षेत्र",
+      "province": "Lumbini",
+      "districts": ["Bardiya", "Banke"],
+      "lat": 28.250,
+      "lon": 81.450,
+      "category": "Forest Fire Hotspot",
+      "liveAqiPreset": false,
+      "riskSeason": "Mar–May",
+      "driver": "Extensive western Terai and Babai/Chure Sal forest litter burns under hot, dry pre-monsoon westerlies."
+    },
+    {
+      "id": "dang_salyan",
+      "name": "Dang–Salyan Mid-Hill Pine Belt",
+      "nameNe": "दाङ–सल्यान पहाडी सल्ला वन",
+      "province": "Lumbini / Karnali",
+      "districts": ["Dang", "Salyan"],
+      "lat": 28.110,
+      "lon": 82.300,
+      "category": "Pine Fire Hotspot",
+      "liveAqiPreset": false,
+      "riskSeason": "Mar–May",
+      "driver": "Flammable Chir Pine (Pinus roxburghii) needles and steep dry slopes drive recurring spring wildfires."
+    },
+    {
+      "id": "makwanpur_sindhuli",
+      "name": "Makwanpur–Sindhuli Chure",
+      "nameNe": "मकवानपुर–सिन्धुली चुरे",
+      "province": "Bagmati",
+      "districts": ["Makawanpur", "Sindhuli"],
+      "lat": 27.380,
+      "lon": 85.550,
+      "category": "Chure Fire Corridor",
+      "liveAqiPreset": false,
+      "riskSeason": "Mar–May",
+      "driver": "Upwind smoke source ridges directly south of Kathmandu Valley across the Mahabharat–Siwalik corridor."
+    },
+    {
+      "id": "biratnagar_terai",
+      "name": "Biratnagar Eastern Terai",
+      "nameNe": "विराटनगर पूर्वी तराई",
+      "province": "Koshi",
+      "districts": ["Morang", "Sunsari"],
+      "lat": 26.452,
+      "lon": 87.272,
+      "category": "Terai Urban / AQI",
+      "liveAqiPreset": true,
+      "riskSeason": "Nov–Feb & Apr",
+      "driver": "Winter Sheetlahar fog inversion, industrial corridor emissions, and Indo-Gangetic Plain transboundary haze."
+    },
+    {
+      "id": "nepalgunj_terai",
+      "name": "Nepalgunj Western Terai",
+      "nameNe": "नेपालगञ्ज पश्चिमी तराई",
+      "province": "Lumbini",
+      "districts": ["Banke"],
+      "lat": 28.050,
+      "lon": 81.617,
+      "category": "Terai Urban / AQI",
+      "liveAqiPreset": true,
+      "riskSeason": "Nov–May",
+      "driver": "Winter boundary-layer haze plus pre-monsoon dry dust and Banke–Bardiya forest fire smoke plumes."
+    }
+  ],
+  "openFeeds": {
+    "nasaFirms24hCsv": [
+      {
+        "id": "suomi_npp",
+        "sensor": "VIIRS Suomi-NPP (375 m)",
+        "coverage": "South Asia · Last 24h (Keyless CSV)",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_Asia_24h.csv"
+      },
+      {
+        "id": "noaa_20",
+        "sensor": "VIIRS NOAA-20 / J1 (375 m)",
+        "coverage": "South Asia · Last 24h (Keyless CSV)",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_Asia_24h.csv"
+      },
+      {
+        "id": "noaa_21",
+        "sensor": "VIIRS NOAA-21 / J2 (375 m)",
+        "coverage": "South Asia · Last 24h (Keyless CSV)",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-21-viirs-c2/csv/J2_VIIRS_C2_South_Asia_24h.csv"
+      },
+      {
+        "id": "modis_c61",
+        "sensor": "MODIS Aqua & Terra C6.1 (1 km)",
+        "coverage": "South Asia · Last 24h (Keyless CSV)",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_South_Asia_24h.csv"
+      }
+    ],
+    "openAqV3": {
+      "label": "OpenAQ v3 Nepal Ground Stations",
+      "endpoint": "https://api.openaq.org/v3/locations?countries_id=145&limit=100",
+      "countryId": 145,
+      "authNote": "Free API key required via X-API-Key header (openaq.org)."
+    },
+    "openMeteoCams": {
+      "label": "Open-Meteo CAMS Air Quality API",
+      "endpoint": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "authNote": "Keyless, CORS-enabled live hourly CAMS model (US AQI, PM2.5, PM10, CO, NO2, O3)."
+    }
+  }
+}

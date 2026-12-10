@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "title": "Ritu Watch · Nepal Phenology & Seasonal Shift Observatory",
+    "titleNe": "ऋतु वाच · नेपाल जैविक ऋतुचक्र र मौसमी परिवर्तन वेधशाला",
+    "baselinePeriod": "Historical Mid-20th Century Baseline",
+    "warmingSignal": "+1.5 °C Himalayan warming (1982–2006) driving 15–30 days earlier spring flowering & fruiting",
+    "license": "CC-BY-4.0",
+    "citations": [
+      {
+        "authors": "Shrestha, U. B., Gautam, S., & Bawa, K. S.",
+        "year": 2012,
+        "title": "Widespread Climate Change in the Himalayas and Associated Changes in Local Ecosystems",
+        "journal": "PLoS ONE 7(5): e36741",
+        "doi": "10.1371/journal.pone.0036741",
+        "finding": "Documented ~1.5 °C warming across the Himalayas (1982–2006) with start of growing season advancing ~4.7 days/decade."
+      },
+      {
+        "authors": "Ranjitkar, S., Luedeling, E., Shrestha, K. K., Guan, K., & Xu, J.",
+        "year": 2013,
+        "title": "Flowering phenology of tree rhododendron along an elevation gradient in two sites in the Eastern Himalayas",
+        "journal": "PLoS ONE / International Journal of Biometeorology",
+        "doi": "10.1371/journal.pone.0056817",
+        "finding": "Observed 15–30 days earlier flowering and fruiting shifts across Himalayan rhododendron & forest species."
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "lali_gurans",
+      "species": "Rhododendron arboreum",
+      "commonEn": "Tree Rhododendron",
+      "commonNe": "लालीगुराँस (Lali Gurans)",
+      "category": "Flora",
+      "elevMin": 1500,
+      "elevMax": 3300,
+      "historicWindow": "Feb–Apr (Falgun–Chaitra–early Baisakh)",
+      "shiftedWindow": "15–30d earlier → Jan–Mar (Magh–Falgun–Chaitra)",
+      "historicMonths": { "11": { "level": "bloom", "text": "Bloom", "title": "Falgun: Early-peak bloom" }, "12": { "level": "peak", "text": "Peak", "title": "Chaitra: Full hillside scarlet bloom" }, "1": { "level": "bloom", "text": "Upper", "title": "Baisakh: High-elevation (>2,800 m) bloom" } },
+      "shiftedMonths": { "10": { "level": "shifted", "text": "Early!", "title": "Magh: 15–30d premature budbreak at 1,500–2,000 m" }, "11": { "level": "peak", "text": "Peak", "title": "Falgun: Peak bloom shifted ~3 weeks earlier" }, "12": { "level": "bloom", "text": "Upper", "title": "Chaitra: High-elevation bloom finishing early" } },
+      "ecologicalRisk": "Premature Magh–Falgun blooms risk late-winter frost damage and desynchronize nectar supply from migrating sunbirds and mountain bumblebees.",
+      "ecologicalRiskNe": "माघ–फागुनमै छिटो फुल्दा तुषारोले फूल नष्ट हुने तथा मौरी र चराको परागसेचन चक्र असन्तुलित हुने जोखिम।"
+    },
+    {
+      "id": "kaphal",
+      "species": "Myrica esculenta",
+      "commonEn": "Box Myrtle",
+      "commonNe": "काफल (Kaphal)",
+      "category": "Wild Fruit",
+      "elevMin": 1000,
+      "elevMax": 2300,
+      "historicWindow": "Bloom Feb–Apr (Falgun–Chaitra) · Fruit May–Jun (Baisakh–Jestha)",
+      "shiftedWindow": "Bloom Jan–Mar (Magh–Falgun) · Fruit Apr–May (Chaitra–Baisakh)",
+      "historicMonths": { "11": { "level": "bloom", "text": "Flw", "title": "Falgun: Flowering onset" }, "12": { "level": "bloom", "text": "Flw", "title": "Chaitra: Full flowering" }, "1": { "level": "fruit", "text": "Fruit", "title": "Baisakh: Lower mid-hill fruiting" }, "2": { "level": "peak", "text": "Peak", "title": "Jestha: Peak Kaphal harvest" } },
+      "shiftedMonths": { "10": { "level": "shifted", "text": "Flw!", "title": "Magh: Early flowering" }, "11": { "level": "bloom", "text": "Flw", "title": "Falgun: Peak flowering" }, "12": { "level": "shifted", "text": "Fruit!", "title": "Chaitra: Early fruit ripening (15–30d early)" }, "1": { "level": "fruit", "text": "Peak", "title": "Baisakh: Peak harvest shifted earlier" } },
+      "ecologicalRisk": "Earlier fruiting compresses rural household foraging income windows and breaks historical synchrony with the arrival call of the Indian Cuckoo (Kaphal Pakyo).",
+      "ecologicalRiskNe": "काफल छिटो पाक्दा ग्रामीण आयआर्जनको अवधि छोटिने र काफल पाक्यो चराको आगमनसँगको प्राकृतिक तालमेल टुट्ने।"
+    },
+    {
+      "id": "ainselu",
+      "species": "Rubus ellipticus",
+      "commonEn": "Golden Himalayan Raspberry",
+      "commonNe": "ऐँसेलु (Ainselu)",
+      "category": "Wild Fruit",
+      "elevMin": 1000,
+      "elevMax": 2600,
+      "historicWindow": "Bloom Mar–Apr (Chaitra) · Fruit Apr–May (Baisakh)",
+      "shiftedWindow": "Bloom Feb–Mar (Falgun–Chaitra) · Fruit Mar–Apr (Chaitra–Baisakh)",
+      "historicMonths": { "12": { "level": "bloom", "text": "Bloom", "title": "Chaitra: White blossom" }, "1": { "level": "fruit", "text": "Fruit", "title": "Baisakh: Peak golden berry ripening" }, "2": { "level": "grow", "text": "Late", "title": "Jestha: High-altitude (>2,200 m) berries" } },
+      "shiftedMonths": { "11": { "level": "shifted", "text": "Bloom!", "title": "Falgun: Early flowering" }, "12": { "level": "shifted", "text": "Fruit!", "title": "Chaitra: Early golden berries" }, "1": { "level": "fruit", "text": "Upper", "title": "Baisakh: Upper-slope fruiting" } },
+      "ecologicalRisk": "Dry pre-monsoon heatwaves during earlier fruiting reduce berry moisture and shrink critical spring food resources for forest birds and small mammals.",
+      "ecologicalRiskNe": "सुक्खा चैत–वैशाखको गर्मीमा छिटो फल्दा फल सानो हुने र वन्यजन्तु तथा चराको आहार घट्ने।"
+    },
+    {
+      "id": "kaphal_pakyo",
+      "species": "Cuculus micropterus",
+      "commonEn": "Indian Cuckoo",
+      "commonNe": "काफल पाक्यो (Kaphal Pakyo)",
+      "category": "Avian Migrant",
+      "elevMin": 600,
+      "elevMax": 2500,
+      "historicWindow": "Arrival & 4-note call Apr–May (Baisakh–Jestha) synced to Kaphal ripening",
+      "shiftedWindow": "Call heard earlier (late Chaitra–Baisakh) or lagging behind fruit peak",
+      "historicMonths": { "1": { "level": "peak", "text": "Call", "title": "Baisakh: Iconic 4-note 'Ka-phal Pak-yo' call begins" }, "2": { "level": "peak", "text": "Peak", "title": "Jestha: Breeding vocalization synced with Kaphal harvest" }, "3": { "level": "grow", "text": "Late", "title": "Ashadh: Fading monsoon calls" } },
+      "shiftedMonths": { "12": { "level": "shifted", "text": "Early?", "title": "Chaitra: Scattered early arrivals in warm valleys" }, "1": { "level": "peak", "text": "Call", "title": "Baisakh: Peak calling — mismatch risk if Kaphal already peaked" }, "2": { "level": "grow", "text": "Post", "title": "Jestha: Brood-host phenology overlap narrowing" } },
+      "ecologicalRisk": "Trophic & cultural phenology mismatch: photoperiod-cued avian migrants may fail to advance arrival as fast as temperature-cued Kaphal trees.",
+      "ecologicalRiskNe": "बोटबिरुवा तापक्रमअनुसार छिटो फल्ने तर आप्रवासी चराको आगमन पछि पर्दा पारिस्थितिक असन्तुलन बढ्ने।"
+    },
+    {
+      "id": "asar_15_ropai",
+      "species": "Oryza sativa (Paddy Calendar)",
+      "commonEn": "Asar 15 Ropai (Paddy Transplanting)",
+      "commonNe": "असार १५ रोपाइँ (धान रोपाइँ)",
+      "category": "Agri-Phenology",
+      "elevMin": 60,
+      "elevMax": 2000,
+      "historicWindow": "Ashadh–Shrawan (mid-Jun to mid-Aug; normal monsoon onset June 13)",
+      "shiftedWindow": "Delayed onset after June 13 pushes Ropai into late Ashadh–early Bhadra",
+      "historicMonths": { "2": { "level": "sow", "text": "Seed", "title": "Jestha: Nursery bed (Byad) preparation" }, "3": { "level": "peak", "text": "Ropai", "title": "Ashadh (Asar 15): National Paddy Transplanting peak" }, "4": { "level": "sow", "text": "Ropai", "title": "Shrawan: Completing rainfed hill & Terai transplanting" }, "7": { "level": "harvest", "text": "Harv", "title": "Kartik: Autumn paddy harvest" } },
+      "shiftedMonths": { "2": { "level": "sow", "text": "Dry?", "title": "Jestha: Pre-monsoon dry spells delay nursery beds" }, "3": { "level": "grow", "text": "Wait", "title": "Ashadh: Late monsoon onset (>June 13) stalls rainfed Ropai" }, "4": { "level": "shifted", "text": "Late!", "title": "Shrawan: Compressed transplanting window" }, "5": { "level": "shifted", "text": "Lag!", "title": "Bhadra: Late transplanting reduces grain yield" }, "7": { "level": "harvest", "text": "Harv", "title": "Kartik: Harvest exposed to late post-monsoon storms" } },
+      "ecologicalRisk": "Over 45% of Nepal's paddy depends on rainfed monsoon onset; every 10-day delay past June 13 pushes transplanting toward Bhadra and cuts rice productivity.",
+      "ecologicalRiskNe": "जून १३ पछि मनसुन ढिलो भित्रिँदा आकाशे पानीमा निर्भर धान रोपाइँ साउन–भदौमा सर्छ र उत्पादन घट्छ।"
+    },
+    {
+      "id": "kaiser_i_hind",
+      "species": "Teinopalpus imperialis",
+      "commonEn": "Kaiser-i-Hind Butterfly",
+      "commonNe": "कैसर-ए-हिन्द पुतली",
+      "category": "Butterfly",
+      "elevMin": 1800,
+      "elevMax": 3000,
+      "historicWindow": "Brief univoltine/bivoltine emergence May–early Jul (Jestha–Ashadh)",
+      "shiftedWindow": "Shifting toward Apr–Jun (Baisakh–Jestha) — high host/pollinator mismatch",
+      "historicMonths": { "2": { "level": "peak", "text": "Flight", "title": "Jestha: Brief high-canopy emergence in Phulchoki & eastern cloud forests" }, "3": { "level": "bloom", "text": "Late", "title": "Ashadh: Early-July upper ridge sightings" } },
+      "shiftedMonths": { "1": { "level": "shifted", "text": "Early!", "title": "Baisakh: Premature adult emergence risk in warm springs" }, "2": { "level": "peak", "text": "Flight", "title": "Jestha: Compressed window; risk of mismatch with Magnolia campbellii foliage" } },
+      "ecologicalRisk": "Protected CITES Appendix II mountain specialist with an ultra-brief adult flight window; desynchronization from larval host (Magnolia) leaf flush threatens local populations.",
+      "ecologicalRiskNe": "अत्यन्त छोटो उडान अवधि भएको संरक्षित हिमाली पुतली — चाम्प (Magnolia) को नयाँ पात र उडान समय नमिल्दा अस्तित्व संकटमा।"
+    },
+    {
+      "id": "suntala_ripening",
+      "species": "Citrus reticulata",
+      "commonEn": "Nepal Mandarin (Suntala) Ripening",
+      "commonNe": "सुन्तला पाक्ने समय (Suntala)",
+      "category": "Horticulture",
+      "elevMin": 800,
+      "elevMax": 1600,
+      "historicWindow": "Ripening & market harvest Oct–Jan (Kartik–Mangsir–Poush)",
+      "shiftedWindow": "Earlier ripening (Ashwin–Mangsir) & upward belt shift past 1,400 m",
+      "historicMonths": { "12": { "level": "bloom", "text": "Blsm", "title": "Chaitra: Citrus blossom & honeybee pollination" }, "7": { "level": "fruit", "text": "Early", "title": "Kartik: Early mandarin harvest (Tihar)" }, "8": { "level": "peak", "text": "Peak", "title": "Mangsir: Peak Syangja/Dhankuta Suntala supply" }, "9": { "level": "harvest", "text": "Late", "title": "Poush: Cool-slope late harvest" } },
+      "shiftedMonths": { "11": { "level": "shifted", "text": "Blsm!", "title": "Falgun: Earlier blossom exposed to pre-monsoon hail" }, "6": { "level": "shifted", "text": "Early!", "title": "Ashwin: Earlier sugar ripening in lower (<1,000 m) orchards" }, "7": { "level": "peak", "text": "Peak", "title": "Kartik: Peak harvest earlier" }, "8": { "level": "harvest", "text": "Upper", "title": "Mangsir: Productive belt shifting upslope as Diaphorina citri climbs past 1,400 m" } },
+      "ecologicalRisk": "Warming mid-hills allow the Asian Citrus Psyllid (Diaphorina citri, vector of Huanglongbing / Citrus Greening) to establish above 1,400 m, forcing orchards higher upslope.",
+      "ecologicalRiskNe": "तापक्रम वृद्धिले सिट्रस ग्रिनिङ सार्ने कीरा (Diaphorina citri) १,४०० मिटरभन्दा माथि उक्लिँदै गर्दा तल्लो सुन्तला बगानहरू जोखिममा।"
+    }
+  ]
+}

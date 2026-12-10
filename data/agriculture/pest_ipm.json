@@ -1,0 +1,350 @@
+{
+  "metadata": {
+    "title": "Nepal Crop Pest & Disease IPM Triage & 26 Banned Hazardous Pesticides",
+    "nepaliTitle": "नेपाल बाली रोग-कीरा एकीकृत व्यवस्थापन (IPM) र २६ प्रतिबन्धित विषादी",
+    "sources": [
+      {
+        "name": "Plant Quarantine and Pesticide Management Centre (PQPMC, MoALD)",
+        "url": "https://npponepal.gov.np"
+      },
+      {
+        "name": "NARC National Entomology & Plant Pathology Research Centres",
+        "url": "https://narc.gov.np"
+      }
+    ],
+    "safetyNotice": "Prioritize Cultural & Biological IPM first. Only apply PQPMC-registered pesticides when Economic Threshold Level (ETL) is exceeded, wear PPE, observe Pre-Harvest Intervals (PHI), and NEVER spray during honeybee foraging hours.",
+    "safetyNoticeNe": "पहिले कृषिकर्म र जैविक उपाय अपनाउनुहोस्। आर्थिक क्षति स्तर (ETL) नाघेमा मात्र PQPMC दर्ता विषादी सुरक्षित पोसाक लगाएर र मौरी चर्ने समयबाहेक छर्नुहोस्।"
+  },
+  "pests": [
+    {
+      "id": "fall-armyworm",
+      "crop": "Maize",
+      "cropNe": "मकै",
+      "name": "Fall Armyworm (FAW)",
+      "nepali": "अमेरिकन फौजी कीरा",
+      "scientific": "Spodoptera frugiperda",
+      "firstReportedNepal": "May 2019 (Gaindakot, Nawalpur — confirmed by NARC/PQPMC)",
+      "yieldLoss": "20–35% average (up to 70% in severe unmanaged late-sown maize)",
+      "etl": "20% seedlings with whorl damage (early vegetative) or 40% plants showing fresh frass/window-pane feeding (mid-whorl)",
+      "elevMaxM": 2200,
+      "elevationWarning": null,
+      "symptoms": [
+        {
+          "id": "faw_window",
+          "en": "Papery translucent 'window-pane' scraping & pinholes on young whorl leaves",
+          "ne": "कलिला पातमा झ्याल जस्तै पारदर्शी खुर्केको दाग र स-साना प्वाल"
+        },
+        {
+          "id": "faw_frass",
+          "en": "Moist sawdust-like yellow-brown frass packed inside maize funnel/whorl",
+          "ne": "मकैको गुभोमा काठको धुलो जस्तो भिजेको बिस्टा जम्मा भएको"
+        },
+        {
+          "id": "faw_ragged",
+          "en": "Ragged rows of shot-holes across unfurling leaves & boring at cob tip",
+          "ne": "पातहरू च्यातिएर लहरै प्वाल परेको र घोगाको टुप्पो खाएको"
+        },
+        {
+          "id": "faw_larva",
+          "en": "Caterpillar with inverted 'Y' on head & 4 dark spots arranged in a square on tail",
+          "ne": "लार्भाको टाउकोमा उल्टो 'Y' र पुच्छरमा चारकुने ४ वटा कालो थोप्ला"
+        }
+      ],
+      "culturalIpm": [
+        "Early and synchronized community planting to avoid peak moth waves.",
+        "Maize + legume (soybean/cowpea) intercropping and Desmodium/Napier push-pull strips.",
+        "Crush egg masses by hand and drop dry sand/wood ash/soil mix into early infested whorls.",
+        "Deep summer ploughing to expose pupae to sunlight and predatory birds."
+      ],
+      "biologicalIpm": [
+        "Install FAW pheromone traps (5 traps/ha) at sowing for early moth detection.",
+        "Conserve native egg parasitoids (Trichogramma, Telenomus remus), earwigs, and wasps.",
+        "Spray Bacillus thuringiensis (Bt) or Metarhizium rileyi / Beauveria bassiana against 1st–2nd instar larvae."
+      ],
+      "chemicalProtocol": [
+        {
+          "active": "Azadirachtin 1500 ppm (Neem biopesticide)",
+          "dosage": "3–5 mL/L water",
+          "timing": "First-line whorl spray at early window-pane detection (ETL)."
+        },
+        {
+          "active": "Spinosad 45% SC",
+          "dosage": "0.3 mL/L water",
+          "timing": "Direct spray into maize whorl when ETL exceeded; rotate active ingredients."
+        },
+        {
+          "active": "Emamectin benzoate 5% SG",
+          "dosage": "0.4 g/L water",
+          "timing": "Targeted whorl application in late afternoon; strictly avoid bee foraging hours."
+        }
+      ]
+    },
+    {
+      "id": "rice-blast",
+      "crop": "Rice",
+      "cropNe": "धान",
+      "name": "Rice Blast",
+      "nepali": "धानको मरुवा रोग",
+      "scientific": "Magnaporthe oryzae",
+      "firstReportedNepal": "Endemic nationwide (major epidemics in Jumla, Mid-Hills & humid Terai valleys)",
+      "yieldLoss": "10–30% typical; up to 60–80% during neck blast epidemics on susceptible landraces",
+      "etl": "5% leaf area showing spindle lesions at tillering/booting, or preventive spray at booting/heading in foggy endemic pockets",
+      "elevMaxM": 3050,
+      "elevationWarning": null,
+      "symptoms": [
+        {
+          "id": "rb_spindle",
+          "en": "Diamond / eye-shaped spindle lesions with grey-white center and brown margin on leaves",
+          "ne": "पातमा आँखा वा तर्कु आकारको बीचमा खरानी र किनारा खैरो थोप्ला"
+        },
+        {
+          "id": "rb_neck",
+          "en": "Blackish-brown rot at panicle neck causing white empty chaffy heads ('neck blast')",
+          "ne": "बालाको घाँटी कालो भई कुहिने र दाना नलाग्ने भुस बाला (घाँटी मरुवा)"
+        },
+        {
+          "id": "rb_node",
+          "en": "Dark brown-black discoloration and snapping at rice stem nodes",
+          "ne": "डाँठको आँख्ला कालो भई भाँचिने"
+        },
+        {
+          "id": "rb_dew",
+          "en": "Rapid spread during cool dewy nights, valley fog, or following heavy urea top-dressing",
+          "ne": "शित, कुहिरो वा युरिया मल बढी हालेपछि रोग तीव्र फैलिने"
+        }
+      ],
+      "culturalIpm": [
+        "Grow blast-tolerant NARC varieties (Khumal-4, Chandannath-1/-3, Sabitri).",
+        "Apply nitrogen (urea) in split doses; avoid excessive N and maintain continuous shallow water.",
+        "Use clean seed from disease-free plots and remove/compost infected straw stubbles.",
+        "Avoid overly dense nursery beds and late transplanting."
+      ],
+      "biologicalIpm": [
+        "Seed biopriming with Pseudomonas fluorescens or Trichoderma viride.",
+        "Incorporate silicon-rich rice husk ash into nurseries to strengthen leaf epidermis."
+      ],
+      "chemicalProtocol": [
+        {
+          "active": "Tricyclazole 75% WP",
+          "dosage": "0.6–1.0 g/L water (or 2 g/kg seed treatment)",
+          "timing": "Preventive/early curative at booting and 50% panicle emergence to prevent neck blast."
+        },
+        {
+          "active": "Kasugamycin 3% SL",
+          "dosage": "1.5–2.0 mL/L water",
+          "timing": "Curative foliar spray at initial spindle leaf lesions; alternate with Tricyclazole."
+        }
+      ]
+    },
+    {
+      "id": "potato-late-blight",
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "name": "Potato Late Blight",
+      "nepali": "आलुको डढुवा रोग",
+      "scientific": "Phytophthora infestans",
+      "firstReportedNepal": "Historical endemic (first documented late 19th century; severe in Terai sheetlahar & hill monsoon)",
+      "yieldLoss": "20–75% (total foliage collapse possible within 7–10 days under cool foggy spells)",
+      "etl": "Zero-tolerance preventive trigger once cool humid fog (10–20°C, >85% RH) lasts 48h, or on 1st water-soaked lesion",
+      "elevMaxM": 3600,
+      "elevationWarning": null,
+      "symptoms": [
+        {
+          "id": "lb_watersoak",
+          "en": "Irregular dark green to black water-soaked patches starting at leaf tips & margins",
+          "ne": "पातको टुप्पो र किनारामा पानीले भिजे जस्तो कालो-हरियो दाग"
+        },
+        {
+          "id": "lb_mold",
+          "en": "White cottony fungal ring on underside of leaves during humid morning dew",
+          "ne": "बिहानको शितमा पातको तल्लो भागमा सेतो कपास जस्तो ढुसी"
+        },
+        {
+          "id": "lb_stem",
+          "en": "Blackened soft stems & distinct foul rotting odor across blighted canopy",
+          "ne": "डाँठ कालो भई कुहिने र बालीबाट नराम्रो गन्ध आउने"
+        },
+        {
+          "id": "lb_tuber",
+          "en": "Reddish-brown granular dry rot directly beneath potato tuber skin",
+          "ne": "आलुको बोक्रामुनि खैरो-रातो सुख्खा दाग र कुहिने समस्या"
+        }
+      ],
+      "culturalIpm": [
+        "Plant late-blight-tolerant NARC varieties (Khumal Seto-1, Janak Dev, Khumal Ujjwal).",
+        "Use certified disease-free seed tubers and destroy volunteer potato cull piles.",
+        "Perform high earthing-up (ridging) to block sporangia washing down onto tubers.",
+        "Dehaulm (cut tops) 10–14 days before harvest if foliage becomes blighted."
+      ],
+      "biologicalIpm": [
+        "Enrich seedbeds with Trichoderma harzianum and well-decomposed compost.",
+        "Apply preventive 1% Bordeaux mixture in organic highland pockets prior to fog onset."
+      ],
+      "chemicalProtocol": [
+        {
+          "active": "Mancozeb 75% WP (contact protectant)",
+          "dosage": "2.0–2.5 g/L water",
+          "timing": "Preventive spray every 7–10 days before foggy sheetlahar / monsoon blight weather."
+        },
+        {
+          "active": "Metalaxyl 8% + Mancozeb 64% WP (systemic + contact)",
+          "dosage": "2.0–2.5 g/L water",
+          "timing": "Curative spray at first lesion appearance; limit to 2–3 sprays per crop to prevent resistance."
+        }
+      ]
+    },
+    {
+      "id": "tomato-leaf-miner",
+      "crop": "Tomato",
+      "cropNe": "गोलभेडा",
+      "name": "South American Tomato Leaf Miner",
+      "nepali": "गोलभेडाको टुटा कीरा (पात खन्ने कीरा)",
+      "scientific": "Tuta absoluta",
+      "firstReportedNepal": "May 2016 (Kathmandu Valley & Kavrepalanchok — confirmed by NARC Entomology)",
+      "yieldLoss": "50–100% in unprotected polyhouses and commercial mid-hill tomato belts",
+      "etl": "3–5 male moths/pheromone trap/week, or >5% leaflets showing fresh transparent blotch mines",
+      "elevMaxM": 2200,
+      "elevationWarning": null,
+      "symptoms": [
+        {
+          "id": "ta_mines",
+          "en": "Broad transparent papery blotch mines between leaf surfaces containing dark frass pellets",
+          "ne": "पातको भित्री तह खाएर पारदर्शी सेतो दाग र भित्र कालो बिस्टा"
+        },
+        {
+          "id": "ta_pinhole",
+          "en": "Pinholes near tomato fruit calyx/shoulder with internal tunnels & secondary rot",
+          "ne": "गोलभेडाको भेट्नो नजिक सानो प्वाल र फलभित्र कीराको सुरुङ"
+        },
+        {
+          "id": "ta_shoot",
+          "en": "Wilted apical growing buds and shoots bored by tiny cream-green larvae",
+          "ne": "बोटको कलिलो मुन्टा र टुप्पो कीराले छेडेर ओइलाउने"
+        },
+        {
+          "id": "ta_polyhouse",
+          "en": "Small silvery-brown moths fluttering at dusk inside plastic tunnels",
+          "ne": "प्लास्टिक टनेलभित्र साँझपख स-साना खैरो पुतली उड्ने"
+        }
+      ],
+      "culturalIpm": [
+        "Screen polyhouse vents with 40–50 mesh insect net and build double-door vestibules.",
+        "Hand-pick and bury or solarize mined leaves and bored fruits immediately.",
+        "Rotate tomato with non-solanaceous crops (cole crops, beans) and solarize soil between cycles."
+      ],
+      "biologicalIpm": [
+        "Deploy Tuta pheromone water-pan / delta traps (20–40 traps/ha mass trapping) plus sticky traps.",
+        "Conserve predatory mirid bugs (Nesidiocoris tenuis) and egg parasitoids (Trichogramma).",
+        "Integrate Bacillus thuringiensis (Bt) + Azadirachtin sprays targeting newly hatched larvae."
+      ],
+      "chemicalProtocol": [
+        {
+          "active": "Azadirachtin 1500 ppm",
+          "dosage": "3–5 mL/L water",
+          "timing": "Weekly preventive rotation alongside pheromone mass trapping."
+        },
+        {
+          "active": "Spinosad 45% SC",
+          "dosage": "0.3 mL/L water",
+          "timing": "Apply at ETL (>5% mined leaflets); rotate modes of action."
+        },
+        {
+          "active": "Emamectin benzoate 5% SG",
+          "dosage": "0.4 g/L water",
+          "timing": "Alternate with Spinosad; strictly enforce 5–7 day Pre-Harvest Interval before picking."
+        }
+      ]
+    },
+    {
+      "id": "citrus-greening",
+      "crop": "Citrus",
+      "cropNe": "सुन्तला / कागती",
+      "name": "Citrus Greening (Huanglongbing / HLB)",
+      "nepali": "सुन्तलाको ग्रिनिङ रोग (एचएलबी)",
+      "scientific": "Candidatus Liberibacter asiaticus (vector: Diaphorina citri)",
+      "firstReportedNepal": "1968 (Pokhara Valley, Kaski — major driver of mid-hill mandarin orchard decline)",
+      "yieldLoss": "30–100% progressive irreversible tree decline & unmarketable bitter fruit over 3–7 years",
+      "etl": "Presence of Asian Citrus Psyllid (Diaphorina citri) on tender flush OR any confirmed blotchy-mottle symptomatic tree",
+      "elevMaxM": 1400,
+      "elevationWarning": "CRITICAL ELEVATION RISK (<1,400 m): The insect vector Diaphorina citri (Asian Citrus Psyllid) thrives below 1,400 m (and is creeping upslope with warming). Citrus nurseries MUST be inside insect-proof screenhouses or sited above 1,400 m!",
+      "elevationWarningNe": "उचाइ चेतावनी (<१,४०० मि): रोग सार्ने सिट्रस सिला कीरा (Diaphorina citri) १,४०० मिटरमुनि सक्रिय हुन्छ। सुन्तला नर्सरी अनिवार्य जालीघरभित्र वा १,४०० मिटरमाथि मात्र स्थापना गर्नुहोस्!",
+      "symptoms": [
+        {
+          "id": "hlb_mottle",
+          "en": "Asymmetrical blotchy yellow-green mottling across leaf midrib (unlike symmetric Zn deficiency)",
+          "ne": "पातको मध्यनसाको दुवैतिर असमान पहेँलो-हरियो छिरबिरे दाग"
+        },
+        {
+          "id": "hlb_lopsided",
+          "en": "Small lopsided fruits staying green at bottom end with dark aborted seeds & bitter taste",
+          "ne": "फल सानो, बाङ्गो, तल्लो भाग हरियो नै रहने र स्वाद तितो-नुनिलो हुने"
+        },
+        {
+          "id": "hlb_dieback",
+          "en": "Branch twig dieback, upright 'rabbit-ear' shoots, and heavy premature fruit drop",
+          "ne": "हाँगा माथिबाट सुक्दै जाने र फल समय अगावै झर्ने"
+        },
+        {
+          "id": "hlb_psyllid",
+          "en": "Tiny angled brown jumping psyllids & waxy white tubules on tender flush (<1,400 m)",
+          "ne": "कलिला मुनामा ढल्केर बस्ने सिट्रस सिला कीरा र सेतो मैन जस्तो धागो (<१,४०० मि)"
+        }
+      ],
+      "culturalIpm": [
+        "Plant ONLY PCR-indexed, screenhouse-certified disease-free saplings (NARC / Citrus Development Centre).",
+        "Rogue (uproot) confirmed severely HLB-infected trees promptly to halt vector transmission.",
+        "Prohibit transporting budwood or open-field saplings from <1,400 m infected valleys into clean upper-hill pockets.",
+        "Apply balanced organic manure & Zn/B micronutrients so true HLB mottling is not confused with deficiency."
+      ],
+      "biologicalIpm": [
+        "Conserve psyllid parasitoid Tamarixia radiata, ladybird beetles, and hoverfly predators.",
+        "Deploy yellow sticky traps on orchard borders during spring & monsoon flush periods."
+      ],
+      "chemicalProtocol": [
+        {
+          "active": "NO chemical cure exists for HLB bacterium",
+          "dosage": "Rogue severely infected trees + plant certified saplings",
+          "timing": "Chemical intervention targets ONLY the psyllid vector (Diaphorina citri) on new vegetative flush."
+        },
+        {
+          "active": "Azadirachtin 1500 ppm / Horticultural Mineral Oil (HMO)",
+          "dosage": "3–5 mL/L (Neem) or 10–15 mL/L (HMO)",
+          "timing": "Spray on tender non-flowering flushes when psyllid nymphs appear."
+        },
+        {
+          "active": "PQPMC Vector Flush Protocol (systemic vector spray)",
+          "dosage": "Per PQPMC orchard label — strictly non-bloom flush only",
+          "timing": "NEVER spray during Falgun–Chaitra citrus flowering to protect Apis cerana & wild pollinators."
+        }
+      ]
+    }
+  ],
+  "bannedPesticides": [
+    { "rank": 1, "name": "Chlordane", "nepali": "क्लोरडेन", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; persistent soil/food-chain bioaccumulation" },
+    { "rank": 2, "name": "DDT", "nepali": "डिडिटी", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Persistent Organic Pollutant; chronic wildlife & human endocrine toxicity" },
+    { "rank": 3, "name": "Dieldrin", "nepali": "डाइएल्ड्रिन", "chemicalClass": "Organochlorine", "whoHazard": "Class Ia/Ib / POP", "reason": "Stockholm Convention POP; extreme acute & chronic neurotoxicity" },
+    { "rank": 4, "name": "Endrin", "nepali": "एन्ड्रिन", "chemicalClass": "Organochlorine", "whoHazard": "Class Ib / POP", "reason": "Stockholm Convention POP; lethal to aquatic ecosystems & birds" },
+    { "rank": 5, "name": "Aldrin", "nepali": "एल्ड्रिन", "chemicalClass": "Organochlorine", "whoHazard": "Class Ib / POP", "reason": "Stockholm Convention POP; converts to persistent Dieldrin in soil" },
+    { "rank": 6, "name": "Heptachlor", "nepali": "हेप्टाक्लोर", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; long environmental half-life & carcinogenicity risk" },
+    { "rank": 7, "name": "Mirex", "nepali": "माइरेक्स", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; extreme persistence & aquatic toxicity" },
+    { "rank": 8, "name": "Toxaphene", "nepali": "टोक्साफिन", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; high fish toxicity & bioaccumulation" },
+    { "rank": 9, "name": "BHC", "nepali": "बिएचसी (HCH)", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Persistent hexachlorocyclohexane isomers contaminating milk & soils" },
+    { "rank": 10, "name": "Lindane", "nepali": "लिन्डेन", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; neurotoxic & persistent groundwater contaminant" },
+    { "rank": 11, "name": "Phosphamidon", "nepali": "फस्फामिडोन", "chemicalClass": "Organophosphate", "whoHazard": "Class Ia (Extremely Hazardous)", "reason": "Extreme acute mammalian & avian toxicity; Rotterdam Convention PIC" },
+    { "rank": 12, "name": "Organo-mercury fungicide", "nepali": "अर्ग्यानो-मर्करी ढुसीनाशक", "chemicalClass": "Organomercury", "whoHazard": "Class Ia / Minamata", "reason": "Irreversible heavy-metal mercury neurotoxicity & seed-grain poisoning" },
+    { "rank": 13, "name": "Methyl parathion", "nepali": "मिथाइल पाराथियोन", "chemicalClass": "Organophosphate", "whoHazard": "Class Ia (Extremely Hazardous)", "reason": "Extreme acute farmer poisoning hazard & massive pollinator mortality" },
+    { "rank": 14, "name": "Monocrotophos", "nepali": "मोनोक्रोटोफस", "chemicalClass": "Organophosphate", "whoHazard": "Class Ib (Highly Hazardous)", "reason": "High acute human toxicity, severe bird & bee mortality; Rotterdam PIC" },
+    { "rank": 15, "name": "Endosulfan", "nepali": "इन्डोसल्फान", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; acute neurotoxin & lethal to fish/aquatic life" },
+    { "rank": 16, "name": "Phorate", "nepali": "फोरेट", "chemicalClass": "Organophosphate", "whoHazard": "Class Ia (Extremely Hazardous)", "reason": "Extremely toxic soil insecticide posing severe applicator poisoning risk" },
+    { "rank": 17, "name": "Carbofuran", "nepali": "कार्बोफ्युरान", "chemicalClass": "Carbamate", "whoHazard": "Class Ib (Highly Hazardous)", "reason": "High acute toxicity, groundwater leaching & fatal wildlife poisoning" },
+    { "rank": 18, "name": "Carbaryl", "nepali": "कार्बारिल", "chemicalClass": "Carbamate", "whoHazard": "Class II", "reason": "Severe honeybee toxicity & probable human carcinogenicity concern" },
+    { "rank": 19, "name": "Dichlorvos", "nepali": "डाइक्लोरभस (DDVP)", "chemicalClass": "Organophosphate", "whoHazard": "Class Ib (Highly Hazardous)", "reason": "High inhalation/dermal toxicity and frequent misuse on market vegetables" },
+    { "rank": 20, "name": "Triazophos", "nepali": "ट्रायाजोफस", "chemicalClass": "Organophosphate", "whoHazard": "Class Ib (Highly Hazardous)", "reason": "High acute toxicity & hazardous residue persistence on fresh produce" },
+    { "rank": 21, "name": "Benomyl", "nepali": "बेनोमिल", "chemicalClass": "Benzimidazole", "whoHazard": "Reproductive / Mutagenic", "reason": "Reproductive, developmental & mutagenic health risks; banned globally" },
+    { "rank": 22, "name": "Carbosulfan", "nepali": "कार्बोसल्फान", "chemicalClass": "Carbamate", "whoHazard": "Class II (Metabolizes to Carbofuran)", "reason": "Degrades into highly hazardous Carbofuran; severe bird & bee risk" },
+    { "rank": 23, "name": "Dicofol", "nepali": "डाइकोफोल", "chemicalClass": "Organochlorine", "whoHazard": "Class II / POP", "reason": "Stockholm Convention POP; structurally related to DDT & eggshell thinning" },
+    { "rank": 24, "name": "Chlorpyrifos", "nepali": "क्लोरपाइरिफस", "chemicalClass": "Organophosphate", "whoHazard": "Class II (Neurodevelopmental)", "reason": "Child neurodevelopmental toxicity, high residue exceedance & extreme bee hazard" },
+    { "rank": 25, "name": "Paraquat", "nepali": "पाराक्वाट", "chemicalClass": "Bipyridylium Herbicide", "whoHazard": "Class II (No Antidote)", "reason": "Fatal acute pulmonary toxicity with no effective antidote; high self-harm risk" },
+    { "rank": 26, "name": "Aluminium Phosphide 3g tablets", "nepali": "एलुमिनियम फस्फाइड (३ ग्राम चक्की)", "chemicalClass": "Fumigant", "whoHazard": "Class Ia (Fatal Phosphine Gas)", "reason": "3g retail tablet formulation banned due to fatal acute poisoning & lack of antidote" }
+  ]
+}

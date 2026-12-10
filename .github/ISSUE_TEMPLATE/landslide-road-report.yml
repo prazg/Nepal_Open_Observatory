@@ -1,0 +1,101 @@
+name: "Landslide & Road Corridor Hazard Report"
+description: "Non-emergency scientific record of a Nepal landslide, debris flow, or monsoon highway blockage for open DRR analysis."
+title: "[Landslide] "
+labels: ["citizen-science", "hazards", "monsoon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ⚠️ Emergency Disclaimer
+        **This form is for open-science hazard documentation ONLY and is NOT monitored for emergency response.**
+        For active emergencies in Nepal, call **NDRRMA Toll-Free 1149**, **Nepal Police 100**, or **Armed Police Force 1114** immediately.
+
+  - type: dropdown
+    id: hazard_type
+    attributes:
+      label: Mass-Movement Type (पहिरोको प्रकार)
+      options:
+        - "Shallow Rainfall-Triggered Landslide"
+        - "Deep-Seated Rotational / Rockslide"
+        - "Debris Flow / Flash Flood (Ledo / बाढी-पहिरो)"
+        - "Road-Cut Slope Failure"
+        - "Riverbank Erosion / Bridge Washout"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District & Highway / Corridor Name (जिल्ला र राजमार्ग/खण्ड)
+      placeholder: "e.g., Chitawan — Narayangadh–Mugling Highway (Tuinkhola)"
+    validations:
+      required: true
+
+  - type: input
+    id: bs_date
+    attributes:
+      label: Event Date & Time (BS / AD, NPT)
+      placeholder: "e.g., 2082-04-08 BS / 2025-07-24 AD, ~05:30 NPT"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (Latitude, Longitude in WGS84)
+      description: "Inside Nepal bounding box (Lat 26.35–30.45, Lon 80.06–88.20)."
+      placeholder: "e.g., 27.8492, 84.5581"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Approximate Elevation (m asl)
+      placeholder: "e.g., 310"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: road_status
+    attributes:
+      label: Road Corridor Impact (सडक अवस्था)
+      options:
+        - "Full highway blockage (two-way closed)"
+        - "Partial blockage (one-way alternating traffic)"
+        - "Rural / feeder road or trail blocked"
+        - "Off-road hillside / farmland affected"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rainfall_and_source
+    attributes:
+      label: Antecedent Rainfall Context & Verification Source
+      description: "Note 24h–72h rainfall if known (e.g., DHM station or local gauge), BIPAD incident ID, or public news/DoR notice URL."
+      placeholder: "Continuous heavy monsoon rain (>150 mm in 24h); verified via Department of Roads notice."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Open-Science Data Consent
+      options:
+        - label: "I confirm no private personal data is included and consent to releasing this record under CC-BY-4.0."
+          required: true

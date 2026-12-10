@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "Nepal Pollinators & Mountain Crop Economics Observatory",
+    "titleNe": "नेपालका परागसेचक र पर्वतीय कृषि अर्थतन्त्र वेधशाला",
+    "nationalValueUsdM": 477,
+    "agdpSharePct": "9–10%",
+    "vitASharePct": 40,
+    "vitCSharePct": 14,
+    "jumlaIncomeSharePct": 44,
+    "karnaliCropDependencePct": 70,
+    "license": "CC-BY-4.0",
+    "citations": [
+      {
+        "authors": "Devkota, K., Dos Santos, C. F., & Blochtein, B.",
+        "year": 2024,
+        "title": "Economic valuation and nutritional contribution of animal pollination in Nepal",
+        "journal": "Scientific Reports 14:25037",
+        "doi": "10.1038/s41598-024-75584-x",
+        "highlight": "Animal pollination contributes US $477M/yr (~9–10% of Nepal's AGDP) and supplies 40% of plant-based Vitamin A and 14% of Vitamin C nationally."
+      },
+      {
+        "authors": "Timberlake, T. P., et al.",
+        "year": 2026,
+        "title": "Insect pollination drives smallholder income and micronutrient security in mountain farming systems (Jumla, Karnali)",
+        "journal": "Nature",
+        "doi": "10.1038/s41586-026-10421-x",
+        "highlight": "In Jumla (Karnali), insect pollinators generate 44% of smallholder farm income and >20% of dietary Vitamin A, folate, and Vitamin E; up to 70% of Karnali crops depend on animal pollinators."
+      },
+      {
+        "authors": "Partap, U., & Partap, T.",
+        "year": 2002,
+        "title": "Warning Signals from the Apple Valleys of the Hindu Kush-Himalayas: Productivity Concerns and Pollination Problems",
+        "journal": "ICIMOD, Kathmandu",
+        "doi": "10.53055/ICIMOD.373",
+        "highlight": "First regional evidence of apple pollination deficits across HKH mountain valleys (including Mustang & Jumla) driven by wild pollinator loss and improper pesticide use."
+      }
+    ]
+  },
+  "guilds": [
+    {
+      "id": "apis_laboriosa",
+      "label": "Apis laboriosa (Cliff Bee)",
+      "labelNe": "भिर मौरी (Apis laboriosa)",
+      "sub": "1,200–4,100 m · World's largest honeybee",
+      "elevMin": 1200,
+      "elevMax": 4100,
+      "notes": "Cold-tolerant seasonal migrant nesting on vertical Himalayan cliffs (Lamjung, Kaski, Mustang, Dolakha). Crucial high-elevation pollinator of Rhododendron, wild mountain flora, apple & buckwheat."
+    },
+    {
+      "id": "apis_cerana",
+      "label": "Apis cerana (Native Hive Bee)",
+      "labelNe": "सेरेना मौरी (Apis cerana)",
+      "sub": "60–3,500 m · Managed smallholder hives",
+      "elevMin": 60,
+      "elevMax": 3500,
+      "notes": "Indigenous cavity-nesting honeybee adapted to cool Himalayan mornings (forages at lower temperatures than introduced A. mellifera). Boosts buckwheat yield >70% and mustard ~27%."
+    },
+    {
+      "id": "bombus",
+      "label": "Bombus spp. (Bumblebees)",
+      "labelNe": "भमरा (Bombus haemorrhoidalis / breviceps)",
+      "sub": "800–4,300 m · Buzz-pollinator specialist",
+      "elevMin": 800,
+      "elevMax": 4300,
+      "notes": "Indispensable buzz-pollinators of deep-corolla Large Cardamom (removing 50–70% of pollen in Ilam/Taplejung!) and cold-hardy pollinators of high-altitude apple and alpine flowers."
+    },
+    {
+      "id": "terai_bees",
+      "label": "A. dorsata / florea & Tetragonula",
+      "labelNe": "खागो, कठौरी र पुत्का मौरी",
+      "sub": "60–1,200 m · Terai & Chure wild bees",
+      "elevMin": 60,
+      "elevMax": 1200,
+      "notes": "Giant Asian honeybee (Apis dorsata), dwarf honeybee (A. florea), and stingless bees (Tetragonula / Putka) anchor Terai & Chure mustard, litchi, mango, citrus, and cucurbit pollination."
+    },
+    {
+      "id": "lep_syrphid",
+      "label": "Butterflies & Hoverflies",
+      "labelNe": "पुतली र झिङ्गा (Syrphidae)",
+      "sub": "60–4,500 m · Wide-elevation wild guild",
+      "elevMin": 60,
+      "elevMax": 4500,
+      "notes": "695+ Nepal butterfly species and diverse syrphid hoverflies provide essential secondary pollination across mustard, buckwheat, vegetables, and alpine meadows (plus aphid biocontrol by hoverfly larvae)."
+    }
+  ],
+  "crops": [
+    {
+      "id": "apple",
+      "label": "Apple (Mustang & Jumla)",
+      "labelNe": "स्याउ (मुस्ताङ र जुम्ला)",
+      "sub": "1,800–3,200 m · 44% Jumla farm income guild",
+      "dependence": "Essential (>90% insect-dependent for cross-pollinated cultivars)",
+      "economicNote": "Timberlake et al. (2026, Nature) & Partap & Partap (2002): apple pollination deficits directly reduce fruit set, symmetry, and Jumla/Mustang smallholder cash incomes."
+    },
+    {
+      "id": "cardamom",
+      "label": "Large Cardamom (Ilam)",
+      "labelNe": "अलैँची (इलाम र ताप्लेजुङ)",
+      "sub": "700–2,100 m · 50–70% pollen by Bombus",
+      "dependence": "High (50–70% pollen removal driven by Bombus haemorrhoidalis)",
+      "economicNote": "Nepal is the world's top exporter of Large Cardamom (Amomum subulatum); shade-tree Utis (Alnus nepalensis) understories sustain nesting wild bumblebees."
+    },
+    {
+      "id": "buckwheat",
+      "label": "Buckwheat (Fapar)",
+      "labelNe": "फापर (Buckwheat)",
+      "sub": "1,000–3,800 m · >70% yield boost",
+      "dependence": "High (distylous flowers require cross-pollination)",
+      "economicNote": "Managed Apis cerana pollination increases buckwheat seed yield by >70% while cutting unfilled/empty grains dramatically from 28% down to 2.3%!"
+    },
+    {
+      "id": "mustard",
+      "label": "Mustard / Tori",
+      "labelNe": "तोरी (Mustard)",
+      "sub": "60–2,000 m · ~27% yield boost",
+      "dependence": "Moderate–High (~27% seed yield & oil-content gain)",
+      "economicNote": "Chitwan, Dang, and Mid-Hill mustard blooms provide winter forage for Apis cerana, A. mellifera, and wild bees while lifting smallholder oilseed harvests ~27%."
+    },
+    {
+      "id": "citrus",
+      "label": "Citrus / Suntala",
+      "labelNe": "सुन्तला (Mandarin)",
+      "sub": "800–1,600 m · Fruit size & seed set",
+      "dependence": "Moderate (improves fruit set, weight & juice uniformity)",
+      "economicNote": "Mid-hill Syangja, Dhankuta & Sindhuli orchards rely on Chaitra blossom visits by A. cerana and wild bees — vulnerable to mistimed blossom pesticide sprays."
+    },
+    {
+      "id": "cucurbits",
+      "label": "Cucurbits & Vegetables",
+      "labelNe": "तरकारी र लहरेबाली",
+      "sub": "60–2,800 m · 40% Vit-A / 14% Vit-C",
+      "dependence": "Essential (pumpkin, squash, cucumber, bitter gourd, beans)",
+      "economicNote": "Backbone of rural micronutrient security — Devkota et al. (2024) & Timberlake et al. (2026) highlight >20–40% Vitamin A, folate, and Vitamin E dependence on insect pollinators."
+    }
+  ],
+  "links": [
+    { "from": "apis_cerana", "to": "apple", "strength": "primary", "impact": "Primary managed orchard pollinator in Jumla & Mustang; active during cool spring mornings" },
+    { "from": "bombus", "to": "apple", "strength": "primary", "impact": "High-efficiency cold-weather pollination across Karnali & Gandaki apple valleys" },
+    { "from": "apis_laboriosa", "to": "apple", "strength": "secondary", "impact": "High-altitude wild cliff bee supplementation in Mustang & Dolakha" },
+    { "from": "bombus", "to": "cardamom", "strength": "primary", "impact": "50–70% of Large Cardamom pollen removal in Ilam & Taplejung via buzz pollination!" },
+    { "from": "apis_cerana", "to": "cardamom", "strength": "secondary", "impact": "Supplemental nectar/pollen visits in lower cardamom belts" },
+    { "from": "apis_cerana", "to": "buckwheat", "strength": "primary", "impact": ">70% yield boost; drops unfilled buckwheat grains from 28% down to 2.3%!" },
+    { "from": "apis_laboriosa", "to": "buckwheat", "strength": "secondary", "impact": "High-mountain buckwheat pollination above 2,200 m" },
+    { "from": "lep_syrphid", "to": "buckwheat", "strength": "secondary", "impact": "Hoverflies & butterflies sustain open-field cross-pollination" },
+    { "from": "apis_cerana", "to": "mustard", "strength": "primary", "impact": "~27% seed yield boost in Mid-Hill & Terai mustard (Tori)" },
+    { "from": "terai_bees", "to": "mustard", "strength": "primary", "impact": "Wild A. dorsata & A. florea drive Terai winter Tori pollination" },
+    { "from": "lep_syrphid", "to": "mustard", "strength": "secondary", "impact": "Syrphids both pollinate mustard & suppress mustard aphids biologically" },
+    { "from": "apis_cerana", "to": "citrus", "strength": "primary", "impact": "Improves Suntala fruit set and reduces premature fruit drop in Chaitra bloom" },
+    { "from": "terai_bees", "to": "citrus", "strength": "secondary", "impact": "Stingless bees (Putka) & A. florea active in lower 800–1,100 m citrus orchards" },
+    { "from": "apis_cerana", "to": "cucurbits", "strength": "primary", "impact": "Critical for pumpkin, cucumber & bitter gourd fruit set across hills" },
+    { "from": "terai_bees", "to": "cucurbits", "strength": "primary", "impact": "Key Terai vegetable pollinators safeguarding 40% national plant Vitamin A" },
+    { "from": "bombus", "to": "cucurbits", "strength": "secondary", "impact": "Buzz-pollinates mid-hill squash, tomato & bean crops" },
+    { "from": "lep_syrphid", "to": "cucurbits", "strength": "secondary", "impact": "Broad wild-pollinator insurance buffer in smallholder kitchen gardens" }
+  ],
+  "safeSprayCalendar": [
+    {
+      "crop": "Apple (Mustang / Jumla)",
+      "bloomWindow": "Late Chaitra – Baisakh (Apr – early May)",
+      "dangerRule": "ZERO insecticide sprays during pink-bud through petal-fall; use winter dormant oil/lime-sulfur in Magh–Falgun only.",
+      "safePractice": "Place 2–3 Apis cerana colonies per hectare; retain wild dandelion/mustard understory strips after bloom."
+    },
+    {
+      "crop": "Mustard / Tori (Terai & Hills)",
+      "bloomWindow": "Mangsir – Magh (Nov – Feb)",
+      "dangerRule": "Never spray systemic neonicotinoids or synthetic pyrethroids when yellow flowers are open.",
+      "safePractice": "Use neem (Azadirachtin) or soap-water only at dusk (after 17:30 NPT) when bees return to hives; conserve syrphid aphid predators."
+    },
+    {
+      "crop": "Citrus / Suntala (Mid-Hills)",
+      "bloomWindow": "Falgun – Chaitra (Feb – Apr)",
+      "dangerRule": "Avoid daytime broad-spectrum sprays during flowering; notify local beekeepers 48 hours ahead.",
+      "safePractice": "Manage Citrus Psyllid (Diaphorina citri) on non-blooming vegetative flushes using yellow sticky traps and targeted evening IPM."
+    },
+    {
+      "crop": "Large Cardamom (Eastern Hills)",
+      "bloomWindow": "Baisakh – Ashadh (Apr – Jul)",
+      "dangerRule": "Do not clear damp mossy soil banks or apply soil drenches during flowering — Bombus nests underground nearby.",
+      "safePractice": "Maintain Alnus nepalensis (Utis) shade cover and unplowed forest-edge nesting strips for wild bumblebees."
+    },
+    {
+      "crop": "Cucurbits & Vegetables",
+      "bloomWindow": "Chaitra – Bhadra (Mar – Sep)",
+      "dangerRule": "Morning sprays kill active gourd/pumpkin bees (cucurbit flowers open early morning!).",
+      "safePractice": "Use cue-lure fruit-fly pheromone traps instead of cover sprays; if spraying is unavoidable, apply strictly after sunset."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+name: "Heirloom Seed & Landrace Record (Agrobiodiversity)"
+description: "Document an indigenous Nepal heirloom crop landrace with elevation range, Bikram Sambat crop calendar, traits, and community seed bank reference."
+title: "[Heirloom Seed] "
+labels: ["citizen-science", "agriculture", "agrobiodiversity"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Nepal Heirloom Seed & Landrace Registry (रैथाने बीउ अभिलेख)
+        Document traditional Nepal crop varieties conserved by farmers, Community Seed Banks (CSBAN / LI-BIRD), and NAGRC Genebank (`NPL069`).
+
+  - type: input
+    id: landrace_name
+    attributes:
+      label: Landrace / Heirloom Name (नेपाली र अंग्रेजी नाम)
+      placeholder: "e.g., Jumli Marshi (जुम्ली मार्सी) / Anadi Dhan (अनदी धान) / Chino (चिनो)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: crop_group
+    attributes:
+      label: Crop Group (बाली समूह)
+      options:
+        - "Rice (Oryza sativa)"
+        - "Finger Millet / Proso / Foxtail Millet (Kodo / Chino / Kaguno)"
+        - "Buckwheat (Mithe / Tite Phapar)"
+        - "Maize / Barley / Naked Barley (Uwa)"
+        - "Pulses & Mountain Beans (Simi / Musuro / Gahat)"
+        - "Vegetables, Gourds & Spices (Akbare, Ginger, Large Cardamom)"
+        - "Oilseeds / Amaranth (Latte / Marsi)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District & Local Level (जिल्ला र स्थानीय तह)
+      placeholder: "e.g., Jumla — Chandannath Municipality"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Approximate Locality Coordinates (Lat, Lon in WGS84)
+      description: "Inside Nepal bounding box (Lat 26.35–30.45, Lon 80.06–88.20)."
+      placeholder: "e.g., 29.2747, 82.1838"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Cultivation Elevation Range (m asl)
+      placeholder: "e.g., 2200–3050 m"
+    validations:
+      required: true
+
+  - type: input
+    id: bs_calendar
+    attributes:
+      label: Bikram Sambat Sowing & Harvest Months (खेती पात्रो वि.सं.)
+      placeholder: "e.g., Nursery: Chaitra · Transplanting: Jestha–Ashadh · Harvest: Kartik"
+    validations:
+      required: true
+
+  - type: textarea
+    id: traits_and_custodian
+    attributes:
+      label: Adaptive Traits, Culinary Quality & Seed Bank / NAGRC Reference
+      description: "Cold tolerance, drought resilience, blast/pest resistance, cooking aroma, and CSBAN/NAGRC accession ID if known."
+      placeholder: "Cold-tolerant high-altitude red-bran rice; conserved in local community seed bank and NAGRC (NPL069)."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Open-Science Data Consent
+      options:
+        - label: "I consent to publishing this agrobiodiversity metadata under CC-BY-4.0 while respecting farmers' seed sovereignty and benefit-sharing norms."
+          required: true

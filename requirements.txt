@@ -1,0 +1,12 @@
+# Prakriti Nepal · Nepal Open Observatory
+# ---------------------------------------------------------------------------
+# All core data-sync scripts (scripts/sync_*.py), QA validator (scripts/validate.py),
+# and unit tests (tests/test_observatory.py) run strictly on the Python 3.12+
+# standard library with ZERO external runtime dependencies required.
+#
+# Optional packages for interactive research notebooks / geospatial analysis:
+# (uncomment if desired in a local virtual environment)
+# nepali-datetime>=1.0.8
+# py-nepali>=0.2.0
+# geopandas>=1.0.0
+# duckdb>=1.1.0

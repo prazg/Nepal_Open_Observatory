@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Prakriti Nepal · Himalayan Vertical Elevation Transects & Warming Simulator",
+    "titleNe": "प्रकृति नेपाल · हिमाली उचाइ खण्ड र जलवायु तापक्रम सिम्युलेटर",
+    "elevationRangeM": [60, 8848.86],
+    "lapseRateCPer100m": 0.6,
+    "upslopeShiftMPerDegC": 167,
+    "license": "CC-BY-4.0",
+    "modelDisclaimer": "The climate warming slider applies an environmental lapse-rate approximation (~0.6 °C per 100 m → ~167 m upslope ecological isotherm shift per +1.0 °C warming) for exploratory education and scenario visualization; local impacts vary by aspect, rain-shadow microclimate, and land use.",
+    "sources": [
+      "Survey Department of Nepal & Mount Everest Joint Survey (8,848.86 m, 2020)",
+      "Department of Hydrology and Meteorology (DHM) Nepal Climate Normals (Lumle ~5,500 mm/yr; Jomsom ~270 mm/yr)",
+      "ICIMOD Hindu Kush Himalaya Assessment (2019) & Cryosphere Monitoring (Yala Glacier, Langtang)",
+      "Shrestha et al. (2012, PLoS ONE) & Ranjitkar et al. (2013, PLoS ONE) Himalayan phenology shifts"
+    ]
+  },
+  "transects": [
+    {
+      "id": "central",
+      "name": "Transect A · Central Himalaya (Chitwan → Annapurna → Jomsom)",
+      "nameNe": "खण्ड क · मध्य हिमालय (चितवन → अन्नपूर्ण → जोमसोम)",
+      "summary": "Crosses Nepal's sharpest orographic moisture gradient in <160 km: subtropical Chitwan floodplains (150 m), Pokhara valley (827 m), Nepal's wettest station Lumle (1,642 m, ~5,500 mm/yr), Annapurna Sanctuary (3,800 m), Annapurna I (8,091 m), and down into the Trans-Himalayan Jomsom rain-shadow (2,713 m, ~270 mm/yr — a >20× rainfall drop).",
+      "summaryNe": "१६० कि.मि. भित्रै नेपालको सबैभन्दा तीव्र वर्षा र उचाइ परिवर्तन: चितवन (१५० मि), पोखरा (८२७ मि), देशकै सर्वाधिक वर्षा हुने लुम्ले (१,६४२ मि, ~५,५०० मि.मि.), अन्नपूर्ण (३,८०० मि), अन्नपूर्ण प्रथम (८,०९१ मि) र वृष्टिछायाँ जोमसोम (२,७१३ मि, ~२७० मि.मि.)।",
+      "color": "#b8323e",
+      "maxPeakM": 8091,
+      "coords": [
+        [84.494, 27.575],
+        [84.560, 27.855],
+        [83.986, 28.209],
+        [83.817, 28.297],
+        [83.699, 28.401],
+        [83.876, 28.530],
+        [83.820, 28.596],
+        [83.723, 28.780]
+      ],
+      "waypoints": [
+        { "name": "Chitwan (Sauraha)", "nameNe": "चितवन (सौराहा)", "distPct": 4, "elevM": 150, "lat": 27.575, "lon": 84.494, "rainMm": 2150, "note": "Terai alluvial floodplain, Tiger & Rhino core habitat" },
+        { "name": "Pokhara Valley", "nameNe": "पोखरा उपत्यका", "distPct": 24, "elevM": 827, "lat": 28.209, "lon": 83.986, "rainMm": 3900, "note": "Humid karst valley; Phewa & Rupa wetlands" },
+        { "name": "Lumle (Wettest)", "nameNe": "लुम्ले (सर्वाधिक वर्षा)", "distPct": 39, "elevM": 1642, "lat": 28.297, "lon": 83.817, "rainMm": 5500, "note": "Orographic monsoon maximum (~5,500 mm/yr); citrus & cardamom belt" },
+        { "name": "Annapurna Sanctuary", "nameNe": "अन्नपूर्ण आधार शिविर", "distPct": 58, "elevM": 3800, "lat": 28.530, "lon": 83.876, "rainMm": 1800, "note": "Subalpine birch–rhododendron & alpine meadow transition" },
+        { "name": "Annapurna I", "nameNe": "अन्नपूर्ण प्रथम", "distPct": 76, "elevM": 8091, "lat": 28.596, "lon": 83.820, "rainMm": 450, "note": "8,091 m Himalayan rain barrier & glacial cryosphere" },
+        { "name": "Jomsom Rain-Shadow", "nameNe": "जोमसोम वृष्टिछायाँ", "distPct": 95, "elevM": 2713, "lat": 28.780, "lon": 83.723, "rainMm": 270, "note": "Trans-Himalayan arid gorge (~270 mm/yr, >20× drop from Lumle); apples & buckwheat" }
+      ]
+    },
+    {
+      "id": "eastern",
+      "name": "Transect B · Eastern Himalaya (Kechana Kalan 60 m → Ilam → Kanchenjunga)",
+      "nameNe": "खण्ड ख · पूर्वी हिमालय (केचना कवल ६० मि → इलाम → कञ्चनजङ्घा)",
+      "summary": "Spans Nepal's widest unbroken vertical biodiversity gradient from the country's lowest point at Kechana Kalan, Jhapa (60 m) through Ilam's orthodox tea and large cardamom slopes (1,600 m), Taplejung cloud forests (2,400 m), Olangchung Gola yak valleys (3,200 m), up to Kanchenjunga (8,586 m) — a global Indo-Himalayan hotspot for butterflies and Red Pandas.",
+      "summaryNe": "नेपालको सबैभन्दा होचो भूभाग केचना कवल झापा (६० मि) बाट इलामको चिया र अलैँची बगान (१,६०० मि), ताप्लेजुङ लेकाली वन (२,४०० मि), ओलाङचुङगोला (३,२०० मि) हुँदै कञ्चनजङ्घा हिमाल (८,५८६ मि) सम्मको जैविक विविधता खण्ड।",
+      "color": "#0f6e8c",
+      "maxPeakM": 8586,
+      "coords": [
+        [87.988, 26.365],
+        [87.990, 26.642],
+        [88.075, 26.868],
+        [87.768, 27.145],
+        [87.669, 27.352],
+        [87.781, 27.684],
+        [87.980, 27.792],
+        [88.147, 27.702]
+      ],
+      "waypoints": [
+        { "name": "Kechana Kalan, Jhapa", "nameNe": "केचना कवल, झापा", "distPct": 5, "elevM": 60, "lat": 26.365, "lon": 87.988, "rainMm": 2450, "note": "Nepal's lowest elevation (60 m); humid eastern Terai paddy belt" },
+        { "name": "Ilam (Tea & Cardamom)", "nameNe": "इलाम (चिया र अलैँची)", "distPct": 27, "elevM": 1600, "lat": 26.868, "lon": 88.075, "rainMm": 2600, "note": "Misty mid-hills: orthodox tea, large cardamom, first 1963 Mikania record" },
+        { "name": "Taplejung Cloud Forest", "nameNe": "ताप्लेजुङ लेकाली वन", "distPct": 49, "elevM": 2400, "lat": 27.352, "lon": 87.669, "rainMm": 2100, "note": "Red Panda bamboo forest, Rhododendron diversity hotspot" },
+        { "name": "Olangchung Gola", "nameNe": "ओलाङचुङगोला", "distPct": 68, "elevM": 3200, "lat": 27.684, "lon": 87.781, "rainMm": 1350, "note": "Subalpine Walung Sherpa valley, yak herding & Snow Leopard fringe" },
+        { "name": "Pangpema Alpine", "nameNe": "पाङ्पेमा अल्पाइन", "distPct": 83, "elevM": 5140, "lat": 27.792, "lon": 87.980, "rainMm": 650, "note": "High alpine tundra & Parnassius Apollo butterfly range" },
+        { "name": "Kanchenjunga", "nameNe": "कञ्चनजङ्घा", "distPct": 95, "elevM": 8586, "lat": 27.702, "lon": 88.147, "rainMm": 520, "note": "World's 3rd highest peak (8,586 m); Kanchenjunga Conservation Area" }
+      ]
+    }
+  ],
+  "belts": [
+    {
+      "id": "terai",
+      "name": "Terai Alluvial Plains",
+      "nameNe": "तराई समथर मैदान",
+      "elevMin": 60,
+      "elevMax": 500,
+      "meanTempC": 24.5,
+      "rainfallBandMm": "1,500–2,450 mm (East wetter than Far-West)",
+      "color": "#c98520",
+      "stapleCrops": ["Barkhe & Chaite Paddy (Dhan)", "Winter Wheat", "Mustard & Lentil", "Sugarcane", "Mango, Litchi & Banana"],
+      "butterflies": ["Common Mormon (Papilio polytes)", "Lime Butterfly (Papilio demoleus)", "Plain Tiger (Danaus chrysippus)", "Blue Pansy (Junonia orithya)", "Common Jezebel (Delias eucharis)"],
+      "birds": ["Bengal Florican (CR)", "Lesser Adjutant", "Sarus Crane", "White-rumped Vulture (CR)", "Greater Racket-tailed Drongo"],
+      "mammals": ["Royal Bengal Tiger (429 in 2026)", "Greater One-horned Rhino (752 in 2021)", "Asian Elephant", "Swamp Deer (Barasingha)", "Gharial (Riverine)"],
+      "hazards": ["Pre-monsoon heatwaves (>42 °C)", "Monsoon river inundation (Koshi, Narayani, Karnali)", "Mikania micrantha choking 44% of Chitwan core rhino grasslands"],
+      "warmingAlert": "Intensifying >42 °C pre-monsoon heatwaves shorten winter wheat grain-filling, while Mikania micrantha and Parthenium hysterophorus expand across disturbed riverine floodplains."
+    },
+    {
+      "id": "siwalik",
+      "name": "Siwalik / Chure Foothills",
+      "nameNe": "चुरे / शिवालिक पहाड",
+      "elevMin": 500,
+      "elevMax": 1000,
+      "meanTempC": 21.0,
+      "rainfallBandMm": "1,800–2,800 mm",
+      "color": "#7b9b34",
+      "stapleCrops": ["Maize (Makai)", "Upland Rice (Ghaiya)", "Ginger & Turmeric", "Black Gram (Mas)", "Subtropical Citrus & Guava"],
+      "butterflies": ["Paris Peacock (Papilio paris)", "Common Map (Cyrestis thyodamas)", "Great Orange-tip (Hebomoia glaucippe)", "Blue Oakleaf (Kallima horsfieldi)"],
+      "birds": ["Great Hornbill (Buceros bicornis)", "Red-headed Trogon", "Blue-bearded Bee-eater", "Emerald Dove"],
+      "mammals": ["Sloth Bear (Melursus ursinus)", "Gaur (Bos gaurus)", "Common Leopard", "Barking Deer & Sambar"],
+      "hazards": ["Fragile unconsolidated sandstone erosion & debris flows", "Dry-season Sal forest wildfires (Dadhelo)", "Groundwater recharge loss feeding Terai Bhabar aquifers"],
+      "warmingAlert": "Chromolaena odorata (Seto Banmara) and Lantana camara rapidly colonize fire-opened Chure slopes; extreme monsoon cloudbursts frequently exceed Dahal & Hasegawa (2008) landslide thresholds."
+    },
+    {
+      "id": "midhills",
+      "name": "Lower Mid-Hills (Subtropical–Warm Temperate)",
+      "nameNe": "तल्लो मध्य पहाड",
+      "elevMin": 1000,
+      "elevMax": 2000,
+      "meanTempC": 16.5,
+      "rainfallBandMm": "1,400–5,500 mm (Lumle peak ~5,500 mm/yr)",
+      "color": "#1b6e4b",
+      "stapleCrops": ["Terraced Paddy & Maize", "Finger Millet (Kodo)", "Mandarin (Suntala)", "Large Cardamom (Alaichi)", "Orthodox Tea (Ilam) & Arabica Coffee"],
+      "butterflies": ["Spangle (Papilio protenor)", "Common Peacock (Papilio bianor)", "Indian Red Admiral (Vanessa indica)", "Krishna Peacock (Papilio krishna)"],
+      "birds": ["Spiny Babbler (Turdoides nipalensis — Nepal Endemic!)", "Indian Cuckoo (Kaphal Pakyo)", "Kalij Pheasant", "Blue Whistling Thrush"],
+      "mammals": ["Clouded Leopard", "Chinese Pangolin (Manis pentadactyla)", "Assamese Macaque", "Yellow-throated Marten"],
+      "hazards": ["Highway-cut monsoon landslides (Prithvi & Araniko)", "74% of surveyed municipalities reporting drying springs (Mul)", "Pre-monsoon hailstorms damaging citrus blossoms"],
+      "warmingAlert": "Citrus Greening vector (Diaphorina citri) is pushing past 1,400 m into prime Suntala mandarin orchards! Ageratina adenophora (Kalo Banmara) creeps higher; Lali Gurans and Kaphal bloom 15–30 days earlier."
+    },
+    {
+      "id": "temperate",
+      "name": "Upper Temperate Cloud Forest",
+      "nameNe": "समशीतोष्ण लेकाली वन",
+      "elevMin": 2000,
+      "elevMax": 3000,
+      "meanTempC": 11.0,
+      "rainfallBandMm": "1,200–3,200 mm (Mustang rain-shadow ~270 mm)",
+      "color": "#0f6e8c",
+      "stapleCrops": ["Mountain Apple (Mustang & Jumla)", "Jumli Marshi Cold-Tolerant Rice (up to ~3,050 m)", "Buckwheat (Fapar)", "Barley (Jau), Potato & Timur Pepper"],
+      "butterflies": ["Kaiser-i-Hind (Teinopalpus imperialis, 1,800–3,000 m)", "Bhutan Glory (Bhutanitis lidderdalii)", "Golden Sapphire", "Himalayan Oakblue"],
+      "birds": ["Satyr Tragopan (Tragopan satyra)", "Cheer Pheasant", "Fire-tailed Myzornis", "Rufous-bellied Niltava"],
+      "mammals": ["Red Panda (Ailurus fulgens)", "Himalayan Black Bear", "Himalayan Goral", "Musk Deer (upper edge)"],
+      "hazards": ["Apple pollination deficit & reduced winter chilling hours", "Cloud-forest drying & wild bamboo die-off", "Wildfires climbing above 2,500 m"],
+      "warmingAlert": "Kaiser-i-Hind (Teinopalpus imperialis) faces phenological mismatch with Magnolia host flushing; declining winter chill shifts Mustang/Jumla apple zones upslope; Ageratina encroaches past 2,600 m."
+    },
+    {
+      "id": "subalpine",
+      "name": "Subalpine Birch–Fir–Rhododendron Belt",
+      "nameNe": "उप-हिमाली क्षेत्र",
+      "elevMin": 3000,
+      "elevMax": 4000,
+      "meanTempC": 5.5,
+      "rainfallBandMm": "600–1,800 mm (Trans-Himalayan valleys 250–400 mm)",
+      "color": "#394989",
+      "stapleCrops": ["Bitter Buckwheat (Tite Fapar)", "Naked Barley (Uwa)", "Seed Potato", "Yak & Chauri Transhumant Pastoralism (Kharka)"],
+      "butterflies": ["Mountain Tortoiseshell (Aglais rizana)", "High-altitude Blues (Albulina)", "Clouded Yellows (Colias)", "Lower Apollo fringe"],
+      "birds": ["Himalayan Monal (Danphe — National Bird)", "Blood Pheasant (Ithaginis cruentus)", "Grandala", "Spotted Nutcracker"],
+      "mammals": ["Himalayan Musk Deer (Moschus leucogaster)", "Himalayan Tahr", "Red Panda (lower cloud-bamboo edge)", "Snow Leopard (winter foray)"],
+      "hazards": ["Treeline encroachment into grazing pastures", "Winter snow-drought depleting spring meltwater", "Unseasonal frost after early Rhododendron budbreak"],
+      "warmingAlert": "Birch (Betula utilis) and fir treeline migrates upslope ~167 m per +1 °C, shrinking open alpine meadows while Lali Gurans blooms 15–30 days earlier."
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine Tundra & High Kharka Meadows",
+      "nameNe": "अल्पाइन पाटन र खर्क",
+      "elevMin": 4000,
+      "elevMax": 5200,
+      "meanTempC": -1.0,
+      "rainfallBandMm": "300–900 mm (predominantly snow)",
+      "color": "#68529e",
+      "stapleCrops": ["Non-arable; Yak Summer Grazing (Kharka)", "Yarsagumba (Ophiocordyceps sinensis)", "High-Altitude MAPs (Kutki, Jatamansi, Panchaunle)"],
+      "butterflies": ["Common Blue Apollo (Parnassius hardwickii)", "Regal Apollo (Parnassius epaphus)", "High-altitude Clouded Yellows (Colias berylla)"],
+      "birds": ["Tibetan Snowcock", "Snow Partridge", "Bearded Vulture (Lammergeier)", "Himalayan Griffon", "Alpine Accentor"],
+      "mammals": ["Snow Leopard (Panthera uncia)", "Blue Sheep / Bharal (Pseudois nayaur)", "Himalayan Marmot", "Royle's Pika (Ochotona roylei)"],
+      "hazards": ["Permafrost thaw & high-slope rockfall", "Yarsagumba turf desiccation & habitat compression", "Rapid moraine glacial lake expansion (Imja, Tsho Rolpa, Thulagi)"],
+      "warmingAlert": "Mountaintop Extinction Squeeze: Parnassius Apollo butterflies, Yarsagumba alpine turf, and Pika/Snow Leopard habitats lose area rapidly as subalpine shrubs push past 4,300 m!"
+    },
+    {
+      "id": "nival",
+      "name": "Nival & Glacial Cryosphere",
+      "nameNe": "हिमाली तथा हिमनदी क्षेत्र",
+      "elevMin": 5200,
+      "elevMax": 8848.86,
+      "meanTempC": -12.0,
+      "rainfallBandMm": "200–600 mm snow water equivalent",
+      "color": "#5889b5",
+      "stapleCrops": ["Permanent Snow, Rock & Glacial Water Towers (Koshi, Gandaki & Karnali Headwaters)"],
+      "butterflies": ["Wind-assisted trans-Himalayan migrants (Painted Lady Vanessa cardui near ~5,400 m passes)"],
+      "birds": ["Bar-headed Goose (Anser indicus, migrating >7,000 m)", "Yellow-billed Chough (recorded >8,000 m)", "Himalayan Griffon"],
+      "mammals": ["Snow Leopard high-ridge crossings (to ~5,600 m)", "High-elevation Pika fringe"],
+      "hazards": ["Accelerated glacier thinning (Yala Glacier projected to disappear within decades)", "Glacial Lake Outburst Flood (GLOF) hazard", "Ice/rock avalanches from destabilized permafrost"],
+      "warmingAlert": "Cryosphere Emergency: Benchmark Yala Glacier (Langtang, ~5,100–5,700 m) faces near-total disappearance under +2 °C warming; snowline retreat (~167 m/°C) destabilizes moraine-dammed lakes."
+    }
+  ],
+  "mapLayers": {
+    "climateStations": [
+      { "name": "Kechana / Bhadrapur (60–91 m)", "lat": 26.571, "lon": 88.080, "detail": "Eastern Terai humid monsoon entry (~2,450 mm/yr)" },
+      { "name": "Taplejung (1,732 m)", "lat": 27.350, "lon": 87.670, "detail": "Eastern mid-hill reference station (~2,000 mm/yr)" },
+      { "name": "Kathmandu TIA (1,337 m)", "lat": 27.697, "lon": 85.359, "detail": "Central valley climatology (~1,450 mm/yr; winter inversion AQI)" },
+      { "name": "Rampur, Chitwan (228 m)", "lat": 27.651, "lon": 84.351, "detail": "Inner Terai agricultural & NARC benchmark (~2,100 mm/yr)" },
+      { "name": "Pokhara Airport (827 m)", "lat": 28.201, "lon": 83.982, "detail": "High-precipitation valley (~3,900 mm/yr)" },
+      { "name": "Lumle (1,642 m — Wettest)", "lat": 28.297, "lon": 83.817, "detail": "Nepal's wettest station (~5,500 mm/yr orographic monsoon)" },
+      { "name": "Jomsom (2,713 m — Rain-Shadow)", "lat": 28.780, "lon": 83.723, "detail": "Trans-Himalayan arid station (~270 mm/yr — >20× drop vs Lumle!)" },
+      { "name": "Jumla (2,363 m)", "lat": 29.274, "lon": 82.183, "detail": "Karnali high-mountain station (~800 mm/yr; Marshi & apple valley)" },
+      { "name": "Dhangadhi (187 m)", "lat": 28.705, "lon": 80.590, "detail": "Far-West Terai pre-monsoon heatwave hotspot (>43 °C peaks)" }
+    ],
+    "priorityIBAs": [
+      { "name": "Koshi Tappu Wildlife Reserve (IBA)", "lat": 26.645, "lon": 87.012, "detail": "Ramsar wetland · Wild Water Buffalo & >500 bird species" },
+      { "name": "Chitwan National Park (IBA)", "lat": 27.534, "lon": 84.452, "detail": "UNESCO World Heritage · Bengal Florican, Tigers & 752-Rhino hub" },
+      { "name": "Phulchoki Mountain Forest (IBA)", "lat": 27.575, "lon": 85.405, "detail": "2,762 m cloud forest · Premier Kathmandu birding & butterfly IBA" },
+      { "name": "Shivapuri–Nagarjun NP (IBA)", "lat": 27.805, "lon": 85.390, "detail": "Spiny Babbler & Kathmandu watershed oak-rhododendron forest" },
+      { "name": "Annapurna Conservation Area (IBA)", "lat": 28.470, "lon": 83.950, "detail": "7,629 km² · All 6 Himalayan pheasants including Danphe" },
+      { "name": "Bardia National Park (IBA)", "lat": 28.450, "lon": 81.417, "detail": "Western Terai Arc Landscape · Tigers, Floricans & Gharials" },
+      { "name": "Shuklaphanta National Park (IBA)", "lat": 28.840, "lon": 80.220, "detail": "Largest contiguous Terai grassland (Phanta) & Swamp Deer herd" },
+      { "name": "Sagarmatha National Park (IBA)", "lat": 27.932, "lon": 86.715, "detail": "High-alpine Snowcock, Impeyan Monal & glacial peaks to 8,848.86 m" },
+      { "name": "Kanchenjunga Conservation Area (IBA)", "lat": 27.710, "lon": 87.920, "detail": "Eastern Himalayan Endemic Bird Area & Red Panda sanctuary" }
+    ],
+    "highwayCorridors": [
+      {
+        "name": "Prithvi & Narayangadh–Mugling Corridor",
+        "color": "#c94432",
+        "detail": "Nepal's busiest lifeline highway; chronic monsoon rockfall & debris-slide chokepoints (Krishna Bhir, Tuin Khola, Simaltal)",
+        "coords": [[85.324, 27.717], [85.130, 27.735], [84.785, 27.810], [84.560, 27.855], [84.430, 27.700]]
+      },
+      {
+        "name": "Araniko Highway (Kathmandu–Kodari)",
+        "color": "#b8323e",
+        "detail": "Trans-Himalayan Bhotekoshi corridor; post-2015 earthquake & Jure landslide hazard zone",
+        "coords": [[85.324, 27.717], [85.550, 27.630], [85.720, 27.755], [85.890, 27.875], [85.958, 27.970]]
+      },
+      {
+        "name": "East–West Mahendra Highway (TAL Wildlife Crossings)",
+        "color": "#b86f09",
+        "detail": "Terai Arc Landscape highway bisecting Chitwan–Barandabhar, Banke, Bardia & Shuklaphanta wildlife corridors",
+        "coords": [[80.180, 28.960], [80.600, 28.710], [81.450, 28.340], [82.520, 27.840], [83.460, 27.690], [84.430, 27.680], [85.930, 26.890], [87.280, 26.660], [88.140, 26.645]]
+      },
+      {
+        "name": "Karnali Highway (Surkhet–Jumla)",
+        "color": "#394989",
+        "detail": "Steep Karnali river-gorge road linking Surkhet to Jumla apple & Marshi rice markets; acute monsoon slope instability",
+        "coords": [[81.617, 28.595], [81.590, 28.940], [81.690, 29.145], [81.940, 29.190], [82.183, 29.274]]
+      }
+    ],
+    "seedBanks": [
+      { "name": "Kachorwa Community Seed Bank (Bara)", "lat": 26.912, "lon": 85.158, "detail": "Flagship Terai LI-BIRD/NARC seed bank preserving >80 local paddy landraces" },
+      { "name": "Begnas Agro-Biodiversity Seed Bank (Kaski)", "lat": 28.176, "lon": 84.095, "detail": "Mid-hill aromatic rice (Jethobudho, Anadi), taro & finger millet repository" },
+      { "name": "Talium Marshi Seed Hub (Jumla)", "lat": 29.265, "lon": 82.225, "detail": "World's highest-altitude cold-tolerant rice (Jumli Marshi) & native bean vault" },
+      { "name": "Ghanpokhara High-Hill Seed Bank (Lamjung)", "lat": 28.315, "lon": 84.332, "detail": "Gurung mountain agro-biodiversity: naked barley, amaranth & cold-hardy millet" },
+      { "name": "Masuriya Tharu Seed Bank (Kailali)", "lat": 28.742, "lon": 80.835, "detail": "Far-West flood- & drought-tolerant indigenous Tharu rice & lentil varieties" },
+      { "name": "Ilam Cardamom & Hill Seed Hub (Koshi)", "lat": 26.911, "lon": 87.926, "detail": "Eastern hill large cardamom cultivars (Ramsai, Golsai) & buckwheat landraces" }
+    ]
+  }
+}

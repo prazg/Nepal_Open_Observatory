@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "title": "Nepal Microclimate Stations, Rain Shadow & Himalayan Cryosphere",
+    "titleNe": "नेपाल सूक्ष्म जलवायु केन्द्र, वृष्टिछाया र हिमाली हिमनदी",
+    "sources": [
+      "DHM (2017). Observed Climate Trend Analysis in the Districts and Physiographic Regions of Nepal (1971–2014)",
+      "ICIMOD HI-WISE (2023). Water, Ice, Society, and Ecosystems in the Hindu Kush Himalaya",
+      "Bajracharya et al. (2014). Glacier Status in Nepal and Decadal Change from 1980 to 2010 (ICIMOD)",
+      "ICIMOD & UNDP (2020). Inventory of Glacial Lakes and Identification of Potentially Dangerous Glacial Lakes in Koshi, Gandaki, and Karnali River Basins",
+      "Ev-K2-CNR / NCO-P Pyramid Observatory (Khumbu, 5,050 m)"
+    ]
+  },
+  "rainShadowSpotlight": {
+    "wetStationId": "lumle",
+    "dryStationId": "jomsom",
+    "ratioFactor": 19.7,
+    "displayRatio": "20×",
+    "distanceKmApprox": 54,
+    "barrier": "Annapurna – Dhaulagiri Massif (>8,000 m)",
+    "summaryEn": "Moisture-laden Bay of Bengal air slams into the southern Annapurna slopes at Lumle (#814, 1,642 m), unloading ~5,425 mm/yr. Just ~54 km north across the Annapurna–Dhaulagiri barrier, descending dry air gives Jomsom (#601, 2,713 m) only ~275 mm/yr — a dramatic ~20× rain-shadow drop.",
+    "summaryNe": "बङ्गालको खाडीबाट आएको मनसुनी हावा अन्नपूर्णको दक्षिणी ढलान लुम्ले (#८१४, १,६४२ मि) मा ठोक्किएर वार्षिक करिब ५,४२५ मिमि वर्षा गर्छ। तर करिब ५४ किमी उत्तर अन्नपूर्ण–धौलागिरि पारि जोमसोम (#६०१, २,७१३ मि) मा मात्र २७५ मिमि वर्षा हुन्छ — झण्डै २० गुणा वृष्टिछाया गिरावट!"
+  },
+  "everestRainGradient": [
+    { "station": "Lukla", "elevM": 2860, "annualRainMm": 2300, "note": "Lower Khumbu gateway; receives strong monsoon moisture funneling up Dudh Koshi." },
+    { "station": "Namche Bazaar", "elevM": 3440, "annualRainMm": 1150, "note": "~50% precipitation drop over just ~13 km horizontal distance up-valley from Lukla." },
+    { "station": "Khumbu Pyramid (NCO-P)", "elevM": 5050, "annualRainMm": 500, "note": "High-alpine WMO GAW climate observatory; arid nival regime near Everest base." }
+  ],
+  "climateStations": [
+    {
+      "id": "lumle",
+      "name": "Lumle",
+      "nameNe": "लुम्ले",
+      "dhmId": "#814",
+      "district": "Kaski",
+      "zone": "Mid-Hills (Annapurna Windward)",
+      "elevM": 1642,
+      "lat": 28.297,
+      "lon": 83.817,
+      "annualRainMm": 5425,
+      "rainRange": "5,200–5,600 mm",
+      "summerMaxC": 24,
+      "winterMinC": 4,
+      "feature": "Wettest DHM climate station in Nepal; intense orographic lifting against the southern Annapurna massif."
+    },
+    {
+      "id": "pokhara_airport",
+      "name": "Pokhara Airport",
+      "nameNe": "पोखरा विमानस्थल",
+      "dhmId": "#804",
+      "district": "Kaski",
+      "zone": "Mid-Hill Valley",
+      "elevM": 827,
+      "lat": 28.200,
+      "lon": 83.982,
+      "annualRainMm": 3825,
+      "rainRange": "3,600–4,000 mm",
+      "summerMaxC": 31,
+      "winterMinC": 7,
+      "feature": "Intense nocturnal valley-mountain convergence produces Nepal's wettest major city microclimate."
+    },
+    {
+      "id": "jomsom",
+      "name": "Jomsom",
+      "nameNe": "जोमसोम",
+      "dhmId": "#601",
+      "district": "Mustang",
+      "zone": "Trans-Himalaya (Rain Shadow)",
+      "elevM": 2713,
+      "lat": 28.781,
+      "lon": 83.723,
+      "annualRainMm": 275,
+      "rainRange": "250–300 mm",
+      "summerMaxC": 23,
+      "winterMinC": -2,
+      "feature": "20× rain-shadow drop north of Lumle across Annapurna–Dhaulagiri; iconic strong afternoon Kali Gandaki gorge winds."
+    },
+    {
+      "id": "kathmandu_tia",
+      "name": "Kathmandu (TIA)",
+      "nameNe": "काठमाडौं (त्रिभुवन विमानस्थल)",
+      "dhmId": "#1030",
+      "district": "Kathmandu",
+      "zone": "Mid-Hill Bowl Valley",
+      "elevM": 1336,
+      "lat": 27.700,
+      "lon": 85.359,
+      "annualRainMm": 1445,
+      "rainRange": "1,350–1,550 mm",
+      "summerMaxC": 29,
+      "winterMinC": 2,
+      "feature": "Mild temperate-subtropical bowl climate with winter radiation inversions and Sept 2024 239.7 mm/24h extreme record."
+    },
+    {
+      "id": "biratnagar",
+      "name": "Biratnagar",
+      "nameNe": "विराटनगर",
+      "dhmId": "DHM-1319",
+      "district": "Morang",
+      "zone": "Eastern Terai",
+      "elevM": 72,
+      "lat": 26.481,
+      "lon": 87.264,
+      "annualRainMm": 1750,
+      "rainRange": "1,650–1,900 mm",
+      "summerMaxC": 35,
+      "winterMinC": 9,
+      "feature": "First lowland belt hit by June 13 monsoon onset and energetic pre-monsoon Nor'wester thunderstorms."
+    },
+    {
+      "id": "nepalgunj",
+      "name": "Nepalgunj",
+      "nameNe": "नेपालगञ्ज",
+      "dhmId": "DHM-0416",
+      "district": "Banke",
+      "zone": "Western Terai",
+      "elevM": 165,
+      "lat": 28.103,
+      "lon": 81.667,
+      "annualRainMm": 1350,
+      "rainRange": "1,250–1,450 mm",
+      "summerMaxC": 40,
+      "winterMinC": 8,
+      "feature": "Extreme pre-monsoon heatwaves (Loo winds often >42 °C) contrasted with winter Sheetlahar cold-wave fog."
+    },
+    {
+      "id": "jumla",
+      "name": "Jumla",
+      "nameNe": "जुम्ला",
+      "dhmId": "DHM-0303",
+      "district": "Jumla",
+      "zone": "High Mountain Valley",
+      "elevM": 2363,
+      "lat": 29.274,
+      "lon": 82.193,
+      "annualRainMm": 775,
+      "rainRange": "700–850 mm",
+      "summerMaxC": 25,
+      "winterMinC": -4,
+      "feature": "Semi-arid Karnali climate nourished by winter Western Disturbance snow; famed for high-altitude apples & Jumli Marshi rice."
+    },
+    {
+      "id": "khumbu_pyramid",
+      "name": "Khumbu Pyramid (NCO-P)",
+      "nameNe": "खुम्बु पिरामिड (एनसीओ-पी)",
+      "dhmId": "NCO-P / EV-K2",
+      "district": "Solukhumbu",
+      "zone": "High Alpine / Nival",
+      "elevM": 5050,
+      "lat": 27.959,
+      "lon": 86.813,
+      "annualRainMm": 500,
+      "rainRange": "450–550 mm",
+      "summerMaxC": 7,
+      "winterMinC": -15,
+      "feature": "High-altitude Everest observatory completing the steep Khumbu drop: Lukla (2,860 m, ~2,300 mm) → Namche (3,440 m, 50% drop) → Pyramid (5,050 m, ~500 mm)."
+    }
+  ],
+  "cryosphereBenchmarks": {
+    "edwDhm2017": {
+      "study": "DHM (2017) Observed Climate Trend Analysis (1971–2014)",
+      "allNepalTmaxPerYr": 0.056,
+      "allNepalTmaxPerDecade": 0.56,
+      "teraiTmaxPerYr": 0.021,
+      "manangTmaxPerYrRange": "0.086–0.12",
+      "manangTmaxMidPerYr": 0.103,
+      "summary": "High-mountain districts warm up to 4–5× faster than the Terai plains — classic Himalayan Elevation-Dependent Warming (EDW)."
+    },
+    "hiWise2023": {
+      "study": "ICIMOD HI-WISE (2023)",
+      "accelerationPercent": 65,
+      "massBalance2000_2009": -0.17,
+      "massBalance2010_2019": -0.28,
+      "unit": "m w.e./yr",
+      "glacierArea4500_6000mPercent": 78,
+      "highEmissionLossBy2100Percent": 80,
+      "summary": "HKH glaciers lost mass 65% faster in 2010–2019 (-0.28 m w.e./yr) than in 2000–2009 (-0.17 m w.e./yr); 78% of glacier area sits at 4,500–6,000 m, facing up to 80% loss by 2100 under high emissions."
+    },
+    "glacierInventoryAndYala": {
+      "study": "Bajracharya et al. (2014) & Langtang/Yala Monitoring (ICIMOD/TU/DHM)",
+      "nepalGlacierCount": 3808,
+      "areaLoss1977_2010Percent": 24,
+      "yalaLossPercentRange": "36% to 70%",
+      "yalaProjectedDisappearance": "2040s",
+      "langtangSnowlineRiseMPerYr": 2.24,
+      "langtangSnowlineRisePerDecadeM": 22.4,
+      "summary": "Nepal hosts 3,808 glaciers (-24% area from 1977–2010). Benchmark Yala Glacier (Langtang) has shrunk 36–70% and is projected to vanish by the 2040s as the Langtang snowline climbs +2.24 m/yr (>22 m/decade)."
+    },
+    "glacialLakesPdgl": {
+      "study": "ICIMOD & UNDP (2020) Glacial Lake & PDGL Inventory",
+      "totalGlacialLakesNepal": 2070,
+      "totalPdglsThreateningNepal": 47,
+      "pdglsInsideNepal": 21,
+      "pdglsInTibetDrainingToNepal": 25,
+      "pdglsInIndia": 1,
+      "flagshipLakes": [
+        {
+          "name": "Imja Tsho",
+          "basin": "Koshi (Dudh Koshi)",
+          "district": "Solukhumbu",
+          "elevM": 5010,
+          "lat": 27.900,
+          "lon": 86.925,
+          "status": "Lowered ~3.4 m via engineered outlet channel (2016) with downstream early warning system."
+        },
+        {
+          "name": "Tsho Rolpa",
+          "basin": "Koshi (Tama Koshi)",
+          "district": "Dolakha",
+          "elevM": 4580,
+          "lat": 27.861,
+          "lon": 86.477,
+          "status": "Sluice gate lowered lake ~3 m (2000); continuous monitoring & downstream alert network."
+        }
+      ]
+    }
+  }
+}

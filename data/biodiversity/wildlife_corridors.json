@@ -1,0 +1,313 @@
+{
+  "metadata": {
+    "title": "Terai Arc Landscape (TAL), National Wildlife Censuses & Coexistence Atlas",
+    "titleNe": "तराई भूपरिधि (TAL), राष्ट्रिय वन्यजन्तु गणना र सहअस्तित्व एटलस",
+    "landscape": "Terai Arc Landscape (TAL)",
+    "launchedYear": 2001,
+    "nepalAreaKm2": 24710,
+    "recognition": "UN World Restoration Flagship",
+    "tigerCensusLabel": "5th National Tiger Survey (2026)",
+    "tigerTotal2026": 429,
+    "rhinoCensusLabel": "National Rhino Census (2021)",
+    "rhinoTotal2021": 752,
+    "talDistricts": [
+      "Rautahat",
+      "Bara",
+      "Parsa",
+      "Makawanpur",
+      "Chitawan",
+      "Nawalparasi East",
+      "Nawalparasi West",
+      "Rupandehi",
+      "Kapilbastu",
+      "Dang",
+      "Banke",
+      "Bardiya",
+      "Kailali",
+      "Kanchanpur"
+    ],
+    "license": "CC-BY-4.0",
+    "sources": [
+      "Department of National Parks and Wildlife Conservation (DNPWC) & NTNC — 5th National Tiger Survey (2026): 429 Tigers.",
+      "DNPWC / MoFE — National Greater One-Horned Rhino Census (2021): 752 Rhinos.",
+      "Ministry of Forests and Environment (MoFE) & WWF Nepal — Terai Arc Landscape (TAL) Strategic Plan (launched 2001, ~24,710 km² in Nepal, UN World Restoration Flagship).",
+      "Nepal Wildlife Damage Relief Guidelines & Buffer Zone User Committee (BZUC) Coexistence Field Evidence."
+    ]
+  },
+  "tigerCensus": {
+    "year": 2026,
+    "edition": "5th National Tiger Survey",
+    "total": 429,
+    "parks": [
+      {
+        "id": "chitwan",
+        "name": "Chitwan National Park",
+        "nepali": "चितवन राष्ट्रिय निकुञ्ज",
+        "tigers2026": 145,
+        "rhinos2021": 694,
+        "lat": 27.530,
+        "lon": 84.450,
+        "district": "Chitawan",
+        "corridor": "Barandabhar Corridor"
+      },
+      {
+        "id": "bardiya",
+        "name": "Bardiya National Park",
+        "nepali": "बर्दिया राष्ट्रिय निकुञ्ज",
+        "tigers2026": 112,
+        "rhinos2021": 38,
+        "lat": 28.450,
+        "lon": 81.300,
+        "district": "Bardiya",
+        "corridor": "Khata Corridor"
+      },
+      {
+        "id": "parsa",
+        "name": "Parsa National Park",
+        "nepali": "पर्सा राष्ट्रिय निकुञ्ज",
+        "tigers2026": 71,
+        "rhinos2021": 3,
+        "lat": 27.280,
+        "lon": 84.880,
+        "district": "Parsa",
+        "corridor": "Chitwan–Parsa Complex"
+      },
+      {
+        "id": "banke",
+        "name": "Banke National Park",
+        "nepali": "बाँके राष्ट्रिय निकुञ्ज",
+        "tigers2026": 51,
+        "rhinos2021": 0,
+        "lat": 28.180,
+        "lon": 81.900,
+        "district": "Banke",
+        "corridor": "Kamdi / Bardiya–Banke Complex"
+      },
+      {
+        "id": "shuklaphanta",
+        "name": "Shuklaphanta National Park",
+        "nepali": "शुक्लाफाँटा राष्ट्रिय निकुञ्ज",
+        "tigers2026": 50,
+        "rhinos2021": 17,
+        "lat": 28.900,
+        "lon": 80.200,
+        "district": "Kanchanpur",
+        "corridor": "Laljhadi–Mohana & Basanta Corridors"
+      }
+    ],
+    "historicalTrend": [
+      { "year": "2009", "count": 121 },
+      { "year": "2013", "count": 198 },
+      { "year": "2018", "count": 235 },
+      { "year": "2022", "count": 355 },
+      { "year": "2026", "count": 429 }
+    ]
+  },
+  "rhinoCensus": {
+    "year": 2021,
+    "total": 752,
+    "parks": [
+      { "name": "Chitwan National Park", "count": 694, "sharePct": 92.3 },
+      { "name": "Bardiya National Park", "count": 38, "sharePct": 5.1 },
+      { "name": "Shuklaphanta National Park", "count": 17, "sharePct": 2.3 },
+      { "name": "Parsa National Park", "count": 3, "sharePct": 0.4 }
+    ]
+  },
+  "corridors": [
+    {
+      "id": "barandabhar",
+      "name": "Barandabhar Corridor Forest",
+      "nepali": "बरन्डाभार जैविक मार्ग",
+      "district": "Chitwan",
+      "districtGeoName": "Chitawan",
+      "province": "Bagmati",
+      "areaKm2": 148,
+      "coreKm2": 88,
+      "linkage": "Chitwan NP ↔ Chure / Mahabharat Range (Beeshazari Ramsar Wetland)",
+      "coords": [
+        [84.44, 27.55],
+        [84.45, 27.63],
+        [84.47, 27.71],
+        [84.50, 27.78]
+      ],
+      "keySpecies": ["Bengal Tiger", "Greater One-Horned Rhino", "Asian Elephant", "Marsh Mugger", "Spotted Deer"],
+      "pressures": [
+        "East-West Highway (Mahendra Rajmarg) traffic barrier & wildlife roadkill risk",
+        "Rapid Bharatpur–Ratnanagar urban sprawl on western and eastern flanks",
+        "Invasive Mikania micrantha & wetland siltation in Beeshazari Lakes",
+        "High monsoon flood refuge congestion when Rapti River overflows"
+      ],
+      "color": "#b8323e"
+    },
+    {
+      "id": "khata",
+      "name": "Khata Wildlife Corridor",
+      "nepali": "खाता जैविक मार्ग",
+      "district": "Bardiya",
+      "districtGeoName": "Bardiya",
+      "province": "Lumbini",
+      "areaKm2": 202,
+      "coreKm2": 115,
+      "linkage": "Bardiya NP ↔ Katarniaghat Wildlife Sanctuary (India)",
+      "coords": [
+        [81.25, 28.42],
+        [81.23, 28.34],
+        [81.22, 28.27],
+        [81.20, 28.20]
+      ],
+      "keySpecies": ["Bengal Tiger", "Greater One-Horned Rhino", "Asian Elephant", "Swamp Deer", "Indian Leopard"],
+      "pressures": [
+        "Postal Highway (Hulaki Rajmarg) crossing and linear infrastructure expansion",
+        "Frequent human-tiger and human-elephant encounters in buffer settlements",
+        "Seasonal riverbank erosion along Karnali–Geruwa channels & fuelwood demand"
+      ],
+      "color": "#1b5e43"
+    },
+    {
+      "id": "basanta",
+      "name": "Basanta Wildlife Corridor",
+      "nepali": "बसन्ता जैविक मार्ग",
+      "district": "Kailali",
+      "districtGeoName": "Kailali",
+      "province": "Sudurpashchim",
+      "areaKm2": 670,
+      "coreKm2": 390,
+      "linkage": "Chure Foothills & Bardiya–Shuklaphanta ↔ Dudhwa National Park (India)",
+      "coords": [
+        [80.86, 28.88],
+        [80.83, 28.76],
+        [80.81, 28.64],
+        [80.79, 28.53]
+      ],
+      "keySpecies": ["Bengal Tiger", "Asian Elephant", "Swamp Deer", "Common Leopard", "Sarus Crane (Ghodaghodi)"],
+      "pressures": [
+        "East-West Highway & Postal Highway bisecting north-south wildlife movement",
+        "Encroachment, settlement fragmentation, and heavy open livestock grazing",
+        "Spread of invasive Lantana camara and Chromolaena odorata in forest understories"
+      ],
+      "color": "#0f6e8c"
+    },
+    {
+      "id": "laljhadi-mohana",
+      "name": "Laljhadi–Mohana Corridor",
+      "nepali": "लालझाडी–मोहना जैविक मार्ग",
+      "district": "Kanchanpur",
+      "districtGeoName": "Kanchanpur",
+      "province": "Sudurpashchim",
+      "areaKm2": 355,
+      "coreKm2": 210,
+      "linkage": "Shuklaphanta NP & Chure Foothills ↔ Dudhwa National Park (India)",
+      "coords": [
+        [80.34, 28.97],
+        [80.40, 28.86],
+        [80.46, 28.76],
+        [80.52, 28.66]
+      ],
+      "keySpecies": ["Bengal Tiger", "Asian Elephant", "Swamp Deer (Barasingha)", "Nilgai", "Hispid Hare"],
+      "pressures": [
+        "Narrow transboundary farmland pinch points along the Mohana River",
+        "Nocturnal elephant crop raiding during paddy and wheat ripening",
+        "Monsoon riverbed flooding and sand/gravel extraction degrading riparian cover"
+      ],
+      "color": "#b86f09"
+    }
+  ],
+  "hwcMatrix": {
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "monthsBs": [
+      "Poush–Magh",
+      "Magh–Falgun",
+      "Falgun–Chaitra",
+      "Chaitra–Baisakh",
+      "Baisakh–Jestha",
+      "Jestha–Ashadh",
+      "Ashadh–Shrawan",
+      "Shrawan–Bhadra",
+      "Bhadra–Ashwin",
+      "Ashwin–Kartik",
+      "Kartik–Mangsir",
+      "Mangsir–Poush"
+    ],
+    "scaleNote": "Relative seasonal conflict risk intensity (0 = Low/Occasional, 1 = Moderate, 2 = High, 3 = Peak Alert) synthesized from Nepal Terai & Mid-Hill HWC literature.",
+    "fullMoonCallout": {
+      "titleEn": "Lunar Cycle & Full-Moon Nocturnal Risk Spike (Elephants & Rhinos)",
+      "titleNe": "पूर्णिमा र चन्द्रचक्र अनुसार रात्रिकालीन जोखिम वृद्धि (हात्ती र गैंडा)",
+      "bodyEn": "Field monitoring across Nepal's Terai buffer zones (Chitwan, Bardiya, Kailali, Kanchanpur, and Jhapa) highlights strong lunar-cycle modulation in nocturnal crop raiding by Asian Elephants and Greater One-Horned Rhinos. Around waxing-to-full-moon nights during ripe paddy (Sep–Nov) and wheat/mustard (Feb–Apr) windows, clear visibility across open buffer-zone farmlands alters movement corridors and triggers spikes in late-evening human encounters near unfenced fields and stored grain. Community Rapid Response Teams (RRTs) intensify watchtower vigilance and solar-fence voltage checks around peak harvest lunar cycles.",
+      "bodyNe": "चितवन, बर्दिया, कैलाली, कञ्चनपुर र झापाका मध्यवर्ती क्षेत्रको अनुगमनले धान (असोज–मंसिर) र गहुँ/तोरी (फागुन–वैशाख) पाक्ने बेलामा पूर्णिमा आसपासका उज्याला रातहरूमा जंगली हात्ती र एकसिंगे गैंडाको बालीनाली प्रवेश तथा मानवीय जम्काभेटको जोखिम बढ्ने देखाउँछ। समुदायमा आधारित द्रुत प्रतिकार्य टोली (RRT) ले यस्ता उच्च-जोखिम रातहरूमा मचान गस्ती र सोलार तारबार भोल्टेज परीक्षणलाई तीव्र पार्छन्।"
+    },
+    "species": [
+      {
+        "label": "Asian Elephant",
+        "sub": "Elephas maximus · Crop & house raiding",
+        "intensities": [1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 2],
+        "drivers": "Peak Sep–Nov (paddy harvest & stored grain) plus Mar–May (wheat/maize & dry-season water-seeking) along Jhapa–Koshi and Bardiya–Kailali–Kanchanpur routes."
+      },
+      {
+        "label": "One-Horned Rhino",
+        "sub": "Rhinoceros unicornis · Buffer paddies & mustard",
+        "intensities": [2, 2, 2, 2, 1, 1, 1, 2, 3, 3, 2, 2],
+        "drivers": "Surges Sep–Oct (post-monsoon paddy ripening) and Jan–Mar (winter mustard/wheat & riverine fog mornings in Chitwan and Bardiya buffer zones)."
+      },
+      {
+        "label": "Bengal Tiger",
+        "sub": "Panthera tigris · Forest-edge & livestock",
+        "intensities": [2, 2, 3, 3, 2, 1, 1, 1, 1, 2, 2, 2],
+        "drivers": "Peaks Feb–May when tall grass cutting, fodder/leaf-litter collection, and dispersing sub-adult tigers overlap along Khata, Barandabhar, and Banke forest edges."
+      },
+      {
+        "label": "Common Leopard",
+        "sub": "Panthera pardus · Mid-Hill & buffer livestock",
+        "intensities": [2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 2, 2],
+        "drivers": "Year-round livestock depredation across Mid-Hills (Tanahu, Baitadi, Kaski, Kavre) & TAL buffers; intensifies in dry spring (Apr–May) and around unlit corrals."
+      },
+      {
+        "label": "Wild Boar & Macaques",
+        "sub": "Sus scrofa / Macaca mulatta · Maize & paddy",
+        "intensities": [1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 2, 1],
+        "drivers": "Sustained crop losses Jun–Oct from maize tasseling through paddy harvest across Terai, Siwalik, and Mid-Hill terraces."
+      }
+    ]
+  },
+  "mitigationPlaybook": [
+    {
+      "id": "solar-fencing",
+      "title": "Solar-Powered Electric & Living Bio-Fencing",
+      "titleNe": "सोलार विद्युतीय तथा जैविक तारबार",
+      "targets": ["Asian Elephant", "One-Horned Rhino", "Wild Boar"],
+      "costLevel": "Medium (Community / BZUC co-funded)",
+      "details": "Low-amperage pulsing solar fences paired with thorny native bio-fences (Zanthoxylum / cactus / bamboo) deter nocturnal rhino and elephant entry when communities maintain vegetation clearance and weekly battery/voltage checks."
+    },
+    {
+      "id": "chili-buffer-crops",
+      "title": "Chili-Tobacco Grease Ropes & Unpalatable Buffer Crops",
+      "titleNe": "खुर्सानी-सुर्ती डोरी र वैकल्पिक नगदे बाली",
+      "targets": ["Asian Elephant", "One-Horned Rhino", "Wild Boar"],
+      "costLevel": "Low (Household level)",
+      "details": "Stringing rags soaked in crushed hot chili + used engine oil/tobacco along field perimeters irritates elephant trunks; switching park-edge plots from paddy/sugarcane to mentha, chamomile, lemongrass, ginger, turmeric, or chili lowers raiding incentives while raising farm income."
+    },
+    {
+      "id": "predator-corrals",
+      "title": "Predator-Proof Livestock Corrals (Surakshit Goth)",
+      "titleNe": "वन्यजन्तु-सुरक्षित गोठ",
+      "targets": ["Bengal Tiger", "Common Leopard"],
+      "costLevel": "Low–Medium",
+      "details": "Reinforcing night-time goat and cattle sheds with welded wire mesh, solid doors, and motion-triggered solar LED lights drastically cuts tiger and leopard livestock losses and retaliatory poisoning across TAL and Mid-Hill hotspots."
+    },
+    {
+      "id": "early-warning-rrt",
+      "title": "Community Early Warning, Watchtowers & Rapid Response Teams",
+      "titleNe": "सामुदायिक पूर्व-सूचना, मचान र द्रुत प्रतिकार्य टोली (RRT)",
+      "targets": ["Asian Elephant", "Bengal Tiger", "One-Horned Rhino"],
+      "costLevel": "Low (Community organized)",
+      "details": "Trained local RRTs combine elevated watchtowers, SMS/WhatsApp alerts, and calm acoustic guidance (avoiding chaotic firecrackers or flash crowds that panic elephants), alongside fast filing of claims under Nepal's Wildlife Damage Relief Guidelines."
+    },
+    {
+      "id": "fodder-biogas",
+      "title": "Stall-Feeding, Agroforestry Fodder & Biogas Alternatives",
+      "titleNe": "गोठेमल/स्टल-फिडिङ, डालेघाँस र बायोग्यास विकल्प",
+      "targets": ["Bengal Tiger", "One-Horned Rhino", "Common Leopard"],
+      "costLevel": "Low–Medium",
+      "details": "Growing multipurpose fodder trees (Ipil-ipil, Tanki, Badahar) on private bunds and adopting household biogas markedly reduces daily human entry into core tiger and rhino habitat during the high-risk Feb–May dry season."
+    }
+  ]
+}

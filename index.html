@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prakriti Nepal · Nepal Open Observatory (नेपाल खुला वेधशाला)</title>
+  <meta name="description" content="Flagship open-access platform for Nepal: Elevation-aware BS agriculture calendars, Kalimati prices, monsoon & landslide watch, 695+ butterflies, 892 birds, Himalayan vertical transect simulator, phenology, springsheds, pollinators & 7-language ethnobiology." />
+  <meta name="theme-color" content="#1b5e43" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Go to Overview">
+        <div class="brand-mark" aria-hidden="true">प्र</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span id="brand-name">Prakriti Nepal</span>
+            <span class="badge badge-green">Open Observatory</span>
+          </div>
+          <div class="brand-sub" id="brand-tagline">
+            60 m – 8,848.86 m · Open Agriculture, Monsoon, Biodiversity &amp; Himalayan Commons
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="bs-pill" id="bs-date-pill" title="Current date in Nepal Time (UTC+05:45) Bikram Sambat">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="bs-date-text">Loading BS date…</span>
+        </div>
+
+        <label for="lens-select" class="text-xs text-muted" style="font-weight:700" id="lens-label">Lens:</label>
+        <select id="lens-select" class="lens-select" aria-label="Audience Lens"></select>
+
+        <button type="button" class="btn btn-sm" id="lang-toggle" title="Switch English / नेपाली">नेपाली</button>
+        <button type="button" class="btn btn-sm" id="theme-toggle" title="Toggle light or dark mode" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </div>
+
+    <div class="hub-nav-bar">
+      <nav class="hub-nav" id="hub-nav" aria-label="Primary observatory hubs"></nav>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="card">
+      <p class="text-muted">Loading Prakriti Nepal · Nepal Open Observatory…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Prakriti Nepal · Nepal Open Observatory (नेपाल खुला वेधशाला)</strong><br />
+        Zero-backend GitHub Pages open-science platform for researchers, students, farmers, naturalists, and policymakers.<br />
+        Code: <code>MIT</code> · Curated Datasets: <code>CC-BY-4.0</code> · Boundaries: OCHA COD-AB / Survey Dept. of Nepal (77 districts · 753 local levels · 22 protected areas).
+      </div>
+      <div class="flex-row">
+        <a href="#catalog/datasets">Open Datasets &amp; APIs</a> ·
+        <a href="#biodiversity/bioblitz">Submit Sighting</a> ·
+        <a href="./DATA_SOURCES.md" target="_blank" rel="noopener">DATA_SOURCES.md</a> ·
+        <a href="./CITATION.cff" target="_blank" rel="noopener">Cite (CFF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

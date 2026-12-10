@@ -1,0 +1,11 @@
+{
+  "name": "Prakriti Nepal · Nepal Open Observatory",
+  "short_name": "Prakriti Nepal",
+  "description": "Open-access ecological, agricultural, monsoon, wildlife & Himalayan observatory for Nepal (60 m – 8,848.86 m).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1b5e43",
+  "lang": "en",
+  "categories": ["education", "weather", "science", "utilities"]
+}

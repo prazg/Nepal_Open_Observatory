@@ -1,0 +1,103 @@
+name: "Multilingual Ethnobiology & Indigenous Species Name"
+description: "Contribute verified Nepal indigenous/local names and ecological knowledge across Nepali, Maithili, Tamang, Gurung, Newar, Tharu, Limbu, Rai, Sherpa & more."
+title: "[Ethnobiology] "
+labels: ["citizen-science", "ethnobiology", "languages"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Nepal Multilingual Ethnobiology Contribution (स्थानीय भाषामा जैविक ज्ञान)
+        Help preserve Nepal's biocultural linguistic heritage across 120+ living languages. Please respect Indigenous Cultural Intellectual Property (ICIP) and share only public community-approved names and ecological context.
+
+  - type: input
+    id: scientific_name
+    attributes:
+      label: Scientific Taxon Name (वैज्ञानिक नाम)
+      placeholder: "e.g., Rhododendron arboreum / Ficus religiosa / Apis laboriosa"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Nepal Language (भाषा)
+      options:
+        - "Nepali (नेपाली)"
+        - "Maithili (मैथिली)"
+        - "Nepal Bhasa / Newar (नेपाल भाषा)"
+        - "Tamang (तामाङ)"
+        - "Gurung / Tamu (गुरुङ)"
+        - "Tharu (थारू)"
+        - "Limbu / Yakthung (लिम्बू)"
+        - "Rai / Kirati (राई)"
+        - "Sherpa (शेर्पा)"
+        - "Magar (मगर)"
+        - "Bhojpuri (भोजपुरी)"
+        - "Doteli / Khas (डोटेली)"
+        - "Other Nepal Language (specify in notes)"
+    validations:
+      required: true
+
+  - type: input
+    id: local_name_script
+    attributes:
+      label: Vernacular Name (Devanagari / Native Script & Romanized Transliteration)
+      placeholder: "e.g., लालीगुराँस (Lali Gurans) / ताम्बा मेन्दो (Tamba Mendo)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Primary Province Used (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District / Community Region (जिल्ला / क्षेत्र)
+      placeholder: "e.g., Rasuwa / Taplejung / Dang"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Typical Elevation Band (m asl)
+      placeholder: "e.g., 1500–3200 m"
+    validations:
+      required: false
+
+  - type: input
+    id: bs_date
+    attributes:
+      label: Record Date (BS / AD)
+      placeholder: "e.g., 2082-02-10 BS / 2025-05-24 AD"
+    validations:
+      required: false
+
+  - type: textarea
+    id: cultural_ecological_note
+    attributes:
+      label: Ecological Role, Traditional Use & Citation / Speaker Attribution
+      description: "Document seasonal role (e.g., pollinator forage, soil binder, festival bloom) and source/reference."
+      placeholder: "Community elder verification or published ethnobotanical citation..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Community Consent & Open License
+      options:
+        - label: "I confirm this linguistic/ecological record is shared respectfully with community appropriateness and consent to CC-BY-4.0 publication."
+          required: true

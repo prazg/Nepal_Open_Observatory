@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+title: "Prakriti Nepal · Nepal Open Observatory"
+message: "If you use this software, interactive maps, or curated CC-BY-4.0 datasets in your research, teaching, or policy work, please cite this repository alongside the primary upstream data sources documented in DATA_SOURCES.md."
+type: software
+version: "1.0.0"
+date-released: "2026-04-14"
+license: "MIT"
+repository-code: "https://github.com/nepal-open-observatory/prakriti-nepal"
+url: "https://nepal-open-observatory.github.io/prakriti-nepal/"
+abstract: >-
+  Prakriti Nepal · Nepal Open Observatory is a zero-build, offline-first GitHub Pages
+  open-science platform for Nepal spanning 60 m to 8,848.86 m elevation. It integrates
+  verified 77-district and 753+22 local-unit boundaries, a pure NPT (UTC+05:45) Bikram
+  Sambat calendar engine, elevation-aware agricultural calendars, Kalimati market analytics,
+  monsoon hydrology and Dahal-Hasegawa landslide thresholds, 695+ butterflies, 892 birds,
+  a Himalayan vertical transect warming simulator, phenology, springsheds, pollinator-crop
+  networks, 7-language ethnobiology, and zero-dependency Python 3.12 open-data pipelines.
+authors:
+  - name: "Prakriti Nepal Contributors"
+    website: "https://github.com/nepal-open-observatory/prakriti-nepal"
+keywords:
+  - Nepal
+  - Himalaya
+  - Open Science
+  - Agriculture
+  - Bikram Sambat
+  - Monsoon
+  - Landslides
+  - Biodiversity
+  - Pollinators
+  - Springsheds
+  - Ethnobiology
+  - GitHub Pages
+references:
+  - type: article
+    title: "Representative rainfall thresholds for landslides in the Nepal Himalaya"
+    authors:
+      - family-names: Dahal
+        given-names: Ranjan Kumar
+      - family-names: Hasegawa
+        given-names: Shuichi
+    journal: "Geomorphology"
+    year: 2008
+    volume: 100
+    issue: "3-4"
+    start: 429
+    end: 443
+  - type: article
+    title: "Devkota et al. (2024) Scientific Reports benchmark"
+    authors:
+      - family-names: Devkota
+        given-names: Kedar
+    journal: "Scientific Reports"
+    year: 2024
+    doi: "10.1038/s41598-024-75584-x"
+  - type: article
+    title: "Timberlake et al. (2026) Nature pollinator-nutrition benchmark"
+    authors:
+      - family-names: Timberlake
+        given-names: Thomas P.
+    journal: "Nature"
+    year: 2026
+    doi: "10.1038/s41586-026-10421-x"
+  - type: article
+    title: "An Annotated Catalogue of the Butterflies of Nepal"
+    authors:
+      - family-names: van der Poel
+        given-names: Piet
+      - family-names: Smetacek
+        given-names: Peter
+    journal: "Bionotes"
+    year: 2022

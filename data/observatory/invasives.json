@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Banmara Watch · Nepal Invasive Alien Plant Species (IAPS) Observatory",
+    "titleNe": "बनमारा वाच · नेपालका मिचाहा प्रजाति (IAPS) वेधशाला",
+    "nationalInventorySummary": "National IAPS list expanded from 26 → 27 → 28–29 recognized invasive alien plant species out of ~180 naturalized alien flora in Nepal.",
+    "nationalInventorySummaryNe": "नेपालमा प्राकृतिक रूपमा स्थापित ~१८० बाह्य वनस्पतिमध्ये मिचाहा प्रजाति (IAPS) को संख्या २६ → २७ → २८–२९ पुगेको छ।",
+    "leadCurators": "Dr. Bharat Babu Shrestha (Central Department of Botany, Tribhuvan University), NAST & ICIMOD",
+    "chitwanSpotlight": {
+      "species": "Mikania micrantha",
+      "impactPct": 44,
+      "summary": "Surveyed core Greater One-horned Rhinoceros (Rhinoceros unicornis) grassland and riverine forest habitats in Chitwan National Park show ~44% infestation by Mikania micrantha, suppressing palatable Saccharum spontaneum and Imperata cylindrica grasses."
+    },
+    "license": "CC-BY-4.0",
+    "sources": [
+      "Shrestha, B. B. (2016/2019). Invasive Alien Plant Species in Nepal. In: Jha et al. (Eds.), Frontiers of Botany / Tribhuvan University",
+      "Shrestha, B. B., & Shrestha, K. K. (2021). Invasions of alien plant species in Nepal: patterns and process. Biological Invasions / NAST",
+      "Murphy et al. (2013). Invasive Mikania in Chitwan National Park, Nepal (~44% core rhino habitat affected)"
+    ]
+  },
+  "species": [
+    {
+      "id": "mikania",
+      "scientific": "Mikania micrantha",
+      "commonEn": "Mile-a-Minute Vine",
+      "nepali": "लहरे बनमारा (Lahare Banmara)",
+      "firstRecordYear": 1963,
+      "firstLocation": "Ilam (Eastern Nepal)",
+      "elevMin": 75,
+      "elevMax": 1200,
+      "color": "#c94432",
+      "severity": "Critical — Terai Protected Areas",
+      "habitats": "Subtropical riverine grasslands, floodplain forests, wetland edges, tea/agroforestry margins",
+      "ecologicalImpact": "Smothers tall Terai grasslands and young canopy trees; infests ~44% of surveyed core Greater One-horned Rhino habitat in Chitwan National Park, reducing forage biomass and altering tiger-prey habitat structure.",
+      "ecologicalImpactNe": "चितवन राष्ट्रिय निकुञ्जको ~४४% गैंडा वासस्थान र घाँसे मैदान ढाकेर स्थानीय काँस र सिरु घाँस नष्ट पार्ने तीव्र फैलिने लहरा।",
+      "managementPlaybook": "Uproot vines manually BEFORE Oct–Nov flowering (slashing during seed set accelerates wind dispersal); integrate rotational buffer-zone cutting with organic compost/biochar production; investigate host-specific rust fungus (Puccinia spegazzinii) under strict quarantine review."
+    },
+    {
+      "id": "ageratina",
+      "scientific": "Ageratina adenophora",
+      "commonEn": "Crofton Weed",
+      "nepali": "कालो बनमारा (Kalo Banmara)",
+      "firstRecordYear": 1952,
+      "firstLocation": "Eastern & Central Mid-Hills",
+      "elevMin": 400,
+      "elevMax": 2600,
+      "color": "#394989",
+      "severity": "High — Widest Mid-Hill Elevational Reach",
+      "habitats": "Mid-hill forest understories, roadsides, landslide scars, fallow terraces, grazing pastures",
+      "ecologicalImpact": "Forms dense shade-tolerant understory monocultures across Nepal's mid-hills, suppressing native medicinal herbs like Centella asiatica (Ghodtapre) and halting Schima-Castanopsis and Alnus tree regeneration. Climbing past 2,600 m under warming.",
+      "ecologicalImpactNe": "मध्य पहाडका वन र भिरालो जमिनमा घना झाडी बनाई घोडताप्रे जस्ता जडीबुटी र चिलाउने–कटुसका बिरुवा उम्रन नदिने।",
+      "managementPlaybook": "Proven CFUG livelihood model: harvest biomass before spring seed-set to manufacture smokeless bio-briquettes and biochar fertilizer; restore closed native forest canopy; monitor established stem-gall fly (Procecidochares utilis) biocontrol."
+    },
+    {
+      "id": "chromolaena",
+      "scientific": "Chromolaena odorata",
+      "commonEn": "Siam Weed",
+      "nepali": "सेतो बनमारा (Seto Banmara)",
+      "firstRecordYear": 1825,
+      "firstLocation": "Eastern Terai & Siwalik Foothills",
+      "elevMin": 75,
+      "elevMax": 1700,
+      "color": "#b86f09",
+      "severity": "High — Fire-Prone Chure & Sal Gaps",
+      "habitats": "Subtropical forest gaps, Chure/Siwalik slopes, overgrazed communal pastures, shifting-cultivation fallows",
+      "ecologicalImpact": "Produces highly flammable dry-season biomass that intensifies Chure Sal-forest wildfires (Dadhelo), degrades fodder availability, and outcompetes native pioneer shrubs.",
+      "ecologicalImpactNe": "चुरे र सालको वनको खुला भागमा फैलिएर सुक्खा याममा डढेलोको जोखिम बढाउने र चरन क्षेत्र बिगार्ने।",
+      "managementPlaybook": "Key ecological weakness: strongly shade-intolerant — rapid canopy closure via native tree planting and assisted natural regeneration suppresses Chromolaena naturally; hand-pull young rosettes before winter flowering."
+    },
+    {
+      "id": "lantana",
+      "scientific": "Lantana camara",
+      "commonEn": "Wild Sage / Lantana",
+      "nepali": "किर्ने काँडा (Kirne Kanda)",
+      "firstRecordYear": 1848,
+      "firstLocation": "Central & Eastern Subtropical Valleys",
+      "elevMin": 75,
+      "elevMax": 1700,
+      "color": "#b8323e",
+      "severity": "High — Livestock Toxicity & Thickets",
+      "habitats": "Roadsides, Chure scrub, degraded forest margins, open shrublands",
+      "ecologicalImpact": "Forms impenetrable thorny thickets that block wildlife movement and human trails; contains hepatotoxic triterpenoids (lantadenes) causing severe photosensitization and liver toxicity in grazing livestock.",
+      "ecologicalImpactNe": "काँडादार घना झाडी बनाई वन्यजन्तुको बाटो थुन्ने र पात खाएमा घरपालुवा चौपायामा विषाक्तता (कलेजो असर) निम्त्याउने।",
+      "managementPlaybook": "Use the 'cut-rootstock' method (excavate 3–5 cm below root collar to prevent vigorous coppicing), follow immediately with competitive native grass/shrub seeding, and perform 2-year follow-up weeding."
+    },
+    {
+      "id": "parthenium",
+      "scientific": "Parthenium hysterophorus",
+      "commonEn": "Congress Grass / Famine Weed",
+      "nepali": "पाती झार (Pati Jhar)",
+      "firstRecordYear": 1967,
+      "firstLocation": "Trishuli Valley, Nuwakot",
+      "elevMin": 75,
+      "elevMax": 1935,
+      "color": "#8b4513",
+      "severity": "Critical — Public Health & Agriculture",
+      "habitats": "Urban lots, highway shoulders, fallow croplands, grazing borders across Terai to Kathmandu/Pokhara valleys",
+      "ecologicalImpact": "Potently allelopathic (parthenin inhibits cereal/vegetable germination); triggers allergic contact dermatitis and asthma in humans and causes bitter tainted milk and ulceration in grazing cattle.",
+      "ecologicalImpactNe": "एलिलोप्याथिक रसायनले बालीनालीको अंकुरण रोक्ने, मानिसमा छाला चिलाउने/एलर्जी र गाईभैँसीको दूध तितो बनाउने।",
+      "managementPlaybook": "Classical biocontrol via the Mexican leaf-feeding beetle (Zygogramma bicolorata, established across Nepal Terai & valleys); sow competitive suppressors (Cassia tora / marigold); wear gloves & uproot strictly BEFORE flowering."
+    },
+    {
+      "id": "pontederia",
+      "scientific": "Pontederia crassipes (syn. Eichhornia crassipes)",
+      "commonEn": "Water Hyacinth",
+      "nepali": "जलकुम्भी (Jalkumbhi)",
+      "firstRecordYear": 1966,
+      "firstLocation": "Kathmandu, Pokhara & Terai Wetlands",
+      "elevMin": 75,
+      "elevMax": 1500,
+      "color": "#0f6e8c",
+      "severity": "High — Wetland & Ramsar Choking",
+      "habitats": "Phewa, Rupa & Begnas Lakes (Pokhara), Beeshazari Tal (Chitwan), Ghodaghodi & Koshi wetlands, irrigation canals",
+      "ecologicalImpact": "Doubles mat biomass rapidly under nutrient runoff, blocking light penetration, crashing dissolved oxygen (fish kills), trapping silt, and obstructing boating, irrigation, and migratory waterbirds.",
+      "ecologicalImpactNe": "फेवा, रूपा, बीसहजारी र कोशी जस्ता सिमसार ढाकेर अक्सिजन घटाउने, माछा र जलपन्छीमा असर पार्ने तथा ताल पुरिने गति बढाउने।",
+      "managementPlaybook": "Pair watershed nutrient-runoff interception with scheduled community/mechanical mat removal; convert harvested biomass into organic compost, biogas feedstock, and woven handicrafts (women's cooperatives around Phewa & Rupa Lakes)."
+    }
+  ]
+}

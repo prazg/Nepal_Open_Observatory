@@ -1,0 +1,100 @@
+name: "Biodiversity Sighting (Birds, Butterflies & Wildlife)"
+description: "Submit a verified Nepal wildlife, bird, butterfly, amphibian, or flora observation to Prakriti Nepal."
+title: "[Sighting] "
+labels: ["citizen-science", "biodiversity"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Nepal Biodiversity Observation Form (जैविक विविधता अवलोकन)
+        Thank you for contributing to Nepal's open biodiversity commons!
+        **Wildlife Safety Notice:** For critically endangered or poached species (e.g., Greater One-Horned Rhino, Bengal Tiger, Snow Leopard, Red Panda, Pangolin, Musk Deer), please generalize coordinates to 2 decimal places (~1 km) or provide district/protected-area centroid only.
+
+  - type: dropdown
+    id: taxon_group
+    attributes:
+      label: Taxonomic Group (वर्ग)
+      options:
+        - "Butterfly (Papilionoidea)"
+        - "Bird (Aves)"
+        - "Mammal"
+        - "Reptile / Amphibian"
+        - "Pollinator (Bee / Hoverfly / Moth)"
+        - "Native Flora / Orchid / Rhododendron"
+        - "Invasive Alien Species"
+    validations:
+      required: true
+
+  - type: input
+    id: species_name
+    attributes:
+      label: Species Name (Scientific & Common / नेपाली नाम)
+      placeholder: "e.g., Teinopalpus imperialis (Kaiser-i-Hind) / Turdoides nipalensis (काँडे भ्याकुर)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: province
+    attributes:
+      label: Province (प्रदेश)
+      options:
+        - Koshi
+        - Madhesh
+        - Bagmati
+        - Gandaki
+        - Lumbini
+        - Karnali
+        - Sudurpaschim
+    validations:
+      required: true
+
+  - type: input
+    id: district
+    attributes:
+      label: District & Local Level (जिल्ला र स्थानीय तह)
+      placeholder: "e.g., Lalitpur — Godawari Municipality (Phulchowki)"
+    validations:
+      required: true
+
+  - type: input
+    id: bs_date
+    attributes:
+      label: Observation Date (Bikram Sambat BS / Gregorian AD)
+      description: "Provide BS date (YYYY-MM-DD BS) and/or AD date (YYYY-MM-DD AD)."
+      placeholder: "e.g., 2082-01-12 BS / 2025-04-25 AD"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (Latitude, Longitude in WGS84)
+      description: "Must fall inside Nepal (Lat 26.35–30.45, Lon 80.06–88.20). Generalize for sensitive/threatened wildlife."
+      placeholder: "e.g., 27.5712, 85.4058"
+    validations:
+      required: true
+
+  - type: input
+    id: elevation_m
+    attributes:
+      label: Elevation (meters above sea level)
+      placeholder: "e.g., 2450"
+    validations:
+      required: true
+
+  - type: textarea
+    id: habitat_notes
+    attributes:
+      label: Habitat, Behavior, Host Plant & Evidence Link
+      description: "Include forest type, larval host/nectar plant, count of individuals, and link to iNaturalist/eBird/photo voucher if available."
+      placeholder: "Oak–rhododendron mid-hill forest, 2 individuals mud-puddling near stream. iNat URL: ..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: open_license
+    attributes:
+      label: Open-Science Data Consent
+      options:
+        - label: "I confirm this observation is genuine and consent to releasing this record under CC-BY-4.0 in Prakriti Nepal · Nepal Open Observatory."
+          required: true

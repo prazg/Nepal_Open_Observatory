@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "title": "Nepal Mid-Hill Springshed Revival & Mul Observatory",
+    "titleNe": "नेपाल मध्यपहाडी मूल संरक्षण र स्प्रिङसेड पुनर्जीवन वेधशाला",
+    "license": "CC-BY-4.0",
+    "nationalSurvey": {
+      "source": "ICIMOD & Nepal Water Conservation Foundation (NWCF) Nationwide Survey",
+      "municipalitiesSurveyed": 300,
+      "dryingSpringsPct": 74,
+      "waterScarcityPct": 44,
+      "drinkingWaterImpactPct": 76,
+      "drivers": [
+        { "id": "roads", "label": "Road Excavation & Unplanned Cuts", "labelNe": "अव्यवस्थित सडक खनन", "pct": 51, "color": "#c94432" },
+        { "id": "earthquakes", "label": "Earthquakes (2015 Gorkha & Seismic Fracturing)", "labelNe": "भूकम्प र चट्टानी चिरा", "pct": 46, "color": "#b8323e" },
+        { "id": "climate", "label": "Climate Change & Erratic Rainfall", "labelNe": "जलवायु परिवर्तन र अनियमित वर्षा", "pct": 45, "color": "#0f6e8c" },
+        { "id": "deforestation", "label": "Deforestation & Land-Use Change", "labelNe": "वन विनाश र भू-उपयोग परिवर्तन", "pct": 32, "color": "#b86f09" },
+        { "id": "landslides", "label": "Landslides & Slope Instability", "labelNe": "पहिरो र भिरालो अस्थिरता", "pct": 30, "color": "#394989" }
+      ]
+    },
+    "kavreInventory": {
+      "district": "Kavrepalanchok",
+      "municipalities": 7,
+      "sourcesMapped": 5700,
+      "completelyDriedPct": 27,
+      "decliningDischargePct": 58,
+      "stablePct": 15,
+      "summary": "Citizen-science mapping of ~5,700 springs across 7 Kavrepalanchok municipalities revealed 27% completely dried and 58% experiencing declining discharge — catalyzing Nepal's largest local Pokhari recharge movement."
+    },
+    "citation": "Shrestha, R. B., Desai, J., Mukherji, A., Dhakal, M., Kulkarni, H., Mahamuni, K., Bhuchar, S., & Bajracharya, S. (2018). Protocol for Reviving Springs in the Hindu Kush Himalayas: A Practitioner's Manual. ICIMOD Manual 2018/4."
+  },
+  "protocolSteps": [
+    {
+      "step": 1,
+      "title": "Comprehensive Mapping of Springs & Springsheds",
+      "titleNe": "मूल र जलग्रहण क्षेत्रको नक्साङ्कन",
+      "fieldMethod": "GPS-locate every perennial & seasonal Mul, Dhunge Dhara, and Kuwa with local elders; record elevation, land ownership, and historical dry-season flow status.",
+      "output": "Open municipal spring registry (GeoJSON / CSV) linking every ward's water sources."
+    },
+    {
+      "step": 2,
+      "title": "Data Monitoring System (Bucket & Stopwatch)",
+      "titleNe": "नियमित बहाव र गुणस्तर मापन",
+      "fieldMethod": "Train local citizen hydrologists (often women water users) to measure spring discharge (L/min) using a calibrated bucket & stopwatch plus seasonal EC, pH, and coliform checks.",
+      "output": "Pre-monsoon (Chaitra–Jestha) vs. post-monsoon (Ashwin) hydrographs tracking real aquifer recovery."
+    },
+    {
+      "step": 3,
+      "title": "Social & GESI Governance Systems",
+      "titleNe": "सामाजिक तथा समावेशी (GESI) सुशासन",
+      "fieldMethod": "Map who collects water, upstream vs. downstream tenure conflicts, and integrate women, Dalit, and indigenous Janajati leadership into ward-level water user committees.",
+      "output": "Equitable upstream-downstream payment/incentive compacts protecting ridge-top recharge lands."
+    },
+    {
+      "step": 4,
+      "title": "Hydrogeological Recharge Zone Delineation",
+      "titleNe": "भू-जलविज्ञान र रिचार्ज क्षेत्र पहिचान",
+      "fieldMethod": "Map bedrock dip, strike, and fracture orientation — in tilted Himalayan strata, a spring's true recharge zone frequently lies on the OPPOSITE ridge face rather than directly upslope!",
+      "output": "Scientific springshed boundary map guiding exact placement of Pokhari ponds and trenches."
+    },
+    {
+      "step": 5,
+      "title": "Springshed Management Implementation",
+      "titleNe": "पोखरी, ट्रेन्च र रिचार्ज संरचना निर्माण",
+      "fieldMethod": "Construct earthen ridge-top recharge ponds (Pokhari), staggered contour trenches, eyebrow pits, brushwood check dams, and native broadleaf plantations (Utis, Chilaune, Katus) in the delineated recharge zone.",
+      "output": "Captured monsoon runoff percolating slowly into fractured aquifers instead of causing erosion."
+    },
+    {
+      "step": 6,
+      "title": "Impact Measurement & Adaptive Scaling",
+      "titleNe": "प्रभाव मूल्याङ्कन र नीतिगत विस्तार",
+      "fieldMethod": "Compare multi-year lean-season discharge, household water fetching time saved, and municipal budget integration across ward annual plans.",
+      "output": "Verified dry-season discharge gains scaled across adjacent Palikas and rural watersheds."
+    }
+  ],
+  "pilotClusters": [
+    {
+      "id": "kavre",
+      "district": "Kavrepalanchok",
+      "site": "Namobuddha / Timal / Panauti",
+      "province": "Bagmati",
+      "lat": 27.571,
+      "lon": 85.588,
+      "elevM": 1650,
+      "sourcesMapped": 5700,
+      "status": "Flagship 6-Step ICIMOD & Municipal Pokhari Network",
+      "summary": "~5,700 springs inventoried across 7 municipalities (27% dried, 58% declining); hundreds of earthen Pokhari recharge ponds constructed on ridge-tops."
+    },
+    {
+      "id": "sindhupalchok",
+      "district": "Sindhupalchok",
+      "site": "Sangachowk / Melamchi Ridge",
+      "province": "Bagmati",
+      "lat": 27.795,
+      "lon": 85.720,
+      "elevM": 1480,
+      "sourcesMapped": 420,
+      "status": "Post-2015 Seismic Aquifer Recovery Pilot",
+      "summary": "Severe spring shifting and desiccation after the 2015 Gorkha earthquake; hydrogeological mapping restored gravity-fed community Mul supply."
+    },
+    {
+      "id": "dailekh",
+      "district": "Dailekh",
+      "site": "Narayan / Gurans Ridge",
+      "province": "Karnali",
+      "lat": 28.844,
+      "lon": 81.710,
+      "elevM": 1520,
+      "sourcesMapped": 310,
+      "status": "Karnali Mid-Hill Drought-Resilient Springshed",
+      "summary": "Women-led citizen monitoring and staggered contour trenches reviving dry-season drinking & vegetable irrigation springs in western Nepal."
+    },
+    {
+      "id": "tanahun",
+      "district": "Tanahun",
+      "site": "Bandipur / Byas Hills",
+      "province": "Gandaki",
+      "lat": 27.940,
+      "lon": 84.405,
+      "elevM": 1050,
+      "sourcesMapped": 265,
+      "status": "Road-Cut Impact Mitigation & Recharge Pilot",
+      "summary": "Addresses rural road excavation disruption (51% national driver) via bio-engineered roadside drainage into vegetated recharge ponds."
+    },
+    {
+      "id": "palpa",
+      "district": "Palpa",
+      "site": "Tansen / Ribdikot",
+      "province": "Lumbini",
+      "lat": 27.867,
+      "lon": 83.546,
+      "elevM": 1350,
+      "sourcesMapped": 380,
+      "status": "Traditional Dhunge Dhara & Hilltop Pokhari Revival",
+      "summary": "Rehabilitating historic hilltop Pokharis and community forest recharge zones feeding Tansen's traditional stone spouts."
+    },
+    {
+      "id": "dhankuta",
+      "district": "Dhankuta",
+      "site": "Dhankuta / Chhathar Jorpati",
+      "province": "Koshi",
+      "lat": 26.983,
+      "lon": 87.346,
+      "elevM": 1420,
+      "sourcesMapped": 290,
+      "status": "Eastern Mid-Hill CFUG Springshed Integration",
+      "summary": "Community Forest User Groups integrating recharge trenches with citrus/vegetable watershed stewardship across Koshi mid-hills."
+    }
+  ],
+  "pokhariCalculator": {
+    "defaultAreaM2": 120,
+    "defaultDepthM": 1.2,
+    "defaultFillCycles": 12,
+    "infiltrationEfficiency": 0.70,
+    "drySeasonDays": 120,
+    "litersPerHouseholdPerDay": 150,
+    "engineeringNote": "Planning estimate assumes unlined earthen Pokhari with ~70% net aquifer percolation efficiency (accounting for ~30% evaporation/overflow) across monsoon storm fill-drain cycles, and 150 L/household/day supplemental dry-season buffer over 120 lean-season days. Actual spring recovery depends on local bedrock dip-slope connectivity."
+  }
+}

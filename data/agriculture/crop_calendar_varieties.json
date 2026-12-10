@@ -1,0 +1,878 @@
+{
+  "metadata": {
+    "title": "Nepal Agro-Ecological Crop Calendars, Census Benchmarks & NARC/SQCC Varieties",
+    "nepaliTitle": "नेपाल कृषि-पर्यावरणीय बाली पात्रो, कृषि गणना र नार्क/SQCC उन्मोचित जातहरू",
+    "license": "CC-BY-4.0 / Open Government Data",
+    "dataType": "Official Baseline Curated Dataset",
+    "sources": [
+      {
+        "name": "NSO National Sample Census of Agriculture 2021/22 (2078 BS)",
+        "url": "https://agricensusnepal.cbs.gov.np"
+      },
+      {
+        "name": "MoALD Statistical Information on Nepalese Agriculture (SINA)",
+        "url": "https://moald.gov.np"
+      },
+      {
+        "name": "NARC & SQCC Released and Registered Crop Varieties of Nepal",
+        "url": "https://sqcc.gov.np"
+      }
+    ]
+  },
+  "census2021_22": {
+    "surveyName": "National Sample Census of Agriculture 2021/22 (2078 BS)",
+    "surveyNameNe": "राष्ट्रिय कृषि गणना २०७८ (२०२१/२२)",
+    "agriculturalHouseholds": 4130789,
+    "agriculturalHouseholdPct": 62,
+    "holdingAreaHa": 2218410,
+    "avgHoldingHa": 0.54,
+    "avgHoldingRopani": 10.6,
+    "irrigatedAreaHa": 1209265,
+    "irrigatedPct": 54.5,
+    "yearRoundIrrigatedPct": 72.7
+  },
+  "sinaProduction": {
+    "source": "MoALD SINA Official Production Statistics",
+    "unit": "Mt",
+    "years": ["2022/23 (2079/80)", "2023/24 (2080/81)", "2024/25 (2081/82)"],
+    "crops": [
+      {
+        "crop": "Rice",
+        "nepali": "धान",
+        "scientific": "Oryza sativa",
+        "y2022_23": 5486472,
+        "y2023_24": 5724234,
+        "y2024_25": 5955476,
+        "note": "All-time national high in FY 2024/25 (2081/82 BS) supported by favorable monsoon."
+      },
+      {
+        "crop": "Maize",
+        "nepali": "मकै",
+        "scientific": "Zea mays",
+        "y2022_23": 2976490,
+        "y2023_24": 3193869,
+        "y2024_25": 3275592,
+        "note": "Primary mid-hill staple and expanding Terai winter/spring hybrid feed crop."
+      },
+      {
+        "crop": "Wheat",
+        "nepali": "गहुँ",
+        "scientific": "Triticum aestivum",
+        "y2022_23": 2098462,
+        "y2023_24": 2035559,
+        "y2024_25": 2055811,
+        "note": "Dominant winter cereal across Terai and irrigated river basins."
+      },
+      {
+        "crop": "Potato",
+        "nepali": "आलु",
+        "scientific": "Solanum tuberosum",
+        "y2022_23": 3487816,
+        "y2023_24": 3521794,
+        "y2024_25": 3681517,
+        "note": "Grown year-round across elevation zones (winter Terai, spring mid-hills, summer high mountains)."
+      },
+      {
+        "crop": "Large Cardamom",
+        "nepali": "अलैँची",
+        "scientific": "Amomum subulatum",
+        "y2022_23": 8674,
+        "y2023_24": 8808,
+        "y2024_25": null,
+        "productiveAreaHa": 16382,
+        "note": "8,674 Mt (2022/23) and 8,808 Mt (2023/24) across 16,382 ha productive eastern & mid-hill slopes."
+      },
+      {
+        "crop": "Apple",
+        "nepali": "स्याउ",
+        "scientific": "Malus domestica",
+        "y2022_23": null,
+        "y2023_24": null,
+        "y2024_25": null,
+        "rangeMt": "50,000–102,000 Mt",
+        "note": "High-mountain commercial production across Mustang, Jumla, Mugu, Kalikot & Dolpa (~50,000–102,000 Mt seasonal range)."
+      }
+    ]
+  },
+  "agroZones": [
+    {
+      "id": "terai",
+      "name": "Terai & Inner Terai",
+      "nepali": "तराई र भित्री मधेस",
+      "elevMin": 60,
+      "elevMax": 599,
+      "elevLabel": "< 600 m",
+      "climateSummary": "Subtropical alluvial plains with high heat units, monsoon rice-wheat dominance, spring Chaite paddy in irrigated pockets, and winter cold-wave (sheetlahar) risk.",
+      "climateSummaryNe": "उपोष्ण समथर भूमि; मुख्य वर्षे धान-गहुँ चक्र, सिञ्चित क्षेत्रमा चैते धान तथा हिउँदमा शीतलहरको जोखिम।",
+      "calendar": [
+        {
+          "crop": "Main Paddy (Barkhe)",
+          "nepali": "वर्षे धान",
+          "scientific": "Oryza sativa",
+          "bsTimingNote": "Nursery in Jestha (May–Jun); transplanting in Ashadh (Jun–Jul); harvest Kartik–Mangsir (Oct–Dec).",
+          "bsTimingNoteNe": "जेठमा ब्याड, असारमा रोपाइँ, कार्तिक–मंसिरमा कटानी।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Land preparation" },
+            { "level": "sow", "text": "Nurs", "title": "Jestha (May–Jun): Seedbed nursery sowing" },
+            { "level": "sow", "text": "Sow", "title": "Ashadh (Jun–Jul): Main monsoon transplanting (Ropain)" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Active tillering & weeding" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Panicle initiation & booting" },
+            { "level": "grow", "text": "Grow", "title": "Ashwin (Sep–Oct): Flowering & grain filling" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): Early/mid-duration harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Mangsir (Nov–Dec): Main harvest & threshing" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Fallow / winter wheat" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Winter crop" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Winter crop" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Pre-monsoon fallow" }
+          ]
+        },
+        {
+          "crop": "Chaite Spring Paddy",
+          "nepali": "चैते धान",
+          "scientific": "Oryza sativa",
+          "bsTimingNote": "Nursery in Falgun (Feb–Mar); transplanting Chaitra (Mar–Apr); rapid harvest in Ashadh (Jun–Jul) before monsoon floods.",
+          "bsTimingNoteNe": "फागुनमा ब्याड, चैतमा रोपाइँ, असारमा भित्र्याउने (हर्दिनाथ-१ जस्ता छिटो पाक्ने जात)।",
+          "cells": [
+            { "level": "grow", "text": "Grow", "title": "Baisakh (Apr–May): Tillering under spring irrigation" },
+            { "level": "grow", "text": "Grow", "title": "Jestha (May–Jun): Heading & grain filling" },
+            { "level": "harvest", "text": "Harv", "title": "Ashadh (Jun–Jul): Harvest before heavy monsoon rains" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Main paddy season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Main paddy season" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Main paddy season" },
+            { "level": 0, "text": "", "title": "Kartik (Oct–Nov): Main paddy harvest" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Off-season" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Off-season" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Seedbed preparation" },
+            { "level": "sow", "text": "Nurs", "title": "Falgun (Feb–Mar): Protected nursery sowing" },
+            { "level": "sow", "text": "Sow", "title": "Chaitra (Mar–Apr): Transplanting (Chaite Ropain)" }
+          ]
+        },
+        {
+          "crop": "Wheat",
+          "nepali": "गहुँ",
+          "scientific": "Triticum aestivum",
+          "bsTimingNote": "Zero-till or timely sowing Mangsir (Nov–Dec) right after Barkhe paddy; harvest Chaitra–Baisakh (Mar–May).",
+          "bsTimingNoteNe": "धान काटेपछि कार्तिक–मंसिरमा छर्ने, चैत–वैशाखमा भित्र्याउने।",
+          "cells": [
+            { "level": "harvest", "text": "Harv", "title": "Baisakh (Apr–May): Late-sown wheat harvest & threshing" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Off-season" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Off-season" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Off-season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Off-season" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Off-season" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Early timely sowing window" },
+            { "level": "sow", "text": "Sow", "title": "Mangsir (Nov–Dec): Peak Terai wheat sowing" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Crown root initiation & 1st irrigation" },
+            { "level": "grow", "text": "Grow", "title": "Magh (Jan–Feb): Tillering & jointing" },
+            { "level": "grow", "text": "Grow", "title": "Falgun (Feb–Mar): Heading & milk stage" },
+            { "level": "harvest", "text": "Harv", "title": "Chaitra (Mar–Apr): Main Terai wheat harvest" }
+          ]
+        },
+        {
+          "crop": "Spring / Winter Maize",
+          "nepali": "वसन्ते / हिउँदे मकै",
+          "scientific": "Zea mays",
+          "bsTimingNote": "Spring maize sown Falgun (Feb–Mar) and harvested Jestha (May–Jun); commercial winter hybrid maize sown Kartik–Mangsir and harvested Chaitra–Baisakh.",
+          "bsTimingNoteNe": "वसन्ते मकै फागुनमा रोपी जेठमा र हिउँदे हाइब्रिड मकै कार्तिक–मंसिरमा रोपी चैत–वैशाखमा भित्र्याइन्छ।",
+          "cells": [
+            { "level": "grow", "text": "Grow", "title": "Baisakh (Apr–May): Spring maize tasseling / winter maize harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Jestha (May–Jun): Spring maize harvest before monsoon" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Paddy season" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Paddy season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Paddy season" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Land prep for winter maize" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Commercial winter hybrid sowing (Eastern/Central Terai)" },
+            { "level": "grow", "text": "Grow", "title": "Mangsir (Nov–Dec): Winter maize vegetative growth" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Winter maize slow cold growth" },
+            { "level": "grow", "text": "Grow", "title": "Magh (Jan–Feb): Winter maize silking & cob fill" },
+            { "level": "sow", "text": "Sow", "title": "Falgun (Feb–Mar): Spring maize sowing (Arun-2 / Rampur Hybrid-10)" },
+            { "level": "harvest", "text": "Harv", "title": "Chaitra (Mar–Apr): Winter maize harvest / spring vegetative growth" }
+          ]
+        },
+        {
+          "crop": "Mustard (Toria) & Lentil",
+          "nepali": "तोरी र मुसुरो",
+          "scientific": "Brassica rapa var. toria / Lens culinaris",
+          "bsTimingNote": "Relay or post-paddy sowing Kartik (Oct–Nov) on residual soil moisture; flowering Poush; harvest Magh–Falgun (Jan–Mar).",
+          "bsTimingNoteNe": "धान काटेपछिको चिस्यानमा कार्तिकमा छर्ने, माघ–फागुनमा तोरी र मुसुरो भित्र्याउने।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Off-season" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Off-season" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Off-season" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Off-season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Off-season" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Relay sowing prep" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Sowing on residual monsoon moisture" },
+            { "level": "grow", "text": "Grow", "title": "Mangsir (Nov–Dec): Rosette & branching stage" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Flowering & pod set (key bee forage)" },
+            { "level": "harvest", "text": "Harv", "title": "Magh (Jan–Feb): Toria mustard harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Falgun (Feb–Mar): Lentil harvest & threshing" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Off-season" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midhills",
+      "name": "Mid-Hills (Pahad)",
+      "nepali": "मध्यपहाड",
+      "elevMin": 600,
+      "elevMax": 2000,
+      "elevLabel": "600 – 2,000 m",
+      "climateSummary": "Warm-to-cool temperate terraced bari and irrigated valley khet; classic maize/millet relay, Khumal-4 valley paddy, winter potato, mandarin citrus, and eastern shaded cardamom.",
+      "climateSummaryNe": "बारीमा मकै-कोदो घुसुवा प्रणाली, बेंसी खेतमा धान-गहुँ, हिउँदे आलु, सुन्तला र अलैँचीको मुख्य क्षेत्र।",
+      "calendar": [
+        {
+          "crop": "Summer Maize",
+          "nepali": "वर्षे मकै",
+          "scientific": "Zea mays",
+          "bsTimingNote": "Sown Chaitra–Baisakh (Mar–May) on pre-monsoon showers in bari terraces; green cob & dry harvest Shrawan–Bhadra (Jul–Sep).",
+          "bsTimingNoteNe": "बारीमा चैत–वैशाखको प्रि-मनसुन वर्षाले छर्ने र साउन–भदौमा भित्र्याउने।",
+          "cells": [
+            { "level": "sow", "text": "Sow", "title": "Baisakh (Apr–May): Peak mid-hill maize sowing" },
+            { "level": "grow", "text": "Grow", "title": "Jestha (May–Jun): Vegetative growth & 1st hoeing" },
+            { "level": "grow", "text": "Grow", "title": "Ashadh (Jun–Jul): Earthing-up & tasseling" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Grain filling & green cob harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Bhadra (Aug–Sep): Main grain harvest & drying (Thankro)" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Relay millet occupies terrace" },
+            { "level": 0, "text": "", "title": "Kartik (Oct–Nov): Off-season" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Winter fallow / wheat" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Winter fallow / wheat" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): FYM compost application" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Ploughing" },
+            { "level": "sow", "text": "Sow", "title": "Chaitra (Mar–Apr): Early sowing at 1,400–2,000 m" }
+          ]
+        },
+        {
+          "crop": "Relay Finger Millet (Kodo)",
+          "nepali": "कोदो (घुसुवा)",
+          "scientific": "Eleusine coracana",
+          "bsTimingNote": "Nursery in Ashadh; transplanted in Shrawan (Jul–Aug) underneath standing maize; harvested Kartik–Mangsir (Oct–Dec).",
+          "bsTimingNoteNe": "असारमा ब्याड राखी साउनमा मकैबारी भित्रै घुसुवा रोपाइँ, कार्तिक–मंसिरमा कटानी।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Off-season" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Off-season" },
+            { "level": "sow", "text": "Nurs", "title": "Ashadh (Jun–Jul): Millet nursery sowing" },
+            { "level": "sow", "text": "Sow", "title": "Shrawan (Jul–Aug): Relay transplanting beneath maize" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Rapid tillering after maize harvest" },
+            { "level": "grow", "text": "Grow", "title": "Ashwin (Sep–Oct): Panicle emergence & grain filling" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): Finger head harvesting" },
+            { "level": "harvest", "text": "Harv", "title": "Mangsir (Nov–Dec): Late-elevation harvest & threshing" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Off-season" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Off-season" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Off-season" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Off-season" }
+          ]
+        },
+        {
+          "crop": "Valley Paddy",
+          "nepali": "बेंसी / उपत्यका धान",
+          "scientific": "Oryza sativa",
+          "bsTimingNote": "Nursery in Jestha; transplanting Ashadh (Jun–Jul); Khumal-4 & local aromatics harvested Kartik–Mangsir (Oct–Dec).",
+          "bsTimingNoteNe": "जेठमा ब्याड, असारमा रोपाइँ (खुमल-४ / पोखरेली जेठोबुढो), कार्तिक–मंसिरमा कटानी।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Wheat harvest" },
+            { "level": "sow", "text": "Nurs", "title": "Jestha (May–Jun): Valley seedbed sowing" },
+            { "level": "sow", "text": "Sow", "title": "Ashadh (Jun–Jul): Khet transplanting" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Tillering & weeding" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Booting & blast scouting" },
+            { "level": "grow", "text": "Grow", "title": "Ashwin (Sep–Oct): Grain maturation" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): Main valley paddy harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Mangsir (Nov–Dec): Late aromatic landrace harvest" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Winter wheat / potato" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Winter crop" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Winter crop" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Winter crop" }
+          ]
+        },
+        {
+          "crop": "Wheat / Barley",
+          "nepali": "गहुँ / जौ",
+          "scientific": "Triticum aestivum / Hordeum vulgare",
+          "bsTimingNote": "Sown Kartik–Mangsir (Oct–Dec) in valleys and upper hills (WK-1204); harvested Chaitra–Baisakh (Mar–May).",
+          "bsTimingNoteNe": "कार्तिक–मंसिरमा छर्ने (WK-1204), चैत–वैशाखमा भित्र्याउने।",
+          "cells": [
+            { "level": "harvest", "text": "Harv", "title": "Baisakh (Apr–May): Mid-hill wheat harvest (1,200–2,000 m)" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Off-season" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Off-season" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Off-season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Off-season" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Off-season" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Upper mid-hill sowing" },
+            { "level": "sow", "text": "Sow", "title": "Mangsir (Nov–Dec): Lower valley sowing" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Winter establishment" },
+            { "level": "grow", "text": "Grow", "title": "Magh (Jan–Feb): Tillering (western disturbance rains crucial)" },
+            { "level": "grow", "text": "Grow", "title": "Falgun (Feb–Mar): Ear emergence & flowering" },
+            { "level": "harvest", "text": "Harv", "title": "Chaitra (Mar–Apr): Lower basin wheat & barley harvest" }
+          ]
+        },
+        {
+          "crop": "Winter Potato",
+          "nepali": "हिउँदे आलु",
+          "scientific": "Solanum tuberosum",
+          "bsTimingNote": "Planted Ashwin–Kartik (Sep–Nov) in river valleys (Panchkhal/Kathmandu) or Magh for spring hill crop; harvested Magh–Falgun.",
+          "bsTimingNoteNe": "उपत्यका र बेंसीमा असोज–कार्तिकमा रोपी माघ–फागुनमा खनिने (माथिल्लो पहाडमा माघ–जेठ)।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Spring hill potato growing" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Spring hill potato harvest" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Monsoon off-season in valleys" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Off-season" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Seed sprouting" },
+            { "level": "sow", "text": "Sow", "title": "Ashwin (Sep–Oct): Early valley autumn-winter planting" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Main winter potato planting" },
+            { "level": "grow", "text": "Grow", "title": "Mangsir (Nov–Dec): Canopy growth & earthing-up" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Tuber bulking (watch late blight)" },
+            { "level": "harvest", "text": "Harv", "title": "Magh (Jan–Feb): Fresh winter potato harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Falgun (Feb–Mar): Main winter harvest & storage" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Field rotation to maize/vegetables" }
+          ]
+        },
+        {
+          "crop": "Mandarin Citrus (Suntala)",
+          "nepali": "सुन्तला",
+          "scientific": "Citrus reticulata",
+          "bsTimingNote": "Perennial orchard (1,000–1,600 m ideal): spring bloom Falgun–Chaitra (Feb–Apr), fruit growth Baisakh–Kartik, peak harvest Mangsir–Poush (Nov–Jan).",
+          "bsTimingNoteNe": "फागुन–चैतमा फूल फुल्ने, वैशाख–कार्तिक दाना बढ्ने, मंसिर–पुसमा टिप्ने (१,०००–१,६०० मि उपयुक्त)।",
+          "cells": [
+            { "level": "grow", "text": "Grow", "title": "Baisakh (Apr–May): Fruit set & post-bloom flush" },
+            { "level": "grow", "text": "Grow", "title": "Jestha (May–Jun): Fruitlet sizing & June drop management" },
+            { "level": "grow", "text": "Grow", "title": "Ashadh (Jun–Jul): Monsoon sapling planting & drainage" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Rapid fruit expansion" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Fruit maturation" },
+            { "level": "grow", "text": "Grow", "title": "Ashwin (Sep–Oct): Sugar accumulation" },
+            { "level": "grow", "text": "Grow", "title": "Kartik (Oct–Nov): Color break & early picking" },
+            { "level": "harvest", "text": "Harv", "title": "Mangsir (Nov–Dec): Peak Suntala harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Poush (Dec–Jan): Main harvest & cold-cellar storage" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Orchard pruning, Bordeaux paste & manuring" },
+            { "level": "sow", "text": "Blm", "title": "Falgun (Feb–Mar): Spring flush & flower bud initiation" },
+            { "level": "sow", "text": "Blm", "title": "Chaitra (Mar–Apr): Full blossom (protect pollinators!)" }
+          ]
+        },
+        {
+          "crop": "Large Cardamom (Alaichi)",
+          "nepali": "अलैँची",
+          "scientific": "Amomum subulatum",
+          "bsTimingNote": "Perennial Alnus-shaded spice (600–2,200 m): new rhizome planting Jestha–Ashadh; capsule ripening Shrawan–Bhadra; harvest Ashwin–Kartik (Sep–Nov).",
+          "bsTimingNoteNe": "उत्तिसको छहारीमा जेठ–असारमा बेर्ना रोपाइँ, असोज–कार्तिकमा अलैँची टिपाइ र भट्टी सुकाइ।",
+          "cells": [
+            { "level": "grow", "text": "Grow", "title": "Baisakh (Apr–May): Flowering & bumblebee pollination" },
+            { "level": "sow", "text": "Sow", "title": "Jestha (May–Jun): New rhizome / sapling planting window" },
+            { "level": "sow", "text": "Sow", "title": "Ashadh (Jun–Jul): Peak monsoon clump planting & mulching" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Capsule swelling & weeding" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Lower-elevation early harvest prep" },
+            { "level": "harvest", "text": "Harv", "title": "Ashwin (Sep–Oct): Main harvest (600–1,500 m) & curing" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): High-elevation harvest (1,500–2,200 m)" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Old tiller pruning & sanitation" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Winter mulching & moisture conservation" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Dormancy / sprinkler irrigation in dry spells" },
+            { "level": "grow", "text": "Grow", "title": "Falgun (Feb–Mar): Flower spike emergence (lower belt)" },
+            { "level": "grow", "text": "Grow", "title": "Chaitra (Mar–Apr): Peak flowering (mid-upper belt)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "highmountains",
+      "name": "High Mountains (Himal)",
+      "nepali": "उच्च पहाड / हिमाली क्षेत्र",
+      "elevMin": 2001,
+      "elevMax": 4200,
+      "elevLabel": "> 2,000 m",
+      "climateSummary": "Cool temperate to subalpine short growing season; world's highest cold-tolerant paddy in Jumla, winter naked barley (Uwa), tartary buckwheat, highland seed potato, and Mustang/Jumla apple.",
+      "climateSummaryNe": "चिसो शीतोष्ण र हिमाली जलवायु; जुम्ली मार्सी धान, उवा, फापर, लेकाली आलु र मुस्ताङ/जुम्ला स्याउको क्षेत्र।",
+      "calendar": [
+        {
+          "crop": "Cold-Tolerant Paddy (Jumla)",
+          "nepali": "चिसो सहने धान (जुम्ली मार्सी)",
+          "scientific": "Oryza sativa subsp. japonica",
+          "bsTimingNote": "Traditional Chaitra 12 (late Mar) seed soaking (Bishu Parva), Baisakh nursery, Jestha transplanting, Ashwin–Kartik harvest (Chandannath-1/-3 or Jumli Marshi).",
+          "bsTimingNoteNe": "चैत १२ मा बीउ भिजाउने, वैशाखमा ब्याड, जेठमा रोपाइँ र असोज–कार्तिकमा कटानी।",
+          "cells": [
+            { "level": "sow", "text": "Nurs", "title": "Baisakh (Apr–May): Seedbed nursery establishment" },
+            { "level": "sow", "text": "Sow", "title": "Jestha (May–Jun): High-altitude transplanting (up to 3,050 m)" },
+            { "level": "grow", "text": "Grow", "title": "Ashadh (Jun–Jul): Cold-water tillering" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Vegetative canopy & blast watch" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Heading & grain fill" },
+            { "level": "harvest", "text": "Harv", "title": "Ashwin (Sep–Oct): Early valley harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): Main harvest before hard frost" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Winter frost / barley rotation" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Snow / dormant fields" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Snow / dormant fields" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Seed selection" },
+            { "level": "sow", "text": "Soak", "title": "Chaitra (Mar–Apr): Traditional Chaitra 12 seed soaking" }
+          ]
+        },
+        {
+          "crop": "Naked Barley (Uwa)",
+          "nepali": "उवा (नाङ्गो जौ)",
+          "scientific": "Hordeum vulgare var. nudum",
+          "bsTimingNote": "Winter Uwa sown Kartik (Oct–Nov), overwinters under snow, harvested Baisakh–Jestha (Apr–Jun); trans-Himalayan spring Uwa (>3,300 m) sown Baisakh and harvested Bhadra.",
+          "bsTimingNoteNe": "हिउँदे उवा कार्तिकमा छरी वैशाख–जेठमा भित्र्याइन्छ (उच्च हिमाली क्षेत्रमा वैशाख–भदौ)।",
+          "cells": [
+            { "level": "harvest", "text": "Harv", "title": "Baisakh (Apr–May): Lower high-hill winter Uwa harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Jestha (May–Jun): Main winter Uwa harvest (2,400–3,200 m)" },
+            { "level": 0, "text": "", "title": "Ashadh (Jun–Jul): Followed by summer buckwheat" },
+            { "level": 0, "text": "", "title": "Shrawan (Jul–Aug): Buckwheat occupies field" },
+            { "level": 0, "text": "", "title": "Bhadra (Aug–Sep): Spring Uwa harvest in Upper Mustang/Dolpa" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Land prep & FYM" },
+            { "level": "sow", "text": "Sow", "title": "Kartik (Oct–Nov): Winter Uwa sowing" },
+            { "level": "grow", "text": "Grow", "title": "Mangsir (Nov–Dec): Pre-winter establishment" },
+            { "level": "grow", "text": "Grow", "title": "Poush (Dec–Jan): Snow-insulated dormancy" },
+            { "level": "grow", "text": "Grow", "title": "Magh (Jan–Feb): Overwintering" },
+            { "level": "grow", "text": "Grow", "title": "Falgun (Feb–Mar): Spring snowmelt regrowth" },
+            { "level": "grow", "text": "Grow", "title": "Chaitra (Mar–Apr): Heading & grain filling" }
+          ]
+        },
+        {
+          "crop": "Tartary / Sweet Buckwheat (Phapar)",
+          "nepali": "तिते र मिठे फापर",
+          "scientific": "Fagopyrum tataricum / F. esculentum",
+          "bsTimingNote": "Sown Ashadh–Shrawan (Jun–Aug) immediately after barley harvest; fast 72–95 day cycle harvested Ashwin–Kartik (Sep–Nov) prior to killing frost.",
+          "bsTimingNoteNe": "उवा काटेपछि असार–साउनमा छर्ने र असोज–कार्तिकमा तुसारो अघि भित्र्याउने।",
+          "cells": [
+            { "level": 0, "text": "", "title": "Baisakh (Apr–May): Single-crop >3,200 m spring sowing window" },
+            { "level": 0, "text": "", "title": "Jestha (May–Jun): Barley harvest" },
+            { "level": "sow", "text": "Sow", "title": "Ashadh (Jun–Jul): Early highland sowing" },
+            { "level": "sow", "text": "Sow", "title": "Shrawan (Jul–Aug): Peak post-barley sowing" },
+            { "level": "grow", "text": "Grow", "title": "Bhadra (Aug–Sep): Flowering & seed set" },
+            { "level": "harvest", "text": "Harv", "title": "Ashwin (Sep–Oct): Sweet & early tartary buckwheat harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Kartik (Oct–Nov): Main highland harvest & drying" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Frost dormancy" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Frost dormancy" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Frost dormancy" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Off-season" },
+            { "level": 0, "text": "", "title": "Chaitra (Mar–Apr): Off-season" }
+          ]
+        },
+        {
+          "crop": "High-Altitude Potato",
+          "nepali": "लेकाली आलु",
+          "scientific": "Solanum tuberosum",
+          "bsTimingNote": "Planted Falgun–Chaitra (Feb–Apr) after snowmelt; rainfed summer tuber bulking; virus-free seed & table harvest Shrawan–Bhadra (Jul–Sep).",
+          "bsTimingNoteNe": "हिउँ पग्लिएपछि फागुन–चैतमा रोपी साउन–भदौमा खनिने (रोगरहित बीउ आलुको स्रोत)।",
+          "cells": [
+            { "level": "grow", "text": "Grow", "title": "Baisakh (Apr–May): Sprout emergence & 1st weeding" },
+            { "level": "grow", "text": "Grow", "title": "Jestha (May–Jun): Canopy development & ridging" },
+            { "level": "grow", "text": "Grow", "title": "Ashadh (Jun–Jul): Flowering & tuber bulking (blight watch)" },
+            { "level": "harvest", "text": "Harv", "title": "Shrawan (Jul–Aug): Early table potato harvest" },
+            { "level": "harvest", "text": "Harv", "title": "Bhadra (Aug–Sep): Main highland harvest & seed grading" },
+            { "level": 0, "text": "", "title": "Ashwin (Sep–Oct): Pit storage (Khadi)" },
+            { "level": 0, "text": "", "title": "Kartik (Oct–Nov): Storage" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Dormant winter" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Dormant winter" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Seed preparation" },
+            { "level": "sow", "text": "Sow", "title": "Falgun (Feb–Mar): Lower high-hill planting (2,000–2,500 m)" },
+            { "level": "sow", "text": "Sow", "title": "Chaitra (Mar–Apr): High-altitude planting (2,500–3,500 m)" }
+          ]
+        },
+        {
+          "crop": "Mustang / Jumla Apple",
+          "nepali": "मुस्ताङ / जुम्ला स्याउ",
+          "scientific": "Malus domestica",
+          "bsTimingNote": "Winter dormancy & chilling hours Poush–Magh (pruning/Bordeaux); spring bloom Chaitra–Baisakh (Apr–May, bee pollination critical); harvest Bhadra–Ashwin (Aug–Oct).",
+          "bsTimingNoteNe": "पुस–माघमा काँटछाँट, चैत–वैशाखमा फूल फुल्ने, भदौ–असोजमा स्याउ टिप्ने।",
+          "cells": [
+            { "level": "sow", "text": "Blm", "title": "Baisakh (Apr–May): Full blossom & Apis cerana / bumblebee pollination" },
+            { "level": "grow", "text": "Grow", "title": "Jestha (May–Jun): Fruit set & thinning" },
+            { "level": "grow", "text": "Grow", "title": "Ashadh (Jun–Jul): Fruit sizing & scab/mildew monitoring" },
+            { "level": "grow", "text": "Grow", "title": "Shrawan (Jul–Aug): Rapid sizing & summer color development" },
+            { "level": "harvest", "text": "Harv", "title": "Bhadra (Aug–Sep): Early Royal/Red Delicious harvest (Jumla)" },
+            { "level": "harvest", "text": "Harv", "title": "Ashwin (Sep–Oct): Peak Mustang/Jumla apple harvest & cold-store" },
+            { "level": 0, "text": "", "title": "Kartik (Oct–Nov): Post-harvest leaf fall & basin compost" },
+            { "level": 0, "text": "", "title": "Mangsir (Nov–Dec): Dormancy begins" },
+            { "level": 0, "text": "", "title": "Poush (Dec–Jan): Chilling hours accumulation & winter pruning" },
+            { "level": 0, "text": "", "title": "Magh (Jan–Feb): Winter pruning & sapling planting" },
+            { "level": 0, "text": "", "title": "Falgun (Feb–Mar): Bud swell & dormant oil spray" },
+            { "level": "sow", "text": "Blm", "title": "Chaitra (Mar–Apr): Pink-bud & early blossom (2,200–2,700 m)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "varieties": [
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Sabitri",
+      "releaseYear": "1979",
+      "maturityDays": "140–160 d",
+      "yieldPotential": "4.0–5.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Widely adapted main-season Terai paddy; bacterial leaf blight & blast tolerant"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Khumal-4",
+      "releaseYear": "1987",
+      "maturityDays": "126–144 d",
+      "yieldPotential": "5.0–6.3 t/ha",
+      "elevMin": 1000,
+      "elevMax": 1600,
+      "zone": "Mid-Hills",
+      "traits": "Fine-grain mid-hill standard; blast tolerant with strong consumer preference"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Radha-4",
+      "releaseYear": "1994",
+      "maturityDays": "135–145 d",
+      "yieldPotential": "3.5–5.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Western Terai rainfed lowland cultivar; resilient to moderate dry spells"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Chandannath-1",
+      "releaseYear": "2002",
+      "maturityDays": "191 d",
+      "yieldPotential": "~6.0 t/ha",
+      "elevMin": 2000,
+      "elevMax": 2400,
+      "zone": "High Mountains",
+      "traits": "High-hill Jumla cold- & blast-tolerant japonica rice; high yield over local Marshi"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Chandannath-3",
+      "releaseYear": "2002",
+      "maturityDays": "191 d",
+      "yieldPotential": "~6.0 t/ha",
+      "elevMin": 2000,
+      "elevMax": 2400,
+      "zone": "High Mountains",
+      "traits": "High-hill Jumla cold- & blast-tolerant japonica variety suited to Karnali river valleys"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Hardinath-1",
+      "releaseYear": "2004",
+      "maturityDays": "120 d",
+      "yieldPotential": "4.0–4.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 800,
+      "zone": "Terai / Low Hills",
+      "traits": "Early / Chaite spring paddy (<800 m); escapes early monsoon flooding"
+    },
+    {
+      "crop": "Rice",
+      "cropNe": "धान",
+      "variety": "Sukkha Dhan-3",
+      "releaseYear": "2011",
+      "maturityDays": "125 d",
+      "yieldPotential": "3.5–4.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 700,
+      "zone": "Terai",
+      "traits": "Drought-tolerant rainfed Terai variety developed with IRRI/NARC for erratic monsoons"
+    },
+    {
+      "crop": "Maize",
+      "cropNe": "मकै",
+      "variety": "Arun-2",
+      "releaseYear": "1982",
+      "maturityDays": "90–100 d",
+      "yieldPotential": "2.2 t/ha",
+      "elevMin": 60,
+      "elevMax": 1200,
+      "zone": "Terai / Low Hills",
+      "traits": "Extra-early yellow flint OPV; ideal for spring crop before Barkhe paddy"
+    },
+    {
+      "crop": "Maize",
+      "cropNe": "मकै",
+      "variety": "Rampur Composite",
+      "releaseYear": "OPV (NARC)",
+      "maturityDays": "105–115 d",
+      "yieldPotential": "4.0–4.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 1000,
+      "zone": "Terai / Inner Terai",
+      "traits": "Widely grown yellow open-pollinated variety (OPV); downy mildew tolerant"
+    },
+    {
+      "crop": "Maize",
+      "cropNe": "मकै",
+      "variety": "Manakamana-3",
+      "releaseYear": "OPV (Mid-Hills)",
+      "maturityDays": "140–145 d",
+      "yieldPotential": "5.0–6.6 t/ha",
+      "elevMin": 1000,
+      "elevMax": 1700,
+      "zone": "Mid-Hills",
+      "traits": "Flagship mid-hill white-grain OPV; stay-green fodder trait & grey leaf spot tolerant"
+    },
+    {
+      "crop": "Maize",
+      "cropNe": "मकै",
+      "variety": "Rampur Hybrid-10",
+      "releaseYear": "2018",
+      "maturityDays": "130–140 d",
+      "yieldPotential": "7.5–8.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 700,
+      "zone": "Terai",
+      "traits": "Heat-tolerant single-cross yellow hybrid bred for spring & winter Terai intensification"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Bhrikuti",
+      "releaseYear": "1994",
+      "maturityDays": "115–125 d",
+      "yieldPotential": "2.5–4.0 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Timely and late-sown Terai wheat; leaf rust resistant"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Gautam",
+      "releaseYear": "2004",
+      "maturityDays": "120–130 d",
+      "yieldPotential": "4.5–5.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Bold amber grain; tolerant to Helminthosporium leaf blight and lodging"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "WK-1204",
+      "releaseYear": "2007",
+      "maturityDays": "130–145 d",
+      "yieldPotential": "3.0–4.5 t/ha",
+      "elevMin": 1100,
+      "elevMax": 2200,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "Mid- and high-hill wheat with strong yellow (stripe) rust resistance"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Bijay",
+      "releaseYear": "2010",
+      "maturityDays": "111–123 d",
+      "yieldPotential": "4.0–5.0 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Resistant to Ug99 stem rust and leaf rust; heat-tolerant bold grain"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Zinc Gahun-1",
+      "releaseYear": "2020",
+      "maturityDays": "118–125 d",
+      "yieldPotential": "4.5–5.2 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Biofortified high-zinc & iron wheat combating micronutrient malnutrition"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Zinc Gahun-2",
+      "releaseYear": "2020",
+      "maturityDays": "120–128 d",
+      "yieldPotential": "4.5–5.5 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Biofortified high-zinc & iron cultivar with strong rust tolerance"
+    },
+    {
+      "crop": "Wheat",
+      "cropNe": "गहुँ",
+      "variety": "Borlaug 2020",
+      "releaseYear": "2020",
+      "maturityDays": "115–125 d",
+      "yieldPotential": "4.8–5.8 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "High-yielding Terai wheat resistant to both rusts and emerging wheat blast"
+    },
+    {
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "variety": "Kufri Jyoti",
+      "releaseYear": "Released (NARC)",
+      "maturityDays": "90–100 d",
+      "yieldPotential": "20–30 t/ha",
+      "elevMin": 600,
+      "elevMax": 2500,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "Widely adapted white oval table & chipping potato across hills"
+    },
+    {
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "variety": "Khumal Seto-1",
+      "releaseYear": "1999",
+      "maturityDays": "100–120 d",
+      "yieldPotential": "20–40 t/ha",
+      "elevMin": 1000,
+      "elevMax": 2600,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "High-yielding white potato with strong field tolerance to late blight"
+    },
+    {
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "variety": "Janak Dev",
+      "releaseYear": "1999",
+      "maturityDays": "90–110 d",
+      "yieldPotential": "20–38 t/ha",
+      "elevMin": 1000,
+      "elevMax": 2500,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "Red-skinned oblong tubers; late blight tolerant and high market preference"
+    },
+    {
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "variety": "Khumal Rato-2",
+      "releaseYear": "1999",
+      "maturityDays": "90–105 d",
+      "yieldPotential": "20–25 t/ha",
+      "elevMin": 60,
+      "elevMax": 600,
+      "zone": "Terai",
+      "traits": "Red-skinned winter Terai commercial potato suited to alluvial plains"
+    },
+    {
+      "crop": "Potato",
+      "cropNe": "आलु",
+      "variety": "Khumal Ujjwal",
+      "releaseYear": "2014",
+      "maturityDays": "100–120 d",
+      "yieldPotential": "15–25 t/ha",
+      "elevMin": 1200,
+      "elevMax": 2600,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "White-skinned high-hill variety with improved late blight tolerance"
+    },
+    {
+      "crop": "Buckwheat",
+      "cropNe": "फापर",
+      "variety": "Mithe Phapar-1",
+      "releaseYear": "2015",
+      "maturityDays": "72 d",
+      "yieldPotential": "1.0–1.2 t/ha",
+      "elevMin": 900,
+      "elevMax": 1700,
+      "zone": "Mid-Hills",
+      "traits": "Fast-maturing sweet buckwheat (72 d); strong honeybee nectar source"
+    },
+    {
+      "crop": "Citrus",
+      "cropNe": "सुन्तला / कागती",
+      "variety": "Sun Kagati-1",
+      "releaseYear": "2015",
+      "maturityDays": "Perennial (yr 3–4)",
+      "yieldPotential": "34.5 t/ha",
+      "elevMin": 100,
+      "elevMax": 1200,
+      "zone": "Terai / Mid-Hills",
+      "traits": "High-yielding acid lime selection with extended off-season fruiting potential"
+    },
+    {
+      "crop": "Citrus",
+      "cropNe": "सुन्तला / कागती",
+      "variety": "Khoku Selection Mandarin",
+      "releaseYear": "2018 (Reg.)",
+      "maturityDays": "Perennial (Mangsir–Poush)",
+      "yieldPotential": "16–24 t/ha",
+      "elevMin": 1000,
+      "elevMax": 1600,
+      "zone": "Mid-Hills",
+      "traits": "Elite Dhankuta mandarin registered in 2018; high TSS sweetness & export quality"
+    },
+    {
+      "crop": "Citrus",
+      "cropNe": "सुन्तला / कागती",
+      "variety": "Sindhuli Junar",
+      "releaseYear": "Regional Selection",
+      "maturityDays": "Perennial (Poush–Magh)",
+      "yieldPotential": "15–22 t/ha",
+      "elevMin": 900,
+      "elevMax": 1500,
+      "zone": "Mid-Hills",
+      "traits": "Iconic sweet orange of Sindhuli & Ramechhap; high juice recovery & low acidity"
+    },
+    {
+      "crop": "Cardamom",
+      "cropNe": "अलैँची",
+      "variety": "Bharlang",
+      "releaseYear": "Commercial Cultivar",
+      "maturityDays": "Perennial (Kartik)",
+      "yieldPotential": "~445 kg/ha",
+      "elevMin": 1200,
+      "elevMax": 2200,
+      "zone": "Mid-Hills / High Mountains",
+      "traits": "Highest-yielding high-elevation cardamom cultivar with bold capsules"
+    },
+    {
+      "crop": "Cardamom",
+      "cropNe": "अलैँची",
+      "variety": "Ramsai",
+      "releaseYear": "Commercial Cultivar",
+      "maturityDays": "Perennial (Kartik)",
+      "yieldPotential": "~425 kg/ha",
+      "elevMin": 1500,
+      "elevMax": 2000,
+      "zone": "Mid-Hills",
+      "traits": "Cool high-altitude eastern hill cultivar valued for aromatic essential oil"
+    },
+    {
+      "crop": "Cardamom",
+      "cropNe": "अलैँची",
+      "variety": "Dambarsai",
+      "releaseYear": "Commercial Cultivar",
+      "maturityDays": "Perennial (Ashwin)",
+      "yieldPotential": "~375 kg/ha",
+      "elevMin": 600,
+      "elevMax": 1200,
+      "zone": "Mid-Hills",
+      "traits": "Lower-to-mid elevation cultivar with early Ashwin ripening"
+    },
+    {
+      "crop": "Cardamom",
+      "cropNe": "अलैँची",
+      "variety": "Golsai",
+      "releaseYear": "Commercial Cultivar",
+      "maturityDays": "Perennial (Ashwin–Kartik)",
+      "yieldPotential": "~325 kg/ha",
+      "elevMin": 1200,
+      "elevMax": 1600,
+      "zone": "Mid-Hills",
+      "traits": "Mid-altitude cultivar with large round capsules and good market grade"
+    },
+    {
+      "crop": "Cardamom",
+      "cropNe": "अलैँची",
+      "variety": "Jirmale",
+      "releaseYear": "Commercial Cultivar",
+      "maturityDays": "Perennial (Ashwin)",
+      "yieldPotential": "~285 kg/ha",
+      "elevMin": 600,
+      "elevMax": 1200,
+      "zone": "Mid-Hills",
+      "traits": "Drought-tolerant lower-altitude cultivar adapted to drier southern slopes"
+    }
+  ]
+}

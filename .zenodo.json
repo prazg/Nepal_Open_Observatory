@@ -1,0 +1,51 @@
+{
+  "title": "Prakriti Nepal · Nepal Open Observatory: Zero-Backend Open Science for Agriculture, Monsoon, Biodiversity & Himalayan Commons",
+  "description": "Flagship zero-build, offline-first GitHub Pages open-science observatory for Nepal (60 m to 8,848.86 m) featuring verified 77-district / 753+22 ADM3 federal boundaries, NPT Bikram Sambat calendar engine, elevation-aware agricultural calendars, Kalimati wholesale market baselines, monsoon hydrology and Dahal & Hasegawa (2008) landslide thresholds, 695+ butterflies, 892 birds, Himalayan vertical transect warming simulator, phenology, ICIMOD 6-step springshed revival, pollinator-crop networks, 7-language ethnobiology, 58-entry open-data catalog, and Python 3.12 stdlib ingestion & QA validation pipelines. Dual-licensed: MIT (code) and CC-BY-4.0 (curated datasets).",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Prakriti Nepal Contributors",
+      "affiliation": "Nepal Open Observatory Community"
+    }
+  ],
+  "keywords": [
+    "Nepal",
+    "Himalaya",
+    "Open Science",
+    "Bikram Sambat",
+    "Agriculture",
+    "Monsoon",
+    "Landslide Threshold",
+    "Biodiversity",
+    "Butterflies",
+    "Birds",
+    "Springsheds",
+    "Pollinators",
+    "Phenology",
+    "Ethnobiology",
+    "Geospatial",
+    "Zero-Build PWA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1038/s41598-024-75584-x",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1038/s41586-026-10421-x",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://data.humdata.org/dataset/cod-ab-npl",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Source code is released under the MIT License (LICENSE). Curated datasets and documentation under data/ and *.md are released under CC-BY-4.0 (LICENSE-DATA), subject to primary upstream dataset attributions documented in DATA_SOURCES.md."
+}
