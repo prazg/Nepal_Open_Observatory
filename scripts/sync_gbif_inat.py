@@ -31,7 +31,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = REPO_ROOT / "data" / "biodiversity" / "live_occurrences_snapshot.json"
-USER_AGENT = "PrakritiNepal-OpenObservatory/1.0 (+https://github.com/nepal-open-observatory/prakriti-nepal)"
+USER_AGENT = "PrakritiNepal-OpenObservatory/1.0 (+https://github.com/prazg/Nepal_Open_Observatory)"
 NPT_TZ = timezone(timedelta(hours=5, minutes=45))
 
 NEPAL_LAT_MIN, NEPAL_LAT_MAX = 26.25, 30.55

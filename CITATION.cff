@@ -5,8 +5,8 @@ type: software
 version: "1.0.0"
 date-released: "2026-04-14"
 license: "MIT"
-repository-code: "https://github.com/nepal-open-observatory/prakriti-nepal"
-url: "https://nepal-open-observatory.github.io/prakriti-nepal/"
+repository-code: "https://github.com/prazg/Nepal_Open_Observatory"
+url: "https://prazg.github.io/Nepal_Open_Observatory/"
 abstract: >-
   Prakriti Nepal · Nepal Open Observatory is a zero-build, offline-first GitHub Pages
   open-science platform for Nepal spanning 60 m to 8,848.86 m elevation. It integrates
@@ -17,7 +17,7 @@ abstract: >-
   networks, 7-language ethnobiology, and zero-dependency Python 3.12 open-data pipelines.
 authors:
   - name: "Prakriti Nepal Contributors"
-    website: "https://github.com/nepal-open-observatory/prakriti-nepal"
+    website: "https://github.com/prazg/Nepal_Open_Observatory"
 keywords:
   - Nepal
   - Himalaya

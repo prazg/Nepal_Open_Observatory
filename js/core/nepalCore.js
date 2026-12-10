@@ -8,7 +8,7 @@
  *  - CORS-verified live open API connectors (Open-Meteo, BIPAD, GBIF, iNaturalist, NASA COOLR)
  */
 
-export const REPO_SLUG = 'nepal-open-observatory/prakriti-nepal';
+export const REPO_SLUG = 'prazg/Nepal_Open_Observatory';
 
 export const NEPAL_BBOX = {
   west: 80.058,

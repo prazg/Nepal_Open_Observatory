@@ -50,7 +50,7 @@ Built for **Researchers**, **Students & Educators**, **Farmers & Extension Offic
 15. **Himalayan Phenology Tracker** — Elevation-linked flowering and migration timelines (*Rhododendron arboreum* / Lali Gurans, Indian Cuckoo / Kaphal Pakyo) grounded in Shrestha et al. (2012) & Ranjitkar et al. (2013).
 16. **Mid-Hill Springshed Revival Explorer** — Dip-slope hydrogeology and seasonal spring (*mul*/*dhara*) discharge diagnostics following the ICIMOD (2018) 6-Step Springshed Protocol.
 17. **Pollinator–Mountain Crop Bipartite Network** — Interactive ecological web connecting Himalayan pollinators (*Apis laboriosa*, *Apis cerana*, bumblebees, hoverflies) to micronutrient-rich mountain crops (Devkota et al., 2024; Timberlake et al., 2026).
-18. **Invasive Alien Species Watch, Bioacoustic Soundscapes & 7-Language Ethnobiology Rosetta Stone** — Tracking *Ageratina adenophora*, *Mikania micrantha*, and *Lantana camara*, Xeno-canto bioacoustic profiles, and multilingual indigenous species terminology across Nepali, Maithili, Nepal Bhasa, Tamang, Gurung, Tharu, and Limbu.
+18. **Invasive Alien Species Watch, Bioacoustic Soundscapes & 7-Language Ethnobiology Rosetta Stone** — Tracking *Ageratina adenophora*, *Mikania micrantha*, and *Lantana camara*, Xeno-canto bioacoustic profiles, and multilingual indigenous species terminology across Nepali, Tharu, Maithili, Newari (Nepal Bhasa), Tamang, Gurung, and Sherpa.
 
 ### 6. Open Data, APIs, Pipelines & Citizen Science (`#catalog`)
 19. **Open Data Catalog, Live BS↔AD (NPT) Converter & Citizen-Science Hub** — Searchable registry of **58 verified Nepal datasets, APIs, tools & DOIs** with CORS/Auth filters, live Bikram Sambat ↔ Gregorian converter, Python pipeline telemetry, 6 structured GitHub Issue Forms, and 1-click BibTeX/APA citation export.
@@ -63,8 +63,8 @@ No `npm install`, bundler, or database is required. You only need **Python 3.12+
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nepal-open-observatory/prakriti-nepal.git
-cd prakriti-nepal
+git clone https://github.com/prazg/Nepal_Open_Observatory.git
+cd Nepal_Open_Observatory
 
 # 2. Launch a local static server (required for ES Modules & fetch())
 python -m http.server 8000
@@ -86,6 +86,8 @@ python scripts/sync_kalimati.py --dry-run
 ---
 
 ## 1-Click GitHub Pages Deployment
+
+Live GitHub Pages site: **https://prazg.github.io/Nepal_Open_Observatory/**
 
 1. Fork or push this repository to GitHub (default branch `main`).
 2. Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
