@@ -5,8 +5,8 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-11T15:56:12.178036+00:00",
-    "synced_npt": "2026-12-11T21:41:12.178036+05:45",
+    "synced_utc": "2026-12-12T15:12:25.934468+00:00",
+    "synced_npt": "2026-12-12T20:57:25.934468+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
@@ -983,24 +983,36 @@
     ]
   },
   "inat_birds": {
-    "total_results": 826366,
-    "records": []
-  },
-  "inat_butterflies": {
-    "total_results": 531129,
+    "total_results": 826961,
     "records": [
       {
-        "inat_id": 419680765,
-        "species": "Castalius rosimon",
-        "common_name": "Common Pierrot",
-        "observed_on": "2026-12-11",
-        "lat": 26.50629,
-        "lon": 80.22707,
-        "place_guess": "Kanpur, UP, IN",
-        "geoprivacy": null,
+        "inat_id": 419825148,
+        "species": "Halcyon smyrnensis",
+        "common_name": "White-throated Kingfisher",
+        "observed_on": "2026-12-12",
+        "lat": 26.97659,
+        "lon": 80.95711,
+        "place_guess": "Lucknow, IN-UP, IN",
+        "geoprivacy": "obscured",
         "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/419680765"
+        "uri": "https://www.inaturalist.org/observations/419825148"
+      },
+      {
+        "inat_id": 419826145,
+        "species": "Motacilla maderaspatensis",
+        "common_name": "White-browed Wagtail",
+        "observed_on": "2026-12-12",
+        "lat": 26.90157,
+        "lon": 80.83085,
+        "place_guess": "Lucknow, IN-UP, IN",
+        "geoprivacy": "obscured",
+        "license_code": "cc-by-nc",
+        "uri": "https://www.inaturalist.org/observations/419826145"
       }
     ]
+  },
+  "inat_butterflies": {
+    "total_results": 531448,
+    "records": []
   }
 }
