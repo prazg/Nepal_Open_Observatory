@@ -5,8 +5,8 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-12T15:12:25.934468+00:00",
-    "synced_npt": "2026-12-12T20:57:25.934468+05:45",
+    "synced_utc": "2026-12-13T13:58:55.032564+00:00",
+    "synced_npt": "2026-12-13T19:43:55.032564+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
@@ -983,36 +983,24 @@
     ]
   },
   "inat_birds": {
-    "total_results": 826961,
+    "total_results": 827724,
     "records": [
       {
-        "inat_id": 419825148,
-        "species": "Halcyon smyrnensis",
-        "common_name": "White-throated Kingfisher",
-        "observed_on": "2026-12-12",
-        "lat": 26.97659,
-        "lon": 80.95711,
+        "inat_id": 419995084,
+        "species": "Ardea coromanda",
+        "common_name": "Eastern Cattle-Egret",
+        "observed_on": "2026-12-13",
+        "lat": 26.8986,
+        "lon": 80.96867,
         "place_guess": "Lucknow, IN-UP, IN",
         "geoprivacy": "obscured",
         "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/419825148"
-      },
-      {
-        "inat_id": 419826145,
-        "species": "Motacilla maderaspatensis",
-        "common_name": "White-browed Wagtail",
-        "observed_on": "2026-12-12",
-        "lat": 26.90157,
-        "lon": 80.83085,
-        "place_guess": "Lucknow, IN-UP, IN",
-        "geoprivacy": "obscured",
-        "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/419826145"
+        "uri": "https://www.inaturalist.org/observations/419995084"
       }
     ]
   },
   "inat_butterflies": {
-    "total_results": 531448,
+    "total_results": 531764,
     "records": []
   }
 }
