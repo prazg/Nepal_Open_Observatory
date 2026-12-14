@@ -5,8 +5,8 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-13T13:58:55.032564+00:00",
-    "synced_npt": "2026-12-13T19:43:55.032564+05:45",
+    "synced_utc": "2026-12-14T15:00:40.516307+00:00",
+    "synced_npt": "2026-12-14T20:45:40.516307+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
@@ -983,24 +983,24 @@
     ]
   },
   "inat_birds": {
-    "total_results": 827724,
+    "total_results": 828530,
     "records": [
       {
-        "inat_id": 419995084,
-        "species": "Ardea coromanda",
-        "common_name": "Eastern Cattle-Egret",
-        "observed_on": "2026-12-13",
-        "lat": 26.8986,
-        "lon": 80.96867,
+        "inat_id": 420165765,
+        "species": "Spilopelia senegalensis",
+        "common_name": "Laughing Dove",
+        "observed_on": "2026-12-14",
+        "lat": 26.82033,
+        "lon": 80.92879,
         "place_guess": "Lucknow, IN-UP, IN",
         "geoprivacy": "obscured",
         "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/419995084"
+        "uri": "https://www.inaturalist.org/observations/420165765"
       }
     ]
   },
   "inat_butterflies": {
-    "total_results": 531764,
+    "total_results": 532421,
     "records": []
   }
 }
