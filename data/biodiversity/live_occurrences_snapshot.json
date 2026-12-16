@@ -5,8 +5,8 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-15T19:55:11.776423+00:00",
-    "synced_npt": "2026-12-16T01:40:11.776423+05:45",
+    "synced_utc": "2026-12-16T11:58:33.429168+00:00",
+    "synced_npt": "2026-12-16T17:43:33.429168+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
@@ -983,11 +983,36 @@
     ]
   },
   "inat_birds": {
-    "total_results": 829365,
-    "records": []
+    "total_results": 829714,
+    "records": [
+      {
+        "inat_id": 420462395,
+        "species": "Spilopelia senegalensis",
+        "common_name": "Laughing Dove",
+        "observed_on": "2026-12-16",
+        "lat": 26.80212,
+        "lon": 80.92933,
+        "place_guess": "Lucknow, IN-UP, IN",
+        "geoprivacy": "obscured",
+        "license_code": "cc-by-nc",
+        "uri": "https://www.inaturalist.org/observations/420462395"
+      },
+      {
+        "inat_id": 420462891,
+        "species": "Halcyon smyrnensis",
+        "common_name": "White-throated Kingfisher",
+        "observed_on": "2026-12-16",
+        "lat": 26.9705,
+        "lon": 80.98152,
+        "place_guess": "Lucknow, IN-UP, IN",
+        "geoprivacy": "obscured",
+        "license_code": "cc-by-nc",
+        "uri": "https://www.inaturalist.org/observations/420462891"
+      }
+    ]
   },
   "inat_butterflies": {
-    "total_results": 532388,
+    "total_results": 532630,
     "records": []
   }
 }
