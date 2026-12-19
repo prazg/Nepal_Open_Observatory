@@ -5,15 +5,15 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-18T06:00:21.042586+00:00",
-    "synced_npt": "2026-12-18T11:45:21.042586+05:45",
+    "synced_utc": "2026-12-19T05:49:44.025520+00:00",
+    "synced_npt": "2026-12-19T11:34:44.025520+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
     "caveat": "GBIF butterfly queries filter explicitly to the 6 Papilionoidea family keys (9417, 7017, 5481, 5473, 6953, 1933999) to exclude moths. Threatened species coordinates on iNaturalist may be obscured."
   },
   "gbif_aves": {
-    "total_count": 1734217,
+    "total_count": 1734523,
     "records": [
       {
         "gbif_key": 5938403713,
@@ -498,7 +498,7 @@
     ]
   },
   "gbif_butterflies": {
-    "total_count": 16914,
+    "total_count": 17080,
     "records": [
       {
         "gbif_key": 6129880311,
@@ -983,24 +983,24 @@
     ]
   },
   "inat_birds": {
-    "total_results": 830364,
+    "total_results": 830833,
     "records": [
       {
-        "inat_id": 420705325,
-        "species": "Motacilla alba",
-        "common_name": "White Wagtail",
-        "observed_on": "2026-12-18",
-        "lat": 26.50494,
-        "lon": 80.22832,
-        "place_guess": "Block E, Kanpur, UP, IN",
-        "geoprivacy": "open",
+        "inat_id": 420821261,
+        "species": "Corvus splendens",
+        "common_name": "House Crow",
+        "observed_on": "2026-12-19",
+        "lat": 26.85859,
+        "lon": 80.95095,
+        "place_guess": "Lucknow, IN-UP, IN",
+        "geoprivacy": "obscured",
         "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/420705325"
+        "uri": "https://www.inaturalist.org/observations/420821261"
       }
     ]
   },
   "inat_butterflies": {
-    "total_results": 533186,
+    "total_results": 533449,
     "records": []
   }
 }
