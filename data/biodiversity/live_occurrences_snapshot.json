@@ -5,15 +5,15 @@
       "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)"
     ],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-22T07:10:29.363054+00:00",
-    "synced_npt": "2026-12-22T12:55:29.363054+05:45",
+    "synced_utc": "2026-12-23T06:44:40.246875+00:00",
+    "synced_npt": "2026-12-23T12:29:40.246875+05:45",
     "data_kind": "live_api_snapshot",
     "successful_endpoints": 4,
     "errors": [],
     "caveat": "GBIF butterfly queries filter explicitly to the 6 Papilionoidea family keys (9417, 7017, 5481, 5473, 6953, 1933999) to exclude moths. Threatened species coordinates on iNaturalist may be obscured."
   },
   "gbif_aves": {
-    "total_count": 1734523,
+    "total_count": 1734546,
     "records": [
       {
         "gbif_key": 5938403713,
@@ -983,73 +983,11 @@
     ]
   },
   "inat_birds": {
-    "total_results": 833152,
-    "records": [
-      {
-        "inat_id": 421291204,
-        "species": "Acridotheres tristis",
-        "common_name": "Common Myna",
-        "observed_on": "2026-12-22",
-        "lat": 26.98148,
-        "lon": 80.9072,
-        "place_guess": "Lucknow, IN-UP, IN",
-        "geoprivacy": "obscured",
-        "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/421291204"
-      },
-      {
-        "inat_id": 421292444,
-        "species": "Acridotheres tristis",
-        "common_name": "Common Myna",
-        "observed_on": "2026-12-22",
-        "lat": 26.98006,
-        "lon": 80.87062,
-        "place_guess": "Lucknow, IN-UP, IN",
-        "geoprivacy": "obscured",
-        "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/421292444"
-      },
-      {
-        "inat_id": 421280990,
-        "species": "Corvus splendens splendens",
-        "common_name": null,
-        "observed_on": "2026-12-22",
-        "lat": 26.85696,
-        "lon": 80.9755,
-        "place_guess": "Lucknow, IN-UP, IN",
-        "geoprivacy": "obscured",
-        "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/421280990"
-      }
-    ]
+    "total_results": 833762,
+    "records": []
   },
   "inat_butterflies": {
-    "total_results": 534361,
-    "records": [
-      {
-        "inat_id": 421182049,
-        "species": "Pseudergolis wedah",
-        "common_name": "Tabby",
-        "observed_on": "2026-12-21",
-        "lat": 26.89412,
-        "lon": 88.27612,
-        "place_guess": "Singell Tea Estate, CGH Earth",
-        "geoprivacy": null,
-        "license_code": null,
-        "uri": "https://www.inaturalist.org/observations/421182049"
-      },
-      {
-        "inat_id": 421158671,
-        "species": "Hypolimnas bolina",
-        "common_name": "Great Eggfly",
-        "observed_on": "2026-12-21",
-        "lat": 26.506,
-        "lon": 80.22683,
-        "place_guess": "Kanpur, UP, IN",
-        "geoprivacy": null,
-        "license_code": "cc-by-nc",
-        "uri": "https://www.inaturalist.org/observations/421158671"
-      }
-    ]
+    "total_results": 534560,
+    "records": []
   }
 }

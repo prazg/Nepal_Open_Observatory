@@ -2,8 +2,8 @@
   "metadata": {
     "source": "Open-Meteo Forecast API & Open-Meteo CAMS Air Quality API",
     "license": "CC BY 4.0",
-    "synced_utc": "2026-12-22T07:10:25.683262+00:00",
-    "synced_npt": "2026-12-22T12:55:25.683262+05:45",
+    "synced_utc": "2026-12-23T06:44:36.289886+00:00",
+    "synced_npt": "2026-12-23T12:29:36.289886+05:45",
     "station_count": 8,
     "successful_stations": 8,
     "data_kind": "live_api_snapshot",
@@ -20,41 +20,41 @@
       "lon": 85.324,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
         "temperature_2m": 18.9,
-        "relative_humidity_2m": 44,
+        "relative_humidity_2m": 42,
         "precipitation": 0.0,
-        "wind_speed_10m": 4.5,
-        "weather_code": 3
+        "wind_speed_10m": 6.4,
+        "weather_code": 2
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          18.9,
-          19.5,
-          21.6,
-          23.3,
+          19.2,
+          21.4,
           22.8,
-          22.2,
-          22.7
+          22.5,
+          19.8,
+          21.8,
+          20.6
         ],
         "temperature_2m_min": [
-          6.5,
-          8.7,
-          12.3,
-          13.4,
-          13.8,
-          12.8,
-          12.8
+          8.1,
+          11.5,
+          13.5,
+          13.9,
+          13.1,
+          12.7,
+          11.6
         ],
         "precipitation_sum": [
           0.0,
@@ -79,20 +79,20 @@
           0,
           0,
           0,
-          0,
           2,
-          2
+          2,
+          6
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 142,
-        "pm2_5": 19.0,
-        "pm10": 21.0,
-        "carbon_monoxide": 568.0,
-        "nitrogen_dioxide": 0.0,
-        "ozone": 140.0
+        "us_aqi": 150,
+        "pm2_5": 25.6,
+        "pm10": 27.4,
+        "carbon_monoxide": 731.0,
+        "nitrogen_dioxide": 3.1,
+        "ozone": 144.0
       },
       "errors": [],
       "model_elevation_m": 1301.0
@@ -107,41 +107,41 @@
       "lon": 83.9856,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 17.9,
-        "relative_humidity_2m": 41,
+        "temperature_2m": 17.0,
+        "relative_humidity_2m": 42,
         "precipitation": 0.0,
-        "wind_speed_10m": 5.0,
+        "wind_speed_10m": 3.8,
         "weather_code": 3
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          18.0,
-          17.6,
-          21.1,
-          23.1,
-          22.7,
-          24.4,
-          23.9
+          17.1,
+          20.9,
+          22.3,
+          22.2,
+          20.7,
+          22.3,
+          22.3
         ],
         "temperature_2m_min": [
-          7.3,
-          8.9,
+          7.9,
           7.8,
-          10.9,
-          10.3,
-          10.9,
-          8.7
+          12.1,
+          10.5,
+          11.0,
+          8.5,
+          6.7
         ],
         "precipitation_sum": [
           0.0,
@@ -163,23 +163,23 @@
         ],
         "precipitation_probability_max": [
           0,
-          0,
-          0,
+          4,
+          4,
           0,
           2,
-          4,
-          2
+          0,
+          10
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 83,
-        "pm2_5": 28.2,
-        "pm10": 30.2,
-        "carbon_monoxide": 466.0,
-        "nitrogen_dioxide": 1.8,
-        "ozone": 151.0
+        "us_aqi": 92,
+        "pm2_5": 34.7,
+        "pm10": 37.0,
+        "carbon_monoxide": 671.0,
+        "nitrogen_dioxide": 5.5,
+        "ozone": 135.0
       },
       "errors": [],
       "model_elevation_m": 850.0
@@ -194,40 +194,40 @@
       "lon": 87.2718,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 22.0,
-        "relative_humidity_2m": 51,
+        "temperature_2m": 22.7,
+        "relative_humidity_2m": 46,
         "precipitation": 0.0,
-        "wind_speed_10m": 6.4,
-        "weather_code": 2
+        "wind_speed_10m": 1.4,
+        "weather_code": 3
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          22.4,
-          22.7,
-          23.0,
-          23.5,
+          23.3,
+          23.3,
+          23.8,
+          24.6,
+          24.1,
           24.7,
-          25.0,
-          24.8
+          24.7
         ],
         "temperature_2m_min": [
-          11.3,
-          11.6,
-          12.3,
-          12.3,
-          13.1,
-          13.7,
+          12.1,
+          12.2,
+          11.8,
+          13.0,
+          14.5,
+          15.2,
           14.9
         ],
         "precipitation_sum": [
@@ -259,14 +259,14 @@
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 190,
-        "pm2_5": 58.9,
-        "pm10": 61.2,
-        "carbon_monoxide": 894.0,
-        "nitrogen_dioxide": 2.2,
-        "ozone": 159.0
+        "us_aqi": 189,
+        "pm2_5": 56.6,
+        "pm10": 59.6,
+        "carbon_monoxide": 862.0,
+        "nitrogen_dioxide": 3.6,
+        "ozone": 135.0
       },
       "errors": [],
       "model_elevation_m": 71.0
@@ -281,41 +281,41 @@
       "lon": 81.6167,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 19.5,
-        "relative_humidity_2m": 55,
+        "temperature_2m": 19.8,
+        "relative_humidity_2m": 60,
         "precipitation": 0.0,
-        "wind_speed_10m": 2.8,
+        "wind_speed_10m": 1.8,
         "weather_code": 3
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          19.8,
-          20.5,
-          23.1,
-          22.1,
+          20.9,
+          22.7,
+          20.6,
           22.8,
-          23.4,
-          23.5
+          23.7,
+          23.5,
+          19.5
         ],
         "temperature_2m_min": [
-          8.2,
-          8.7,
-          9.4,
-          11.2,
-          10.4,
-          11.8,
-          11.5
+          8.6,
+          8.6,
+          11.9,
+          11.4,
+          10.7,
+          11.5,
+          9.2
         ],
         "precipitation_sum": [
           0.0,
@@ -324,7 +324,7 @@
           0.0,
           0.0,
           0.0,
-          0.0
+          11.4
         ],
         "rain_sum": [
           0.0,
@@ -333,27 +333,27 @@
           0.0,
           0.0,
           0.0,
-          0.0
+          1.2
         ],
         "precipitation_probability_max": [
           0,
+          10,
+          6,
           0,
-          2,
-          2,
-          4,
-          4,
-          3
+          6,
+          6,
+          29
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 163,
-        "pm2_5": 56.9,
-        "pm10": 62.2,
-        "carbon_monoxide": 781.0,
-        "nitrogen_dioxide": 1.8,
-        "ozone": 158.0
+        "us_aqi": 196,
+        "pm2_5": 101.7,
+        "pm10": 116.6,
+        "carbon_monoxide": 780.0,
+        "nitrogen_dioxide": 4.2,
+        "ozone": 131.0
       },
       "errors": [],
       "model_elevation_m": 151.0
@@ -368,41 +368,41 @@
       "lon": 80.6216,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 18.0,
-        "relative_humidity_2m": 63,
+        "temperature_2m": 18.9,
+        "relative_humidity_2m": 68,
         "precipitation": 0.0,
-        "wind_speed_10m": 2.3,
-        "weather_code": 3
+        "wind_speed_10m": 4.2,
+        "weather_code": 0
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          19.4,
-          20.8,
+          20.6,
+          21.0,
+          23.2,
+          22.4,
           21.9,
-          22.8,
-          22.6,
-          22.3,
-          21.4
+          22.4,
+          20.5
         ],
         "temperature_2m_min": [
-          9.3,
+          10.8,
+          9.2,
+          12.8,
           11.8,
-          9.5,
-          11.9,
-          13.2,
-          12.0,
-          12.2
+          12.4,
+          12.4,
+          7.7
         ],
         "precipitation_sum": [
           0.0,
@@ -410,8 +410,8 @@
           0.0,
           0.0,
           0.0,
-          1.2,
-          0.0
+          0.0,
+          13.8
         ],
         "rain_sum": [
           0.0,
@@ -420,27 +420,27 @@
           0.0,
           0.0,
           0.0,
-          0.0
+          2.4
         ],
         "precipitation_probability_max": [
           0,
+          4,
+          6,
           0,
-          0,
-          8,
-          2,
-          12,
-          10
+          4,
+          22,
+          37
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 158,
-        "pm2_5": 53.2,
-        "pm10": 62.4,
-        "carbon_monoxide": 766.0,
-        "nitrogen_dioxide": 1.0,
-        "ozone": 147.0
+        "us_aqi": 180,
+        "pm2_5": 74.3,
+        "pm10": 95.0,
+        "carbon_monoxide": 869.0,
+        "nitrogen_dioxide": 2.4,
+        "ozone": 128.0
       },
       "errors": [],
       "model_elevation_m": 180.0
@@ -455,41 +455,41 @@
       "lon": 82.1838,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 15.1,
-        "relative_humidity_2m": 16,
+        "temperature_2m": 15.6,
+        "relative_humidity_2m": 13,
         "precipitation": 0.0,
-        "wind_speed_10m": 7.4,
-        "weather_code": 3
+        "wind_speed_10m": 8.2,
+        "weather_code": 0
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          15.1,
-          15.7,
-          16.8,
-          14.6,
-          17.0,
-          14.4,
-          14.9
+          15.8,
+          16.4,
+          15.5,
+          15.4,
+          16.3,
+          14.9,
+          6.9
         ],
         "temperature_2m_min": [
-          1.1,
-          1.3,
+          1.5,
+          0.9,
+          1.8,
+          2.4,
+          3.9,
           0.4,
-          2.6,
-          2.6,
-          3.6,
-          1.4
+          -8.6
         ],
         "precipitation_sum": [
           0.0,
@@ -497,8 +497,8 @@
           0.0,
           0.0,
           0.0,
-          0.6,
-          0.0
+          0.0,
+          15.0
         ],
         "rain_sum": [
           0.0,
@@ -506,28 +506,28 @@
           0.0,
           0.0,
           0.0,
-          0.6,
-          0.0
+          0.0,
+          4.8
         ],
         "precipitation_probability_max": [
           0,
-          2,
-          0,
-          14,
-          9,
+          16,
           25,
-          23
+          9,
+          10,
+          12,
+          40
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 81,
-        "pm2_5": 4.5,
-        "pm10": 5.6,
-        "carbon_monoxide": 118.0,
-        "nitrogen_dioxide": 0.0,
-        "ozone": 112.0
+        "us_aqi": 93,
+        "pm2_5": 6.8,
+        "pm10": 9.1,
+        "carbon_monoxide": 149.0,
+        "nitrogen_dioxide": 0.3,
+        "ozone": 102.0
       },
       "errors": [],
       "model_elevation_m": 2351.0
@@ -542,79 +542,79 @@
       "lon": 83.7231,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 14.8,
-        "relative_humidity_2m": 26,
+        "temperature_2m": 11.8,
+        "relative_humidity_2m": 41,
         "precipitation": 0.0,
-        "wind_speed_10m": 4.1,
+        "wind_speed_10m": 5.6,
         "weather_code": 3
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          14.9,
-          12.6,
-          13.5,
-          11.8,
-          13.5,
-          10.1,
-          10.8
+          12.4,
+          13.3,
+          11.2,
+          12.7,
+          11.9,
+          11.1,
+          7.2
         ],
         "temperature_2m_min": [
-          1.2,
-          -0.9,
+          -0.5,
           -2.1,
-          3.6,
-          -3.1,
-          -0.3,
-          -10.1
+          3.3,
+          -1.4,
+          0.9,
+          -3.4,
+          -5.8
         ],
         "precipitation_sum": [
           0.0,
+          0.0,
           0.2,
           0.0,
           0.0,
-          0.0,
-          4.8,
-          0.0
+          0.6,
+          12.6
         ],
         "rain_sum": [
           0.0,
+          0.0,
           0.2,
           0.0,
           0.0,
           0.0,
-          4.8,
-          0.0
+          0.8
         ],
         "precipitation_probability_max": [
-          0,
-          8,
           6,
-          8,
-          8,
-          29,
-          26
+          27,
+          53,
+          10,
+          12,
+          24,
+          47
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 48,
-        "pm2_5": 2.1,
-        "pm10": 2.4,
-        "carbon_monoxide": 120.0,
-        "nitrogen_dioxide": 0.0,
-        "ozone": 111.0
+        "us_aqi": 46,
+        "pm2_5": 7.6,
+        "pm10": 8.5,
+        "carbon_monoxide": 117.0,
+        "nitrogen_dioxide": 0.5,
+        "ozone": 110.0
       },
       "errors": [],
       "model_elevation_m": 2736.0
@@ -629,79 +629,79 @@
       "lon": 86.714,
       "status": "ok",
       "current_weather": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T12:15",
         "interval": 900,
-        "temperature_2m": 8.1,
-        "relative_humidity_2m": 57,
+        "temperature_2m": 8.2,
+        "relative_humidity_2m": 47,
         "precipitation": 0.0,
-        "wind_speed_10m": 6.5,
-        "weather_code": 3
+        "wind_speed_10m": 6.1,
+        "weather_code": 2
       },
       "daily_forecast": {
         "time": [
-          "2026-12-22",
           "2026-12-23",
           "2026-12-24",
           "2026-12-25",
           "2026-12-26",
           "2026-12-27",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "temperature_2m_max": [
-          8.1,
-          8.3,
+          8.2,
+          8.4,
           8.6,
-          8.7,
-          8.9,
-          7.0,
-          6.2
+          8.6,
+          6.8,
+          5.1,
+          3.2
         ],
         "temperature_2m_min": [
-          -2.9,
-          -3.8,
-          -5.8,
-          -6.1,
-          -5.6,
-          -4.7,
-          -11.8
+          -3.9,
+          -5.7,
+          -6.4,
+          -8.0,
+          -4.9,
+          -11.9,
+          -16.8
         ],
         "precipitation_sum": [
-          0.1,
-          1.8,
-          0.5,
+          1.0,
+          0.4,
+          1.0,
           0.0,
-          3.0,
-          0.6,
-          1.8
+          0.0,
+          1.5,
+          3.0
         ],
         "rain_sum": [
+          0.2,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.1,
-          0.3,
+          0.0,
           0.0
         ],
         "precipitation_probability_max": [
           0,
           0,
-          0,
-          2,
           4,
-          22,
-          19
+          0,
+          10,
+          45,
+          27
         ]
       },
       "air_quality": {
-        "time": "2026-12-22T12:45",
+        "time": "2026-12-23T11:45",
         "interval": 3600,
-        "us_aqi": 52,
-        "pm2_5": 3.1,
-        "pm10": 3.4,
-        "carbon_monoxide": 193.0,
+        "us_aqi": 49,
+        "pm2_5": 2.6,
+        "pm10": 3.7,
+        "carbon_monoxide": 151.0,
         "nitrogen_dioxide": 0.1,
-        "ozone": 111.0
+        "ozone": 116.0
       },
       "errors": [],
       "model_elevation_m": 3639.0
