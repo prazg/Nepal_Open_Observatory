@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import functools
 import json
+import math
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -173,8 +174,33 @@ def in_nepal(lat: Any, lon: Any) -> bool:
     return any(point_in_geometry(la, lo, g) for g in _outline_geometries())
 
 
+KM_PER_DEGREE = 111.195
+# The district shapes are simplified, so thin gaps open between neighbours and along the national
+# border. They cover about 0.27% of Nepal, and no point in them was more than 0.8 km from a district
+# (150,000 random points, December 2026). One VIIRS fire pixel is itself 375 m wide.
+MAX_DISTRICT_GAP_KM = 1.0
+
+
+def _km_to_geometry(lat: float, lon: float, geometry: dict[str, Any]) -> float:
+    """Distance from a point to the nearest edge of a shape, flat-earth, for a few km at most."""
+    east = math.cos(math.radians(lat))
+    nearest = math.inf
+    for polygon in _rings(geometry):
+        for ring in polygon:
+            for (x1, y1, *_), (x2, y2, *_) in zip(ring, ring[1:]):
+                ax, ay = (x1 - lon) * east, y1 - lat
+                dx, dy = (x2 - x1) * east, y2 - y1
+                length2 = dx * dx + dy * dy
+                along = min(1.0, max(0.0, -(ax * dx + ay * dy) / length2)) if length2 else 0.0
+                nearest = min(nearest, math.hypot(ax + along * dx, ay + along * dy))
+    return nearest * KM_PER_DEGREE
+
+
 def district_of(lat: Any, lon: Any) -> tuple[str, str] | None:
-    """Return (district, province) for a point, or None if it is in no district polygon."""
+    """Return (district, province) for a point in Nepal, or None outside the country.
+
+    A point in a gap between the simplified district shapes gets the nearest district.
+    """
     point = _as_lat_lon(lat, lon)
     if point is None:
         return None
@@ -182,7 +208,17 @@ def district_of(lat: Any, lon: Any) -> tuple[str, str] | None:
     for name, province, geometry, (w, s, e, n) in _districts():
         if w <= lo <= e and s <= la <= n and point_in_geometry(la, lo, geometry):
             return name, province
-    return None
+    if not in_nepal(la, lo):
+        return None
+    reach = 1.2 * MAX_DISTRICT_GAP_KM / KM_PER_DEGREE  # a degree of longitude is shorter, hence the margin
+    near = [
+        (_km_to_geometry(la, lo, geometry), name, province)
+        for name, province, geometry, (w, s, e, n) in _districts()
+        if w - reach <= lo <= e + reach and s - reach <= la <= n + reach
+    ]
+    if not near or min(near)[0] > MAX_DISTRICT_GAP_KM:
+        return None
+    return min(near)[1:]
 
 
 # ---------------------------------------------------------------------------
