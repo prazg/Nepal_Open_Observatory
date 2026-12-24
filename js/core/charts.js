@@ -3,6 +3,7 @@
  *
  * Crisp vector charts with native OS Devanagari support and zero CDN dependencies:
  *  - renderLineChart: multi-series trends + horizontal reference thresholds
+ *  - renderTimeSeriesChart: one value over real time, with uneven gaps shown as uneven
  *  - renderBarChart: horizontal / vertical comparative bars
  *  - renderElevationRangeChart: 60m–5,500m Nepal altitudinal band visualizer
  *  - renderCalendarHeatmap: 12-month Bikram Sambat / Gregorian matrix
@@ -12,15 +13,24 @@
 
 import { escapeHtml } from './nepalCore.js';
 
+/** A round step (1, 2, 2.5 or 5 times a power of ten) giving about `count` gridlines up to `max`. */
+function niceStep(max, count) {
+  const rough = max / count;
+  const magnitude = 10 ** Math.floor(Math.log10(rough));
+  return [1, 2, 2.5, 5, 10].map((m) => m * magnitude).find((s) => s >= rough);
+}
+
 export function renderLineChart({
   labels = [],
   series = [],
   referenceLines = [],
+  width = 680, // pass the container's width to keep labels readable on a phone
   height = 250,
   yLabel = '',
   unit = '',
+  band = null, // { low: [], high: [], color, label } drawn behind the lines
 } = {}) {
-  const W = 680;
+  const W = width;
   const H = height;
   const pad = { top: 20, right: 24, bottom: 38, left: 54 };
   const plotW = W - pad.left - pad.right;
@@ -29,19 +39,19 @@ export function renderLineChart({
   const allVals = [
     ...series.flatMap((s) => s.values.filter((v) => Number.isFinite(v))),
     ...referenceLines.map((r) => r.value),
+    ...(band ? band.high.filter((v) => Number.isFinite(v)) : []),
   ];
-  const maxY = Math.max(10, ...allVals) * 1.12;
   const minY = 0;
+  const yStep = niceStep(Math.max(10, ...allVals) * 1.05, 4);
+  const maxY = Math.ceil((Math.max(10, ...allVals) * 1.05) / yStep) * yStep;
 
   const xPos = (i) =>
     labels.length > 1 ? pad.left + (i / (labels.length - 1)) * plotW : pad.left + plotW / 2;
   const yPos = (v) => pad.top + plotH - ((v - minY) / (maxY - minY)) * plotH;
 
   // Grid & Y ticks
-  const yTicks = 4;
   let gridSvg = '';
-  for (let i = 0; i <= yTicks; i++) {
-    const val = (maxY / yTicks) * i;
+  for (let val = 0; val <= maxY + yStep / 2; val += yStep) {
     const y = yPos(val);
     gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
     gridSvg += `<text x="${pad.left - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--ink-faint)">${Math.round(val)}${unit}</text>`;
@@ -66,6 +76,14 @@ export function renderLineChart({
       `;
     })
     .join('');
+
+  let bandSvg = '';
+  if (band) {
+    const known = band.high.map((v, i) => i).filter((i) => Number.isFinite(band.high[i]) && Number.isFinite(band.low[i]));
+    const upper = known.map((i) => `${xPos(i).toFixed(1)},${yPos(band.high[i]).toFixed(1)}`);
+    const lower = known.map((i) => `${xPos(i).toFixed(1)},${yPos(band.low[i]).toFixed(1)}`).reverse();
+    if (known.length > 1) bandSvg = `<polygon points="${[...upper, ...lower].join(' ')}" fill="${band.color}" opacity="0.14" />`;
+  }
 
   // Series paths
   const seriesSvg = series
@@ -103,12 +121,79 @@ export function renderLineChart({
     <div class="chart-wrap">
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(yLabel || 'Line chart')}">
         ${gridSvg}
+        ${bandSvg}
         ${refSvg}
         ${seriesSvg}
         ${xSvg}
         ${yLabel ? `<text x="12" y="${pad.top + plotH / 2}" transform="rotate(-90 12 ${pad.top + plotH / 2})" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">${escapeHtml(yLabel)}</text>` : ''}
       </svg>
       ${series.length > 1 ? `<div class="flex-row text-xs text-muted mt-1">${legend}</div>` : ''}
+    </div>
+  `;
+}
+
+/**
+ * One value over time on a true time axis, so uneven gaps between dates look uneven.
+ *  - points: [{ date: 'YYYY-MM-DD', value }], oldest first; gaps over `maxGapDays` break the line
+ *  - ticks:  [{ date, label }]
+ */
+export function renderTimeSeriesChart({
+  points = [],
+  ticks = [],
+  color = 'var(--pine)',
+  width = 500,
+  height = 260,
+  label = '',
+  unit = '',
+  maxGapDays = 35,
+} = {}) {
+  if (points.length < 2) return '<div class="empty-state">—</div>';
+  const W = width;
+  const pad = { top: 14, right: 12, bottom: 28, left: 38 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const time = (d) => Date.parse(d);
+  const t0 = time(points[0].date);
+  const t1 = time(points[points.length - 1].date);
+  const top = Math.max(...points.map((p) => p.value)) * 1.08;
+  const x = (d) => pad.left + ((time(d) - t0) / (t1 - t0)) * plotW;
+  const y = (v) => pad.top + plotH - (v / top) * plotH;
+
+  const step = niceStep(top, 4);
+  let grid = '';
+  for (let v = 0; v <= top; v += step) {
+    grid += `<line x1="${pad.left}" x2="${W - pad.right}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--border)" />
+      <text x="${pad.left - 7}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--ink-muted)">${v}</text>`;
+  }
+  const tickSvg = ticks
+    .filter((k) => time(k.date) >= t0 && time(k.date) <= t1)
+    .map(
+      (k) => `<line x1="${x(k.date).toFixed(1)}" x2="${x(k.date).toFixed(1)}" y1="${pad.top}" y2="${pad.top + plotH}" stroke="var(--border)" stroke-dasharray="2,3" />
+      <text x="${(x(k.date) + 4).toFixed(1)}" y="${height - 10}" font-size="10.5" fill="var(--ink-muted)">${escapeHtml(k.label)}</text>`
+    )
+    .join('');
+
+  let path = '';
+  points.forEach((p, i) => {
+    const gap = i > 0 && time(p.date) - time(points[i - 1].date) > maxGapDays * 86400000;
+    path += `${i === 0 || gap ? 'M' : 'L'}${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`;
+  });
+  const last = points[points.length - 1];
+  const hits = points
+    .map(
+      (p) =>
+        `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="5" fill="transparent"><title>${escapeHtml(p.title || p.date)}: ${p.value}${escapeHtml(unit)}</title></circle>`
+    )
+    .join('');
+
+  return `
+    <div class="chart-wrap">
+      <svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${escapeHtml(label)}">
+        ${grid}${tickSvg}
+        <path d="${path}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" />
+        <circle cx="${x(last.date).toFixed(1)}" cy="${y(last.value).toFixed(1)}" r="4" fill="${color}" stroke="var(--surface)" stroke-width="1.5" />
+        ${hits}
+      </svg>
     </div>
   `;
 }

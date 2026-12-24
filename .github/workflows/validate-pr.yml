@@ -25,10 +25,13 @@ jobs:
           python-version: "3.12"
 
       - name: Verify Python scripts compile cleanly
-        run: python -m py_compile scripts/sync_open_meteo.py scripts/sync_gbif_inat.py scripts/sync_firms_bipad.py scripts/sync_kalimati.py scripts/validate.py tests/test_observatory.py
+        run: python -m compileall -q scripts tests
 
       - name: Run Prakriti Nepal QA validator
         run: python scripts/validate.py
 
       - name: Run unittest suite
         run: python -m unittest discover -s tests -v
+
+      - name: Run JavaScript tests
+        run: node --test tests/core.test.mjs

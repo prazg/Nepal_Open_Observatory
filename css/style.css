@@ -362,10 +362,10 @@ pre {
 @media (max-width: 980px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split-60-40, .split-40-60 { grid-template-columns: 1fr; }
+  .split-60-40, .split-40-60 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* KPI Strip */
@@ -723,3 +723,117 @@ pre {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
 }
+
+/* Live Watch and "Nepal today" */
+.today-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.today-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  min-width: 0;
+}
+.today-tile:hover { text-decoration: none; background: var(--pine-soft); }
+.today-tile .kpi-label { text-transform: none; letter-spacing: 0; }
+.today-tile .kpi-note { color: var(--ink-muted); overflow-wrap: anywhere; }
+.today-tile.alert { background: var(--coral-soft); }
+.meter-list, .incident-list { list-style: none; margin: 0; padding: 0; }
+.meter-list li { padding: 0.45rem 0; }
+.meter-list li + li { border-top: 1px solid var(--border); }
+.incident-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.7rem;
+  padding: 0.45rem 0;
+  font-size: 0.86rem;
+}
+.incident-list li + li { border-top: 1px solid var(--border); }
+.data-table th.num, .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table tr[data-row] { cursor: pointer; }
+.data-table tr[data-row][aria-selected="true"] { background: var(--pine-soft); }
+.search-input {
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.pct-up { color: var(--coral); }
+.pct-down { color: var(--pine); }
+
+/* Cards side by side in a grid should start level, not stepped down by the stacked-card gap */
+.grid-2 > .card + .card, .grid-3 > .card + .card, .grid-4 > .card + .card,
+.split-60-40 > .card + .card, .split-40-60 > .card + .card { margin-top: 0; }
+
+/* Maps: drag to pan once zoomed in; otherwise let a finger scroll the page */
+.map-svg { touch-action: pan-y; }
+.map-shell.is-zoomed .map-svg { touch-action: none; cursor: grab; }
+
+/* Keyboard focus */
+:focus-visible { outline: 2px solid var(--monsoon); outline-offset: 2px; }
+.map-district:focus-visible { outline: none; stroke: var(--monsoon); stroke-width: 2.6; }
+
+/* Phones: nothing should push the page wider than the screen */
+@media (max-width: 680px) {
+  .app-main { padding: 0.9rem 0.8rem 3rem; }
+  .card { padding: 0.95rem 0.9rem; min-width: 0; }
+  .hero-banner { padding: 1.2rem 1.1rem; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .kpi-value { font-size: 1.2rem; }
+  .badge { white-space: normal; }
+  .data-table .badge { white-space: nowrap; }
+  .filter-bar .field { flex-basis: 100% !important; min-width: 0 !important; }
+  .field select, .lens-select { max-width: 100%; }
+  .map-svg { min-height: 0; }
+  code { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+.link-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--monsoon); text-decoration: underline; }
+.update-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: max-content;
+  max-width: calc(100vw - 1.6rem);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.86rem;
+}
+
+/* Live Watch: a short banner, so the readings are on the first screen */
+.hero-banner.compact { padding: 0.9rem 1.2rem; }
+.hero-banner.compact .hero-eyebrow, .hero-banner.compact p { display: none; }
+.hero-banner.compact h1 { font-size: 1.25rem; margin: 0; }
+.hero-banner.compact .hero-actions { margin-top: 0.55rem; }

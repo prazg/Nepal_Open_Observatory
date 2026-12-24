@@ -317,7 +317,7 @@ function startSoundscapePreview(mode, onBarLevels) {
 
 async function renderPhenologyTab(host, ctx) {
   const data = await loadJson('./data/observatory/phenology.json');
-  let mode = 'shifted'; // 'baseline' | 'shifted'
+  let mode = 'baseline'; // 'baseline' | 'shifted'
 
   const renderInner = () => {
     const cols = BS_MONTHS.map((m) => (ctx?.state?.lang === 'ne' ? m.ne : m.en.slice(0, 3)));
@@ -334,9 +334,8 @@ async function renderPhenologyTab(host, ctx) {
     });
 
     const issueUrl = generateGitHubIssueUrl('phenology-observation.yml', '[Ritu Watch] Phenology Observation: ', {
-      species: 'Rhododendron arboreum (Lali Gurans)',
-      elevation_m: '',
-      bs_date: ctx?.bsToday?.isoBs || '',
+      indicator_type: 'Rhododendron arboreum (Lali Gurans / लालीगुराँस) Flowering',
+      bs_date: ctx?.bsToday?.isoBs ? `${ctx.bsToday.isoBs} BS` : '',
     });
 
     host.innerHTML = `
@@ -344,7 +343,7 @@ async function renderPhenologyTab(host, ctx) {
         <div class="card-header">
           <div>
             <h2 class="card-title">🌸 ${escapeHtml(t(data.meta.title, data.meta.titleNe))}</h2>
-            <p class="card-subtitle">${escapeHtml(data.meta.warmingSignal)}</p>
+            <p class="card-subtitle">${escapeHtml(t(data.meta.warmingSignal, data.meta.warmingSignalNe))}</p>
           </div>
           <div class="flex-row">
             <button type="button" class="btn btn-sm" id="btn-pheno-json">⬇ JSON</button>
@@ -371,7 +370,7 @@ async function renderPhenologyTab(host, ctx) {
               📅 ${escapeHtml(t('Historical Baseline Calendar', 'ऐतिहासिक आधारभूत पात्रो'))}
             </button>
             <button type="button" class="chip${mode === 'shifted' ? ' active' : ''}" data-pheno-mode="shifted">
-              🌡 ${escapeHtml(t('+1.5 °C Shifted (15–30d Early / Delayed Monsoon)', '+१.५ °से परिवर्तन (१५–३० दिन अगाडि)'))}
+              🌡 ${escapeHtml(t('Scenario: 15–30 days earlier', 'परिदृश्य: १५–३० दिन अगाडि'))}
             </button>
           </div>
           <div class="flex-row text-xs text-muted">
@@ -382,6 +381,7 @@ async function renderPhenologyTab(host, ctx) {
           </div>
         </div>
 
+        ${mode === 'shifted' ? `<div class="callout warn">${escapeHtml(t(data.meta.scenarioNote, data.meta.scenarioNoteNe))}</div>` : ''}
         ${renderCalendarHeatmap({ rows, cols, activeColIndex })}
       </div>
 
@@ -396,7 +396,7 @@ async function renderPhenologyTab(host, ctx) {
               </div>
               <h3>${escapeHtml(t(mk.commonEn, mk.commonNe))} <span class="text-sm text-muted" style="font-style:italic;font-weight:500">${escapeHtml(mk.species)}</span></h3>
               <div class="text-xs mt-1"><strong>${escapeHtml(t('Historic Window:', 'ऐतिहासिक समय:'))}</strong> <span class="text-muted">${escapeHtml(mk.historicWindow)}</span></div>
-              <div class="text-xs mt-1"><strong>${escapeHtml(t('+1.5 °C Shift:', '+१.५ °से परिवर्तन:'))}</strong> <span style="color:var(--crimson);font-weight:600">${escapeHtml(mk.shiftedWindow)}</span></div>
+              <div class="text-xs mt-1"><strong>${escapeHtml(t('Scenario:', 'परिदृश्य:'))}</strong> <span style="color:var(--crimson);font-weight:600">${escapeHtml(mk.shiftedWindow)}</span></div>
               <p class="text-xs text-muted mt-1">${escapeHtml(t(mk.ecologicalRisk, mk.ecologicalRiskNe))}</p>
             </div>
           `
@@ -614,7 +614,7 @@ async function renderPollinatorsTab(host) {
           <div class="kpi-card amber">
             <div class="kpi-label">${escapeHtml(t('National Pollination Value', 'राष्ट्रिय परागसेचन मूल्य'))}</div>
             <div class="kpi-value">US $477M/yr</div>
-            <div class="kpi-note">~9–10% AGDP · Devkota et al. (2024)</div>
+            <div class="kpi-note">${escapeHtml(t('9% of farm revenue · Devkota et al. (2024)', 'कृषि आम्दानीको ९% · Devkota et al. (2024)'))}</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">${escapeHtml(t('Micronutrient Share', 'सूक्ष्म पोषक योगदान'))}</div>
@@ -775,10 +775,7 @@ async function renderSpringshedsTab(host) {
     efficiencyPct: Math.round(data.pokhariCalculator.infiltrationEfficiency * 100),
   };
 
-  const issueUrl = generateGitHubIssueUrl('spring-log.yml', '[Mul Registry] Spring Status Report: ', {
-    district: '',
-    status: 'Declining discharge',
-  });
+  const issueUrl = generateGitHubIssueUrl('springshed-log.yml', '[Mul Registry] Spring Status Report: ');
 
   host.innerHTML = `
     <div class="card">
@@ -1021,10 +1018,7 @@ async function renderRosettaTab(host) {
   let category = 'All';
 
   const categories = ['All', ...new Set(data.entries.map((e) => e.category))];
-  const issueUrl = generateGitHubIssueUrl('ethnobiology-name.yml', '[Rosetta Stone] Suggest Local Name / Dialect: ', {
-    language: '',
-    term: '',
-  });
+  const issueUrl = generateGitHubIssueUrl('ethnobiology-name.yml', '[Rosetta Stone] Suggest Local Name / Dialect: ');
 
   host.innerHTML = `
     <div class="card">

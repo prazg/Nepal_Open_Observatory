@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "title": "Wet gauge",
+      "basin": "Koshi",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          87.1,
+          26.9
+        ]
+      },
+      "measuredOn": "2026-12-25T00:15:00+05:45",
+      "averages": [
+        {
+          "interval": 1,
+          "value": 2,
+          "status": {}
+        },
+        {
+          "interval": 3,
+          "value": 9,
+          "status": {}
+        },
+        {
+          "interval": 6,
+          "value": 20,
+          "status": {}
+        },
+        {
+          "interval": 12,
+          "value": 31,
+          "status": {}
+        },
+        {
+          "interval": 24,
+          "value": 40.4,
+          "status": {}
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Broken gauge",
+      "basin": null,
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          85.3,
+          27.7
+        ]
+      },
+      "measuredOn": "2026-12-25T00:15:00+05:45",
+      "averages": [
+        {
+          "interval": 1,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 3,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 6,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 12,
+          "value": 858993472.4,
+          "status": {}
+        },
+        {
+          "interval": 24,
+          "value": 858993472.4,
+          "status": {}
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Dry gauge",
+      "basin": null,
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          85.4,
+          27.7
+        ]
+      },
+      "measuredOn": "2026-12-25T00:15:00+05:45",
+      "averages": [
+        {
+          "interval": 1,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 3,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 6,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 12,
+          "value": 0,
+          "status": {}
+        },
+        {
+          "interval": 24,
+          "value": null,
+          "status": {}
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Silent since 2021",
+      "basin": null,
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          80.3,
+          29.0
+        ]
+      },
+      "measuredOn": "2021-12-03T11:00:44+05:45",
+      "averages": [
+        {
+          "interval": 1,
+          "value": 5,
+          "status": {}
+        },
+        {
+          "interval": 3,
+          "value": 5,
+          "status": {}
+        },
+        {
+          "interval": 6,
+          "value": 5,
+          "status": {}
+        },
+        {
+          "interval": 12,
+          "value": 5,
+          "status": {}
+        },
+        {
+          "interval": 24,
+          "value": 5,
+          "status": {}
+        }
+      ]
+    }
+  ]
+}

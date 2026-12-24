@@ -8,7 +8,7 @@ body:
       value: |
         ### ⚠️ Emergency Disclaimer
         **This form is for open-science hazard documentation ONLY and is NOT monitored for emergency response.**
-        For active emergencies in Nepal, call **NDRRMA Toll-Free 1149**, **Nepal Police 100**, or **Armed Police Force 1114** immediately.
+        For active emergencies in Nepal, call the **national disaster hotline 1234** (toll-free), **Nepal Police 100**, or **Armed Police Force 1114** immediately.
 
   - type: dropdown
     id: hazard_type

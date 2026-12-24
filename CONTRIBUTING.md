@@ -11,7 +11,7 @@ You do **not** need Git or programming skills to contribute scientific observati
 - **Biodiversity Sighting** (`.github/ISSUE_TEMPLATE/biodiversity-sighting.yml`) — Birds, butterflies, mammals, pollinators, flora, or invasive species.
 - **Himalayan Phenology Observation** (`.github/ISSUE_TEMPLATE/phenology-observation.yml`) — *Lali Gurans* bloom dates, *Kaphal Pakyo* cuckoo calls, crop flowering/harvest timing.
 - **Springshed Discharge Log** (`.github/ISSUE_TEMPLATE/springshed-log.yml`) — Mid-hill *mul*/*dhara* L/min discharge and recharge activities.
-- **Landslide & Road Corridor Report** (`.github/ISSUE_TEMPLATE/landslide-road-report.yml`) — Non-emergency scientific hazard documentation (for active emergencies call **NDRRMA 1149**).
+- **Landslide & Road Corridor Report** (`.github/ISSUE_TEMPLATE/landslide-road-report.yml`) — Non-emergency scientific hazard documentation (for active emergencies call the **national disaster hotline, 1234**).
 - **Multilingual Ethnobiology Record** (`.github/ISSUE_TEMPLATE/ethnobiology-name.yml`) — Verified Nepali, Maithili, Nepal Bhasa, Tamang, Gurung, Tharu, Limbu, Rai, Sherpa, or Magar species names.
 - **Heirloom Seed & Landrace Record** (`.github/ISSUE_TEMPLATE/heirloom-seed-record.yml`) — Traditional landraces, elevation bands, BS calendars, and seed bank metadata.
 
@@ -34,13 +34,20 @@ You do **not** need Git or programming skills to contribute scientific observati
 
 ```bash
 # 1. Verify Python syntax
-python -m py_compile scripts/*.py tests/*.py
+python -m compileall -q scripts tests
 
 # 2. Run the comprehensive observatory QA harness
 python scripts/validate.py
 
 # 3. Run unit tests
 python -m unittest discover -s tests -v
+node --test tests/core.test.mjs
+
+# If you added or removed a script, stylesheet or data file
+python scripts/build_sw.py
+
+# If you added or changed a DOI (needs a connection)
+python scripts/verify_refs.py
 
 # 4. Smoke-test locally in browser
 python -m http.server 8000

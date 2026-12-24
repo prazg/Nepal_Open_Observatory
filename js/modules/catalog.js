@@ -23,12 +23,16 @@ import {
   copyText,
   adToBs,
   bsToAd,
+  todayInNepal,
   formatBsDate,
   BS_MONTHS,
   BS_MONTH_DAYS,
+  FIRST_PROVISIONAL_BS_YEAR,
   generateGitHubIssueUrl,
   REPO_SLUG,
   toDevanagariDigits,
+  loadSnapshot,
+  formatAge,
 } from '../core/nepalCore.js';
 
 const SUB_TABS = [
@@ -40,7 +44,7 @@ const SUB_TABS = [
 const PIPELINE_SPECS = [
   {
     script: 'scripts/sync_open_meteo.py',
-    badge: 'Daily 06:45 NPT',
+    badge: 'Daily, about 11:00 NPT',
     badgeClass: 'badge-teal',
     output: 'data/monsoon/live_weather_snapshot.json',
     sources: 'Open-Meteo Forecast API + Open-Meteo CAMS Air Quality API (keyless, CC BY 4.0)',
@@ -50,21 +54,21 @@ const PIPELINE_SPECS = [
   },
   {
     script: 'scripts/sync_gbif_inat.py',
-    badge: 'Daily 06:45 NPT',
+    badge: 'Daily, about 11:00 NPT',
     badgeClass: 'badge-green',
     output: 'data/biodiversity/live_occurrences_snapshot.json',
-    sources: 'GBIF API v1 (country=NP; Aves=212; 6 Papilionoidea family keys) + iNaturalist API v1 (place_id=6681)',
+    sources: 'GBIF API v1 (country=NP; Aves=212; 6 Papilionoidea family keys) + iNaturalist API v1 (place_id=7335)',
     summaryEn: 'Queries georeferenced bird and true-butterfly (excluding moths) occurrences in Nepal and recent research-grade iNaturalist citizen-science sightings with Nepal bounding-box verification.',
     summaryNe: 'नेपालका चरा र पुतली (६ Papilionoidea परिवार) को GBIF तथा iNaturalist अभिलेख संकलन गर्छ।',
     cli: 'python scripts/sync_gbif_inat.py --dry-run',
   },
   {
     script: 'scripts/sync_firms_bipad.py',
-    badge: 'Daily 06:45 NPT',
+    badge: 'Daily, about 11:00 NPT',
     badgeClass: 'badge-coral',
     output: 'data/monsoon/live_hazards_snapshot.json',
-    sources: 'NASA FIRMS SUOMI_VIIRS_C2_South_Asia_24h.csv (keyless) + NDRRMA BIPAD Portal API v1 (/incident/, /river/)',
-    summaryEn: 'Filters NASA VIIRS 375m South Asia thermal anomalies strictly to Nepal bbox (80.058–88.201°E, 26.347–30.447°N) and merges recent BIPAD disaster incidents & river watch readings.',
+    sources: 'NASA FIRMS VIIRS NOAA-20 and NOAA-21 24h CSVs (keyless) + NDRRMA BIPAD Portal API v1 (/incident/, /river-stations/, /rain-stations/)',
+    summaryEn: 'Keeps NASA VIIRS 375 m heat detections that fall inside Nepal’s border, with their district, and adds recent BIPAD incidents and DHM river and rain gauges measured in the last 24 hours.',
     summaryNe: 'NASA FIRMS डढेलो डेटा र BIPAD विपद् तथा नदी सतह विवरण संकलन गर्छ।',
     cli: 'python scripts/sync_firms_bipad.py --dry-run',
   },
@@ -72,9 +76,9 @@ const PIPELINE_SPECS = [
     script: 'scripts/sync_kalimati.py',
     badge: 'Best-Effort Daily',
     badgeClass: 'badge-amber',
-    output: 'data/agriculture/live_kalimati_snapshot.json (+ .csv)',
+    output: 'data/agriculture/live_kalimati_snapshot.json (+ .csv), kalimati_history.json',
     sources: 'KFVMDB kalimatimarket.gov.np (HTML table parser with non-destructive fallback)',
-    summaryEn: 'Parses KFVMDB daily wholesale price tables into a clean 6-column schema (date, commodity, unit, min_price, max_price, avg_price) and preserves prior snapshots safely if upstream HTML shifts.',
+    summaryEn: 'Reads KFVMDB’s daily wholesale price table with its own printed BS date, adds it to a price history that starts in Baisakh 2079, and picks up any recent day an earlier run missed.',
     summaryNe: 'कालीमाटी थोक बजारको दैनिक मूल्य तालिका ६-स्तम्भ संरचनामा सुरक्षित रूपान्तरण गर्छ।',
     cli: 'python scripts/sync_kalimati.py --dry-run',
   },
@@ -136,8 +140,8 @@ const ISSUE_FORMS = [
     titleEn: 'Landslide & Road Corridor Report',
     titleNe: 'पहिरो र राजमार्ग अवरोध रिपोर्ट',
     defaultIssueTitle: '[Landslide] ',
-    descEn: 'Submit non-emergency scientific documentation of monsoon landslides, debris flows, or highway blockages with rainfall context and coordinates (never replaces 1149 NDRRMA emergency calls).',
-    descNe: 'मनसुनी पहिरो तथा सडक अवरोधको वैज्ञानिक अभिलेख (आपतकालीन उद्धारको लागि सधैं ११४९ मा कल गर्नुहोस्)।',
+    descEn: 'Submit non-emergency scientific documentation of monsoon landslides, debris flows, or highway blockages with rainfall context and coordinates (in an emergency call the disaster hotline, 1234).',
+    descNe: 'मनसुनी पहिरो तथा सडक अवरोधको वैज्ञानिक अभिलेख (आपतकालीन उद्धारको लागि सधैं १२३४ मा कल गर्नुहोस्)।',
   },
   {
     template: 'ethnobiology-name.yml',
@@ -187,12 +191,6 @@ function badgeForCors(cors) {
   if (cors === 'Yes') return `<span class="badge badge-teal">CORS: ${escapeHtml(t('Browser-Ready', 'ब्राउजर उपयुक्त'))}</span>`;
   if (cors === 'No/CI-Only') return `<span class="badge badge-amber">CORS: ${escapeHtml(t('CI / Server Only', 'CI / सर्भर मात्र'))}</span>`;
   return `<span class="badge badge-muted">CORS: N/A</span>`;
-}
-
-function getTodayAdIsoNpt() {
-  const now = new Date();
-  const npt = new Date(now.getTime() + 345 * 60 * 1000);
-  return npt.toISOString().slice(0, 10);
 }
 
 function dayOfWeekFromIso(isoDate) {
@@ -492,8 +490,71 @@ function renderDatasetsTab(panel, items, categories) {
    Sub-Tab 2: Python 3.12 Pipelines & Live BS <-> AD (NPT) Utility Converter
    ========================================================================== */
 
+/** Every part of every snapshot: where it comes from, and when its data was really fetched. */
+async function readFreshness() {
+  const [hazards, wildlife, weather, prices] = await Promise.all(
+    [
+      './data/monsoon/live_hazards_snapshot.json',
+      './data/biodiversity/live_occurrences_snapshot.json',
+      './data/monsoon/live_weather_snapshot.json',
+      './data/agriculture/live_kalimati_snapshot.json',
+    ].map((path) => loadSnapshot(path).catch(() => null))
+  );
+  const section = (file, name) => file?.metadata.sections?.[name] || {};
+  const weatherTimes = (weather?.stations || []).map((s) => s.forecast_fetched_utc).filter(Boolean).sort();
+  const price = prices?.metadata;
+  return [
+    [t('River gauges (DHM)', 'नदी मापन (DHM)'), section(hazards, 'bipad_river_stations'), hazards && t(`${hazards.bipad_river_stations?.reporting ?? 0} of ${hazards.bipad_river_stations?.listed ?? 0} reporting`, `${hazards.bipad_river_stations?.listed ?? 0} मध्ये ${hazards.bipad_river_stations?.reporting ?? 0} सक्रिय`)],
+    [t('Rain gauges (DHM)', 'वर्षा मापन (DHM)'), section(hazards, 'bipad_rain_stations'), hazards && t(`${hazards.bipad_rain_stations?.reporting ?? 0} of ${hazards.bipad_rain_stations?.listed ?? 0} reporting`, `${hazards.bipad_rain_stations?.listed ?? 0} मध्ये ${hazards.bipad_rain_stations?.reporting ?? 0} सक्रिय`)],
+    [t('Heat detections (NASA FIRMS)', 'ताप संकेत (NASA FIRMS)'), section(hazards, 'firms_active_fires_24h'), hazards && t(`${hazards.firms_active_fires_24h?.total ?? 0} inside Nepal`, `नेपालभित्र ${hazards.firms_active_fires_24h?.total ?? 0}`)],
+    [t('Incidents (BIPAD)', 'घटना (BIPAD)'), section(hazards, 'bipad_recent_incidents'), hazards && `${hazards.bipad_recent_incidents?.length ?? 0}`],
+    [t('Weather forecast (Open-Meteo)', 'मौसम पूर्वानुमान (Open-Meteo)'), { ok: weather?.metadata.successful_stations === weather?.metadata.station_count, fetched_utc: weatherTimes[0] }, weather && t(`${weather.metadata.station_count} stations`, `${weather.metadata.station_count} केन्द्र`)],
+    [t('Bird records (GBIF)', 'चरा अभिलेख (GBIF)'), section(wildlife, 'gbif_aves'), wildlife && formatNumber(wildlife.gbif_aves?.total_count)],
+    [t('Bird records (iNaturalist)', 'चरा अभिलेख (iNaturalist)'), section(wildlife, 'inat_birds'), wildlife && formatNumber(wildlife.inat_birds?.total_results)],
+    [t('Butterfly records (iNaturalist)', 'पुतली अभिलेख (iNaturalist)'), section(wildlife, 'inat_butterflies'), wildlife && formatNumber(wildlife.inat_butterflies?.total_results)],
+    [t('Market prices (Kalimati)', 'बजार मूल्य (कालीमाटी)'), { ok: Boolean(price), fetched_utc: price?.synced_utc }, price && t(`${price.row_count} commodities, ${price.observation_date_npt}`, `${price.row_count} वस्तु, ${price.observation_date_npt}`)],
+  ].map(([label, status, detail]) => ({ label, detail, ...status }));
+}
+
+async function paintFreshness(host) {
+  const rows = await readFreshness();
+  if (!host.isConnected) return;
+  const STALE_MS = 48 * 3600 * 1000;
+  host.innerHTML = `
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th>${escapeHtml(t('Source', 'स्रोत'))}</th>
+          <th>${escapeHtml(t('Fetched', 'ल्याइएको'))}</th>
+          <th>${escapeHtml(t('Contents', 'सामग्री'))}</th>
+          <th>${escapeHtml(t('State', 'अवस्था'))}</th>
+        </tr></thead>
+        <tbody>
+          ${rows
+            .map((r) => {
+              const old = !r.fetched_utc || Date.now() - Date.parse(r.fetched_utc) > STALE_MS;
+              const [badge, text] = !r.fetched_utc
+                ? ['badge-crimson', t('No data', 'डाटा छैन')]
+                : old
+                  ? ['badge-crimson', t('Out of date', 'पुरानो')]
+                  : r.ok
+                    ? ['badge-green', t('Current', 'ताजा')]
+                    : ['badge-amber', t('Last run failed, showing earlier data', 'पछिल्लो प्रयास असफल, अघिल्लो डाटा')];
+              return `<tr>
+                <td><strong>${escapeHtml(r.label)}</strong></td>
+                <td style="white-space:nowrap">${escapeHtml(r.fetched_utc ? formatAge(r.fetched_utc) : '—')}</td>
+                <td>${escapeHtml(r.detail || '—')}</td>
+                <td><span class="badge ${badge}">${escapeHtml(text)}</span></td>
+              </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
 function renderPipelinesTab(panel) {
-  const todayIso = getTodayAdIsoNpt();
+  const todayIso = todayInNepal();
   const todayBs = adToBs(todayIso);
 
   panel.innerHTML = `
@@ -555,8 +616,8 @@ function renderPipelinesTab(panel) {
       <div class="callout warn mt-2" style="margin-bottom:0;">
         <strong>${escapeHtml(t('Calendar Transparency Note', 'पात्रो पारदर्शिता नोट'))}:</strong>
         ${escapeHtml(t(
-          'Years 2075–2082 BS follow the official Nepal Panchanga Nirnayak Bikash Samiti gazetted calendar. Years 2083–2085 BS are astronomical projections subject to ±1 day official gazette revision. All arithmetic uses pure NPT calendar days (UTC+05:45) to eliminate timezone off-by-one bugs.',
-          '२०७५–२०८२ वि.सं. नेपाल पञ्चाङ्ग निर्णायक विकास समितिको आधिकारिक पात्रो अनुसार छन्। २०८३–२०८५ वि.सं. खगोलीय प्रक्षेपण भएकाले ±१ दिन फरक पर्न सक्छ।'
+          'Every month from Baisakh 2075 to Poush 2083 was checked against the BS dates on Kalimati market’s government price page in December 2026. 2084 and 2085 are projections and may move by a day when the official patro is published. Dates are counted in Nepal time (UTC+05:45).',
+          '२०७५ वैशाखदेखि २०८३ पुससम्मका हरेक महिना डिसेम्बर २०२६ मा कालीमाटी बजारको सरकारी मूल्य पृष्ठका मितिसँग जाँचिएका हुन्। २०८४ र २०८५ प्रक्षेपण हुन्, आधिकारिक पात्रो प्रकाशित भएपछि एक दिन फरक पर्न सक्छ। मिति नेपाली समय (UTC+05:45) मा गनिन्छ।'
         ))}
       </div>
     </div>
@@ -564,10 +625,20 @@ function renderPipelinesTab(panel) {
     <div class="card">
       <div class="card-header">
         <div>
+          <h2 class="card-title">${escapeHtml(t('How fresh is the data?', 'डाटा कति ताजा छ?'))}</h2>
+          <p class="card-subtitle">${escapeHtml(t('When a source fails, the site keeps the last good copy and says so here.', 'कुनै स्रोत असफल भए साइटले पछिल्लो सही प्रति राख्छ र यहाँ जनाउँछ।'))}</p>
+        </div>
+      </div>
+      <div id="freshness-table"><p class="text-muted">…</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
           <h2 class="card-title">⚙ ${escapeHtml(t('Zero-Dependency Python 3.12 Data Pipelines & CI QA', 'पाइथन ३.१२ डाटा पाइपलाइन र स्वचालित गुणस्तर परीक्षण'))}</h2>
           <p class="card-subtitle">${escapeHtml(t(
-            'Runs daily in GitHub Actions (~06:45 NPT / 01:00 UTC) using only Python 3.12 stdlib (urllib, json, csv, pathlib) so snapshots stay reproducible with zero external pip requirements.',
-            'बाह्य प्याकेज बिना नै GitHub Actions मा दैनिक (~०६:४५ NPT) चल्ने पाइथन ३.१२ डाटा सिङ्क र प्रमाणीकरण प्रणाली।'
+            'Runs daily in GitHub Actions (about 11:00 NPT / 05:17 UTC) using only Python 3.12 stdlib (urllib, json, csv, pathlib) so snapshots stay reproducible with zero external pip requirements.',
+            'बाह्य प्याकेज बिना नै GitHub Actions मा दैनिक (करिब ११:०० NPT) चल्ने पाइथन ३.१२ डाटा सिङ्क र प्रमाणीकरण प्रणाली।'
           ))}</p>
         </div>
         <span class="badge badge-green">Python 3.12 stdlib · Zero pip deps</span>
@@ -604,6 +675,8 @@ function renderPipelinesTab(panel) {
       </div>
     </div>
   `;
+
+  paintFreshness(panel.querySelector('#freshness-table'));
 
   // Wire CLI copy buttons
   panel.querySelectorAll('[data-copy-cli]').forEach((btn) => {
@@ -655,7 +728,7 @@ function renderPipelinesTab(panel) {
           <span class="badge badge-teal">${escapeHtml(dow)}</span>
           <span class="badge badge-muted">ISO-BS: ${escapeHtml(bs.isoBs || `${bs.year}-${bs.month}-${bs.day}`)}</span>
           <span class="badge badge-amber">${escapeHtml(bs.season || '')}</span>
-          ${bs.provisional ? `<span class="badge badge-crimson">${escapeHtml(t('Provisional 2083+ BS', 'अनुमानित २०८३+ वि.सं.'))}</span>` : ''}
+          ${bs.provisional ? `<span class="badge badge-crimson">${escapeHtml(t('Provisional (2084 BS on)', 'अनुमानित (२०८४ वि.सं. देखि)'))}</span>` : ''}
           ${bs.outOfRange ? `<span class="badge badge-coral">${escapeHtml(t('Clamped to 2075–2085 BS range', '२०७५–२०८५ सीमाभित्र सीमित'))}</span>` : ''}
         </div>
       </div>
@@ -688,7 +761,7 @@ function renderPipelinesTab(panel) {
         </div>
         <div class="flex-row mt-1">
           <span class="badge badge-teal">${escapeHtml(mInfo.season)}</span>
-          ${yr >= 2083 ? `<span class="badge badge-crimson">${escapeHtml(t('Provisional 2083+ BS', 'अनुमानित २०८३+ वि.सं.'))}</span>` : `<span class="badge badge-green">${escapeHtml(t('Gazetted Panchanga', 'राजपत्रित पञ्चाङ्ग'))}</span>`}
+          ${yr >= FIRST_PROVISIONAL_BS_YEAR ? `<span class="badge badge-crimson">${escapeHtml(t('Provisional (2084 BS on)', 'अनुमानित (२०८४ वि.सं. देखि)'))}</span>` : `<span class="badge badge-green">${escapeHtml(t('Gazetted Panchanga', 'राजपत्रित पञ्चाङ्ग'))}</span>`}
         </div>
       </div>
     `;

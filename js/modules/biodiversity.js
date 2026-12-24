@@ -15,6 +15,7 @@ import {
   loadJson,
   isInsideNepal,
   adToBs,
+  todayInNepal,
   formatBsDate,
   downloadJSON,
   downloadCSV,
@@ -28,7 +29,7 @@ import {
   PROVINCE_COLORS,
 } from '../core/nepalCore.js';
 
-import { createNepalMap, loadNepalGeo } from '../core/mapEngine.js';
+import { createNepalMap, loadNepalGeo, findDistrictAt } from '../core/mapEngine.js';
 import {
   renderElevationRangeChart,
   renderBarChart,
@@ -146,6 +147,19 @@ function playBirdCadence(bird) {
 }
 
 /* ---------- Helper Utilities ---------- */
+/** The app's short taxon names, as the options of the GitHub sighting form. */
+const ISSUE_TAXON_OPTIONS = {
+  Butterfly: 'Butterfly (Papilionoidea)',
+  Bird: 'Bird (Aves)',
+  Mammal: 'Mammal',
+  Flora: 'Native Flora / Orchid / Rhododendron',
+  Invasive: 'Invasive Alien Species',
+};
+
+/** Poached species: public reports carry coordinates rounded to about 1 km. */
+const SENSITIVE_SPECIES =
+  /tigris|\btiger|unicornis|rhino|uncia|snow leopard|ailurus|red panda|\bmanis\b|pangolin|moschus|musk deer|elephas|elephant|ursus|\bbear|pardus|leopard|gavialis|gharial|houbaropsis|florican|buceros|hornbill|paphiopedilum/i;
+
 function normalizeDistrictForGeo(name) {
   if (!name) return '';
   return String(name)
@@ -203,8 +217,8 @@ function getLensCalloutHtml() {
   if (lens === 'researcher') {
     return `<div class="callout"><strong>${escapeHtml(t('Researcher Lens', 'अनुसन्धानकर्ता दृष्टिकोण'))}:</strong> ${escapeHtml(
       t(
-        'Includes exact GBIF Backbone family taxonKeys (Papilionoidea 6 families + Aves 212), iNaturalist place_id=6681, BirdLife IBA codes, Darwin Core CSV/GeoJSON BioBlitz exports, and transparent distinction between curated baselines vs. live APIs.',
-        'GBIF ट्याक्सन कुञ्जी (६ पुतली परिवार र Aves 212), iNaturalist place_id=6681, BirdLife IBA कोड, र Darwin Core CSV/GeoJSON निर्यात सुविधा उपलब्ध छ।'
+        'Includes exact GBIF Backbone family taxonKeys (Papilionoidea 6 families + Aves 212), iNaturalist place_id=7335, BirdLife IBA codes, Darwin Core CSV/GeoJSON BioBlitz exports, and transparent distinction between curated baselines vs. live APIs.',
+        'GBIF ट्याक्सन कुञ्जी (६ पुतली परिवार र Aves 212), iNaturalist place_id=7335, BirdLife IBA कोड, र Darwin Core CSV/GeoJSON निर्यात सुविधा उपलब्ध छ।'
       )
     )}</div>`;
   }
@@ -399,8 +413,8 @@ function renderButterfliesTab(panel, bfData, ctx) {
           <h2 class="card-title">${escapeHtml(t('Live Open-Science Nepal Butterfly Sightings (GBIF & iNaturalist)', 'प्रत्यक्ष खुला-विज्ञान पुतली अवलोकन (GBIF र iNaturalist)'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              'Queries live public APIs on demand: GBIF Papilionoidea (all 6 family keys: 9417, 7017, 5481, 5473, 6953, 1933999) and iNaturalist Research-Grade Nepal (place_id=6681, taxon_id=47224).',
-              'माग अनुसार प्रत्यक्ष GBIF (६ वटै परिवार कुञ्जी) र iNaturalist (place_id=6681, taxon_id=47224) बाट नेपालका प्रमाणित अवलोकन तान्नुहोस्।'
+              'Queries live public APIs on demand: GBIF Papilionoidea (all 6 family keys: 9417, 7017, 5481, 5473, 6953, 1933999) and iNaturalist Research-Grade Nepal (place_id=7335, taxon_id=47224).',
+              'माग अनुसार प्रत्यक्ष GBIF (६ वटै परिवार कुञ्जी) र iNaturalist (place_id=7335, taxon_id=47224) बाट नेपालका प्रमाणित अवलोकन तान्नुहोस्।'
             )
           )}</p>
         </div>
@@ -1208,7 +1222,7 @@ async function renderBioBlitzTab(panel, bfData, birdData) {
     'Zanthoxylum armatum (Timur)',
   ];
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = todayInNepal();
   const initialBs = adToBs(todayIso);
 
   panel.innerHTML = `
@@ -1393,20 +1407,26 @@ async function renderBioBlitzTab(panel, bfData, birdData) {
 
   function buildIssueUrlForRecord(rec) {
     const title = `[BioBlitz · ${rec.taxonGroup}] ${rec.scientificName} — ${rec.localUnit}, ${rec.district}`;
+    // Keys must be field ids in .github/ISSUE_TEMPLATE/biodiversity-sighting.yml, and dropdown
+    // values must equal its options, or GitHub silently drops them. tests/ checks the ids.
+    const sensitive = SENSITIVE_SPECIES.test(`${rec.scientificName} ${rec.notes || ''}`);
+    const places = sensitive ? 2 : 5;
     return generateGitHubIssueUrl('biodiversity-sighting.yml', title, {
-      taxon_group: rec.taxonGroup,
-      species: rec.scientificName,
-      count: rec.individualCount,
-      province: rec.province,
-      district: rec.district,
-      palika: `${rec.localUnit} (${rec.pcode})`,
-      latitude: rec.decimalLatitude,
-      longitude: rec.decimalLongitude,
+      taxon_group: ISSUE_TAXON_OPTIONS[rec.taxonGroup] || '',
+      species_name: rec.scientificName,
+      province: rec.province === 'Sudurpashchim' ? 'Sudurpaschim' : rec.province,
+      district: `${rec.district} — ${rec.localUnit} (${rec.pcode})`,
+      bs_date: `${rec.eventDateBS} BS / ${rec.eventDateAD} AD`,
+      coordinates: `${rec.decimalLatitude.toFixed(places)}, ${rec.decimalLongitude.toFixed(places)}`,
       elevation_m: rec.elevationM || '',
-      date_ad: rec.eventDateAD,
-      date_bs: `${rec.eventDateBS} (FY ${rec.fiscalYear})`,
-      observer: rec.observer || 'Community Naturalist',
-      notes: rec.notes || '',
+      habitat_notes: [
+        `Count: ${rec.individualCount}`,
+        rec.observer ? `Observer: ${rec.observer}` : '',
+        sensitive ? 'Coordinates rounded to about 1 km to protect a poached species.' : '',
+        rec.notes || '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
     });
   }
 
@@ -1447,8 +1467,18 @@ async function renderBioBlitzTab(panel, bfData, birdData) {
     const ok = isInsideNepal(lat, lon);
     coordStatus.className = `badge ${ok ? 'badge-green' : 'badge-coral'}`;
     coordStatus.textContent = ok
-      ? t(`✓ Verified inside Nepal (${lat.toFixed(3)}°N, ${lon.toFixed(3)}°E)`, `✓ नेपाल सिमाना भित्र प्रमाणित`)
+      ? t(`Checking (${lat.toFixed(3)}°N, ${lon.toFixed(3)}°E)…`, 'जाँच हुँदैछ…')
       : t(`✗ Outside Nepal BBOX (${NEPAL_BBOX.south}–${NEPAL_BBOX.north}°N, ${NEPAL_BBOX.west}–${NEPAL_BBOX.east}°E)`, `✗ नेपालको सिमाना बाहिरको निर्देशाङ्क`);
+
+    if (ok) {
+      findDistrictAt(lat, lon).then((district) => {
+        if (Number(latInp.value) !== lat || Number(lonInp.value) !== lon) return; // edited since
+        coordStatus.className = `badge ${district ? 'badge-green' : 'badge-coral'}`;
+        coordStatus.textContent = district
+          ? t(`✓ In ${district.name} district`, `✓ ${district.name} जिल्लाभित्र`)
+          : t('✗ Outside Nepal’s border', '✗ नेपालको सिमाना बाहिर');
+      });
+    }
 
     const bs = adToBs(dateInp.value || todayIso);
     bsPreview.textContent = formatBsDate(bs, state.lang);

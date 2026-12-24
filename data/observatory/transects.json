@@ -11,7 +11,7 @@
       "Survey Department of Nepal & Mount Everest Joint Survey (8,848.86 m, 2020)",
       "Department of Hydrology and Meteorology (DHM) Nepal Climate Normals (Lumle ~5,500 mm/yr; Jomsom ~270 mm/yr)",
       "ICIMOD Hindu Kush Himalaya Assessment (2019) & Cryosphere Monitoring (Yala Glacier, Langtang)",
-      "Shrestha et al. (2012, PLoS ONE) & Ranjitkar et al. (2013, PLoS ONE) Himalayan phenology shifts"
+      "Shrestha et al. (2012, PLoS ONE) & Ranjitkar et al. (2013, Int. J. Biometeorology) on Himalayan phenology"
     ]
   },
   "transects": [
@@ -117,7 +117,7 @@
       "birds": ["Spiny Babbler (Turdoides nipalensis — Nepal Endemic!)", "Indian Cuckoo (Kaphal Pakyo)", "Kalij Pheasant", "Blue Whistling Thrush"],
       "mammals": ["Clouded Leopard", "Chinese Pangolin (Manis pentadactyla)", "Assamese Macaque", "Yellow-throated Marten"],
       "hazards": ["Highway-cut monsoon landslides (Prithvi & Araniko)", "74% of surveyed municipalities reporting drying springs (Mul)", "Pre-monsoon hailstorms damaging citrus blossoms"],
-      "warmingAlert": "Citrus Greening vector (Diaphorina citri) is pushing past 1,400 m into prime Suntala mandarin orchards! Ageratina adenophora (Kalo Banmara) creeps higher; Lali Gurans and Kaphal bloom 15–30 days earlier."
+      "warmingAlert": "Citrus Greening vector (Diaphorina citri) is pushing past 1,400 m into prime Suntala mandarin orchards! Ageratina adenophora (Kalo Banmara) creeps higher; Lali Gurans and Kaphal may bloom earlier."
     },
     {
       "id": "temperate",
@@ -149,7 +149,7 @@
       "birds": ["Himalayan Monal (Danphe — National Bird)", "Blood Pheasant (Ithaginis cruentus)", "Grandala", "Spotted Nutcracker"],
       "mammals": ["Himalayan Musk Deer (Moschus leucogaster)", "Himalayan Tahr", "Red Panda (lower cloud-bamboo edge)", "Snow Leopard (winter foray)"],
       "hazards": ["Treeline encroachment into grazing pastures", "Winter snow-drought depleting spring meltwater", "Unseasonal frost after early Rhododendron budbreak"],
-      "warmingAlert": "Birch (Betula utilis) and fir treeline migrates upslope ~167 m per +1 °C, shrinking open alpine meadows while Lali Gurans blooms 15–30 days earlier."
+      "warmingAlert": "Birch (Betula utilis) and fir treeline migrates upslope ~167 m per +1 °C, shrinking open alpine meadows while warmer winters bring Lali Gurans into bloom earlier."
     },
     {
       "id": "alpine",

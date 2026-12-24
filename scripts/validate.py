@@ -18,6 +18,15 @@ Checks enforced (Python 3.12 stdlib only, zero external dependencies):
   5. GitHub CI/CD & Citizen-Science Automation:
      - All required .github/workflows/*.yml and .github/ISSUE_TEMPLATE/*.yml files exist
        and are non-empty.
+     - Every "report" button in js/ opens a form that exists, and fills in fields it has.
+  6. Snapshot contents (what a file says, not only that it parses):
+     - fires are inside Nepal's border; gauge readings carry a time and were recent when
+       saved; rain totals are possible; most wildlife records are inside Nepal;
+     - every price series in the market history lines up with its dates.
+  7. Offline file list: sw.js names every script, stylesheet and data file.
+
+With --max-age-days N it checks only how old each source's data is, and exits 1 if any
+is older. The daily workflow runs this last, so that a dead source is noticed.
 
 Exit status:
   0 if all checks pass; 1 with diagnostic report if any check fails.
@@ -29,8 +38,14 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import build_sw  # noqa: E402
+from nepal_common import in_nepal, read_json  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -259,13 +274,133 @@ def validate_github_automation(root: Path = REPO_ROOT) -> list[str]:
     return errors
 
 
+def form_fields(template_text: str) -> set[str]:
+    return set(re.findall(r"^\s+id:\s*([\w-]+)\s*$", template_text, re.M))
+
+
+def validate_issue_links(root: Path = REPO_ROOT) -> list[str]:
+    """Each generateGitHubIssueUrl('x.yml', title, {field: ...}) must match a real form."""
+    errors: list[str] = []
+    templates = {
+        p.name: form_fields(p.read_text(encoding="utf-8")) for p in (root / ".github/ISSUE_TEMPLATE").glob("*.yml")
+    }
+    for path in sorted((root / "js").rglob("*.js")):
+        source = path.read_text(encoding="utf-8")
+        rel = path.relative_to(root).as_posix()
+        for name in re.findall(r"template:\s*'([^']+\.yml)'", source):
+            if name not in templates:
+                errors.append(f"{rel}: links to issue form '{name}', which does not exist.")
+        for match in re.finditer(r"generateGitHubIssueUrl\(\s*'([^']+)'", source):
+            name = match.group(1)
+            if name not in templates:
+                errors.append(f"{rel}: links to issue form '{name}', which does not exist.")
+                continue
+            call = source[match.start() : source.index(");", match.start())]
+            for field in re.findall(r"^\s{2,}(\w+):", call, re.M):
+                if field not in templates[name]:
+                    errors.append(f"{rel}: fills in '{field}', which {name} does not have.")
+    return errors
+
+
+def _parse_time(text: str | None) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(text or "")
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone(timedelta(hours=5, minutes=45)))
+
+
+def validate_snapshots(root: Path = REPO_ROOT) -> list[str]:
+    errors: list[str] = []
+
+    hazards = read_json(root / "data/monsoon/live_hazards_snapshot.json")
+    sections = (hazards.get("metadata") or {}).get("sections") or {}
+    fires = hazards.get("firms_active_fires_24h") or {}
+    outside = [d for d in fires.get("detections", []) if not in_nepal(d.get("lat"), d.get("lon"))]
+    if outside:
+        errors.append(f"live_hazards_snapshot: {len(outside)} fire detections are outside Nepal.")
+    for name, time_key in (("bipad_river_stations", "measured_on"), ("bipad_rain_stations", "measured_on")):
+        saved = _parse_time((sections.get(name) or {}).get("fetched_utc"))
+        for station in (hazards.get(name) or {}).get("stations", []):
+            measured = _parse_time(station.get(time_key))
+            if measured is None:
+                errors.append(f"live_hazards_snapshot: {name} '{station.get('title')}' has no reading time.")
+            elif saved and saved - measured > timedelta(hours=25):
+                errors.append(f"live_hazards_snapshot: {name} '{station.get('title')}' was already old when saved.")
+    for station in (hazards.get("bipad_rain_stations") or {}).get("stations", []):
+        if any(not 0 <= mm <= 1000 for mm in station.get("rain_mm", {}).values()):
+            errors.append(f"live_hazards_snapshot: impossible rain total at '{station.get('title')}'.")
+
+    wildlife = read_json(root / "data/biodiversity/live_occurrences_snapshot.json")
+    for name in ("gbif_aves", "gbif_butterflies", "inat_birds", "inat_butterflies"):
+        records = (wildlife.get(name) or {}).get("records", [])
+        abroad = sum(1 for r in records if not in_nepal(r.get("lat"), r.get("lon")))
+        if abroad:
+            errors.append(f"live_occurrences_snapshot: {abroad} of {len(records)} {name} records are outside Nepal.")
+
+    history = read_json(root / "data/agriculture/kalimati_history.json")
+    dates = history.get("dates") or []
+    if not dates:
+        errors.append("kalimati_history: no dates.")
+    if dates != sorted(set(dates)):
+        errors.append("kalimati_history: dates are repeated or out of order.")
+    for name, entry in (history.get("commodities") or {}).items():
+        if len(entry.get("avg", [])) != len(dates):
+            errors.append(f"kalimati_history: '{name}' has {len(entry.get('avg', []))} prices for {len(dates)} dates.")
+        elif any(v is not None and v <= 0 for v in entry["avg"]):
+            errors.append(f"kalimati_history: '{name}' has a price of zero or less.")
+    return errors
+
+
+def validate_offline_list(root: Path = REPO_ROOT) -> list[str]:
+    source = (root / "sw.js").read_text(encoding="utf-8")
+    if build_sw.render(source, root) != source:
+        return ["sw.js: the offline file lists are out of date. Run: python scripts/build_sw.py"]
+    return []
+
+
+def source_ages(root: Path = REPO_ROOT, now: datetime | None = None) -> dict[str, float | None]:
+    """Days since each source was last fetched successfully (None = never)."""
+    now = now or datetime.now(timezone.utc)
+    stamps: dict[str, str | None] = {}
+    for rel in ("data/monsoon/live_hazards_snapshot.json", "data/biodiversity/live_occurrences_snapshot.json"):
+        for name, status in ((read_json(root / rel).get("metadata") or {}).get("sections") or {}).items():
+            stamps[name] = status.get("fetched_utc")
+    stations = read_json(root / "data/monsoon/live_weather_snapshot.json").get("stations") or []
+    for label, key in (("weather_forecast", "forecast_fetched_utc"), ("air_quality", "air_quality_fetched_utc")):
+        times = [s.get(key) for s in stations]
+        stamps[label] = min(times) if times and all(times) else None
+    dates = read_json(root / "data/agriculture/kalimati_history.json").get("dates") or []
+    stamps["kalimati_prices"] = f"{dates[-1]}T00:00:00+05:45" if dates else None
+    ages: dict[str, float | None] = {}
+    for name, stamp in stamps.items():
+        parsed = _parse_time(stamp)
+        ages[name] = (now - parsed).total_seconds() / 86400 if parsed else None
+    return ages
+
+
+def report_ages(root: Path, max_days: float) -> int:
+    # The market closes for festivals such as Dashain, so allow it longer.
+    limits = {"kalimati_prices": max(max_days, 10)}
+    late = 0
+    for name, age in sorted(source_ages(root).items()):
+        limit = limits.get(name, max_days)
+        is_late = age is None or age > limit
+        late += is_late
+        text = "never fetched" if age is None else f"{age:.1f} days old"
+        print(f"{'::error::' if is_late else '  '}{name}: {text} (limit {limit:g})")
+    return 1 if late else 0
+
+
 def run_all_checks(root: Path = REPO_ROOT) -> tuple[bool, dict[str, Any]]:
     boundary_errors = validate_boundaries(root)
     json_errors, json_count = validate_data_json_files(root)
     js_errors = validate_js_modules(root)
-    gh_errors = validate_github_automation(root)
+    gh_errors = validate_github_automation(root) + validate_issue_links(root)
+    snapshot_errors = validate_snapshots(root)
+    offline_errors = validate_offline_list(root)
 
-    all_errors = boundary_errors + json_errors + js_errors + gh_errors
+    all_errors = boundary_errors + json_errors + js_errors + gh_errors + snapshot_errors + offline_errors
     summary = {
         "passed": len(all_errors) == 0,
         "json_files_checked": json_count,
@@ -273,6 +408,8 @@ def run_all_checks(root: Path = REPO_ROOT) -> tuple[bool, dict[str, Any]]:
         "json_errors": json_errors,
         "js_errors": js_errors,
         "github_errors": gh_errors,
+        "snapshot_errors": snapshot_errors,
+        "offline_errors": offline_errors,
         "total_errors": len(all_errors),
     }
     return len(all_errors) == 0, summary
@@ -281,7 +418,11 @@ def run_all_checks(root: Path = REPO_ROOT) -> tuple[bool, dict[str, Any]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate Prakriti Nepal · Nepal Open Observatory repository.")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Repository root directory.")
+    parser.add_argument("--max-age-days", type=float, help="Only check that no source is older than this.")
     args = parser.parse_args(argv)
+
+    if args.max_age_days is not None:
+        return report_ages(args.root, args.max_age_days)
 
     passed, summary = run_all_checks(args.root)
     print("Prakriti Nepal · Observatory QA Validator")
@@ -291,9 +432,19 @@ def main(argv: list[str] | None = None) -> int:
     print(f"ES Module exports check ({len(REQUIRED_JS_EXPORTS)} modules)       : {'PASS' if not summary['js_errors'] else 'FAIL'}")
     print(f"GitHub Workflows & Issue Forms ({len(REQUIRED_WORKFLOWS) + len(REQUIRED_ISSUE_TEMPLATES)} files)   : {'PASS' if not summary['github_errors'] else 'FAIL'}")
 
+    print(f"Snapshot contents check                    : {'PASS' if not summary['snapshot_errors'] else 'FAIL'}")
+    print(f"Offline file list check                    : {'PASS' if not summary['offline_errors'] else 'FAIL'}")
+
     if not passed:
         print("\nDiagnostics:", file=sys.stderr)
-        for group in ("boundary_errors", "json_errors", "js_errors", "github_errors"):
+        for group in (
+            "boundary_errors",
+            "json_errors",
+            "js_errors",
+            "github_errors",
+            "snapshot_errors",
+            "offline_errors",
+        ):
             for err in summary[group]:
                 print(f"  [FAIL] {err}", file=sys.stderr)
         return 1

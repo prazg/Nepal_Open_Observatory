@@ -12,7 +12,7 @@
  *     (highways, corridors, elevation transects), and point markers.
  */
 
-import { loadJson, escapeHtml, PROVINCE_COLORS, formatNumber } from './nepalCore.js';
+import { loadJson, escapeHtml, PROVINCE_COLORS, formatNumber, t } from './nepalCore.js';
 
 const VIEW_W = 920;
 const VIEW_H = 510;
@@ -100,6 +100,26 @@ export async function loadNepalGeo() {
   return geoCache;
 }
 
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** The district polygon that contains a point, as its properties, or null if none does. */
+export async function findDistrictAt(lat, lon) {
+  const geo = await loadNepalGeo();
+  const hit = geo.districts.find((f) => {
+    const polygons = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    return polygons.some((poly) => pointInRing(lon, lat, poly[0]));
+  });
+  return hit ? hit.properties : null;
+}
+
 /**
  * Mount an interactive Nepal map into `container`.
  * Options:
@@ -135,13 +155,13 @@ export async function createNepalMap(container, options = {}) {
 
   container.innerHTML = `
     <div class="map-shell">
-      <div class="map-controls" aria-label="Map zoom controls">
-        <button type="button" data-zoom="in" title="Zoom in">+</button>
-        <button type="button" data-zoom="out" title="Zoom out">−</button>
-        <button type="button" data-zoom="reset" title="Reset view">↺</button>
+      <div class="map-controls" role="group" aria-label="${escapeHtml(t('Map zoom', 'नक्सा जुम'))}">
+        <button type="button" data-zoom="in" title="${escapeHtml(t('Zoom in', 'ठूलो पार्नुहोस्'))}" aria-label="${escapeHtml(t('Zoom in', 'ठूलो पार्नुहोस्'))}">+</button>
+        <button type="button" data-zoom="out" title="${escapeHtml(t('Zoom out', 'सानो पार्नुहोस्'))}" aria-label="${escapeHtml(t('Zoom out', 'सानो पार्नुहोस्'))}">−</button>
+        <button type="button" data-zoom="reset" title="${escapeHtml(t('Reset view', 'सुरुको दृश्य'))}" aria-label="${escapeHtml(t('Reset view', 'सुरुको दृश्य'))}">↺</button>
       </div>
       <div class="map-tooltip" role="status"></div>
-      <svg class="map-svg" viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="img" aria-label="Interactive Map of Nepal 77 Districts">
+      <svg class="map-svg" viewBox="0 0 ${VIEW_W} ${VIEW_H}" role="group" aria-label="${escapeHtml(t('Map of Nepal, 77 districts', 'नेपालको नक्सा, ७७ जिल्ला'))}">
         <g class="map-viewport"></g>
       </svg>
       <div class="map-legend"></div>
@@ -153,8 +173,11 @@ export async function createNepalMap(container, options = {}) {
   const viewport = container.querySelector('.map-viewport');
   const tooltip = container.querySelector('.map-tooltip');
   const legendEl = container.querySelector('.map-legend');
+  let drag = null;
+  let dragged = false;
 
   function applyTransform() {
+    shell.classList.toggle('is-zoomed', state.zoom > 1);
     const cx = VIEW_W / 2;
     const cy = VIEW_H / 2;
     viewport.setAttribute(
@@ -180,13 +203,36 @@ export async function createNepalMap(container, options = {}) {
     tooltip.style.display = 'none';
   }
 
+  /** The nearest district whose centre lies in the direction of an arrow key. */
+  function neighbour(index, key) {
+    const [lon, lat] = geo.districts[index]._centroid;
+    const [ax, ay] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[key];
+    let best = null;
+    geo.districts.forEach((f, i) => {
+      const dx = (f._centroid[0] - lon) * COS_MID;
+      const dy = f._centroid[1] - lat;
+      const along = dx * ax + dy * ay;
+      const across = Math.abs(dx * ay) + Math.abs(dy * ax);
+      if (i === index || along <= 0 || across > along * 1.5) return;
+      const cost = along + across * 2;
+      if (!best || cost < best.cost) best = { i, cost };
+    });
+    return best ? best.i : index;
+  }
+
   function render() {
+    const hasSelection =
+      state.selectedDistrict &&
+      geo.districts.some((f) => f.properties.name.toLowerCase() === state.selectedDistrict.toLowerCase());
     const districtPaths = geo.districts
       .map((f, idx) => {
         const p = f.properties;
         const fill = state.colorByDistrict(p) || '#dce3df';
         const isSel = state.selectedDistrict && p.name.toLowerCase() === state.selectedDistrict.toLowerCase();
-        return `<path class="map-district${isSel ? ' selected' : ''}" data-didx="${idx}" d="${f._path}" fill="${fill}"></path>`;
+        // One tab stop for the whole map; arrow keys move between districts.
+        const tabStop = isSel || (!hasSelection && idx === 0) ? 0 : -1;
+        const keyboard = state.onDistrictClick ? ` tabindex="${tabStop}" role="button" aria-label="${escapeHtml(p.name)}"` : '';
+        return `<path class="map-district${isSel ? ' selected' : ''}" data-didx="${idx}" d="${f._path}" style="fill:${fill}"${keyboard}></path>`;
       })
       .join('');
 
@@ -211,7 +257,7 @@ export async function createNepalMap(container, options = {}) {
         const r = pt.radius || 5.5;
         return `
           <g class="map-point" data-pidx="${idx}" style="cursor:pointer">
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${pt.color || '#b8323e'}" stroke="#ffffff" stroke-width="1.6"></circle>
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${pt.color || '#b8323e'}" fill-opacity="${pt.opacity ?? 1}" stroke="#ffffff" stroke-width="${r < 5 ? 0.8 : 1.6}"></circle>
             ${
               pt.showLabel
                 ? `<text x="${(x + r + 3).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${escapeHtml(pt.label || '')}</text>`
@@ -257,7 +303,7 @@ export async function createNepalMap(container, options = {}) {
   }
 
   // Event delegation on SVG
-  viewport.addEventListener('mousemove', (e) => {
+  viewport.addEventListener('pointermove', (e) => {
     const ptEl = e.target.closest('[data-pidx]');
     if (ptEl) {
       const pt = state.points[Number(ptEl.dataset.pidx)];
@@ -279,9 +325,30 @@ export async function createNepalMap(container, options = {}) {
     hideTooltip();
   });
 
-  svg.addEventListener('mouseleave', hideTooltip);
+  svg.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') hideTooltip(); // after a tap, the tooltip should stay readable
+  });
+
+  viewport.addEventListener('keydown', (e) => {
+    const dEl = e.target.closest('[data-didx]');
+    if (!dEl) return;
+    if (e.key.startsWith('Arrow')) {
+      e.preventDefault();
+      const next = viewport.querySelector(`[data-didx="${neighbour(Number(dEl.dataset.didx), e.key)}"]`);
+      dEl.setAttribute('tabindex', '-1');
+      next.setAttribute('tabindex', '0');
+      next.focus();
+      return;
+    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const index = dEl.dataset.didx;
+    dEl.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    viewport.querySelector(`[data-didx="${index}"]`)?.focus();
+  });
 
   viewport.addEventListener('click', (e) => {
+    if (dragged) return;
     const ptEl = e.target.closest('[data-pidx]');
     if (ptEl) {
       const pt = state.points[Number(ptEl.dataset.pidx)];
@@ -301,27 +368,37 @@ export async function createNepalMap(container, options = {}) {
     }
   });
 
-  // Zoom & Drag Pan
-  let dragging = false;
-  let startX = 0;
-  let startY = 0;
-  svg.addEventListener('mousedown', (e) => {
+  // Zoom and drag. Pointer events cover mouse, pen and touch, and pointer capture keeps the
+  // listeners on this map, so nothing is left behind on `window` when the page changes.
+  svg.addEventListener('pointerdown', (e) => {
+    dragged = false;
     if (state.zoom <= 1) return;
-    dragging = true;
-    startX = e.clientX;
-    startY = e.clientY;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
   });
-  window.addEventListener('mousemove', (e) => {
-    if (!dragging) return;
-    state.panX += (e.clientX - startX) * 0.9;
-    state.panY += (e.clientY - startY) * 0.9;
-    startX = e.clientX;
-    startY = e.clientY;
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) {
+      dragged = true;
+      svg.setPointerCapture(e.pointerId);
+      hideTooltip();
+    }
+    const unitsPerPixel = VIEW_W / svg.getBoundingClientRect().width;
+    const limitX = (VIEW_W / 2) * state.zoom;
+    const limitY = (VIEW_H / 2) * state.zoom;
+    state.panX = Math.max(-limitX, Math.min(limitX, state.panX + dx * unitsPerPixel));
+    state.panY = Math.max(-limitY, Math.min(limitY, state.panY + dy * unitsPerPixel));
+    drag.x = e.clientX;
+    drag.y = e.clientY;
     applyTransform();
   });
-  window.addEventListener('mouseup', () => {
-    dragging = false;
-  });
+  const endDrag = () => {
+    drag = null;
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
 
   container.querySelectorAll('.map-controls button').forEach((btn) => {
     btn.addEventListener('click', () => {

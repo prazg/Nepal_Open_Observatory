@@ -1,0 +1,20 @@
+{
+  "about": "Dates on which the Bikram Sambat and Gregorian calendars are known to agree. Month starts were read from the date printed on https://kalimatimarket.gov.np/price in December 2026; the others are dated public events.",
+  "anchors": [
+    { "ad": "2018-04-14", "bs": [2075, 1, 1], "event": "Kalimati price page" },
+    { "ad": "2024-02-13", "bs": [2080, 11, 1], "event": "Kalimati price page" },
+    { "ad": "2024-02-19", "bs": [2080, 11, 7], "event": "Democracy Day, Falgun 7" },
+    { "ad": "2024-06-15", "bs": [2081, 3, 1], "event": "Kalimati price page" },
+    { "ad": "2024-06-29", "bs": [2081, 3, 15], "event": "National Paddy Day, Asar 15" },
+    { "ad": "2024-08-17", "bs": [2081, 5, 1], "event": "Kalimati price page" },
+    { "ad": "2025-03-14", "bs": [2081, 12, 1], "event": "Kalimati price page" },
+    { "ad": "2025-06-29", "bs": [2082, 3, 15], "event": "National Paddy Day, Asar 15" },
+    { "ad": "2025-09-19", "bs": [2082, 6, 3], "event": "Constitution Day, Asoj 3" },
+    { "ad": "2025-10-18", "bs": [2082, 7, 1], "event": "Kalimati price page" },
+    { "ad": "2025-10-20", "bs": [2082, 7, 3], "event": "Laxmi Puja 2082, Kartik 3" },
+    { "ad": "2025-11-17", "bs": [2082, 8, 1], "event": "Kalimati price page" },
+    { "ad": "2026-01-15", "bs": [2082, 10, 1], "event": "Kalimati price page" },
+    { "ad": "2026-12-16", "bs": [2083, 9, 1], "event": "Kalimati price page" },
+    { "ad": "2026-12-24", "bs": [2083, 9, 9], "event": "Kalimati price page" }
+  ]
+}

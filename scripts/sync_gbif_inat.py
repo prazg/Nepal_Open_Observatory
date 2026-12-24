@@ -7,9 +7,14 @@ Queries:
       * 6 Papilionoidea true butterfly families (excludes moths):
         9417 (Papilionidae), 7017 (Nymphalidae), 5481 (Pieridae),
         5473 (Lycaenidae), 6953 (Hesperiidae), 1933999 (Riodinidae)
-  - iNaturalist API v1 (place_id=6681, quality_grade=research):
+  - iNaturalist API v1 (place_id=7335, quality_grade=research):
       * Birds (taxon_id=3)
       * Butterflies (taxon_id=47224)
+
+place_id 7335 is Nepal. (6681, used until December 2026, is India.) Every record is also
+checked against Nepal's outline polygon, so a wrong place id cannot pass unnoticed again.
+
+If an endpoint fails, its last good section is kept and metadata.sections says how old it is.
 
 Runs using Python 3.12 standard library only (zero external pip installs required).
 
@@ -22,34 +27,32 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT = REPO_ROOT / "data" / "biodiversity" / "live_occurrences_snapshot.json"
-USER_AGENT = "PrakritiNepal-OpenObservatory/1.0 (+https://github.com/prazg/Nepal_Open_Observatory)"
-NPT_TZ = timezone(timedelta(hours=5, minutes=45))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-NEPAL_LAT_MIN, NEPAL_LAT_MAX = 26.25, 30.55
-NEPAL_LON_MIN, NEPAL_LON_MAX = 79.95, 88.32
+from nepal_common import (  # noqa: E402
+    NPT_TZ,
+    REPO_ROOT,
+    USER_AGENT,
+    in_nepal,
+    merge_sections,
+    read_json,
+    write_json_atomic,
+)
+
+DEFAULT_OUTPUT = REPO_ROOT / "data" / "biodiversity" / "live_occurrences_snapshot.json"
 
 GBIF_AVES_KEY = 212
 GBIF_PAPILIONOIDEA_FAMILY_KEYS = [9417, 7017, 5481, 5473, 6953, 1933999]
-INAT_NEPAL_PLACE_ID = 6681
+INAT_NEPAL_PLACE_ID = 7335  # https://www.inaturalist.org/places/7335 = Nepal
 INAT_TAXA = {"birds": 3, "butterflies": 47224}
-
-
-def inside_nepal(lat: Any, lon: Any) -> bool:
-    try:
-        la = float(lat)
-        lo = float(lon)
-    except (TypeError, ValueError):
-        return False
-    return NEPAL_LAT_MIN <= la <= NEPAL_LAT_MAX and NEPAL_LON_MIN <= lo <= NEPAL_LON_MAX
 
 
 def fetch_json(url: str, timeout: int = 25) -> dict[str, Any]:
@@ -89,12 +92,15 @@ def normalize_gbif_records(results: list[dict[str, Any]]) -> list[dict[str, Any]
     for row in results:
         lat = row.get("decimalLatitude")
         lon = row.get("decimalLongitude")
-        if not inside_nepal(lat, lon):
+        if not in_nepal(lat, lon):
             continue
         cleaned.append(
             {
                 "gbif_key": row.get("key"),
-                "species": row.get("species") or row.get("scientificName"),
+                # Null when the record is identified only to genus or higher.
+                "species": row.get("species"),
+                "scientific_name": row.get("scientificName"),
+                "taxon_rank": row.get("taxonRank"),
                 "family": row.get("family"),
                 "event_date": row.get("eventDate"),
                 "lat": round(float(lat), 5),
@@ -116,7 +122,7 @@ def normalize_inat_records(results: list[dict[str, Any]]) -> list[dict[str, Any]
         if len(coords) != 2:
             continue
         lon, lat = coords[0], coords[1]
-        if not inside_nepal(lat, lon):
+        if not in_nepal(lat, lon):
             continue
         taxon = obs.get("taxon") or {}
         cleaned.append(
@@ -162,69 +168,62 @@ def main(argv: list[str] | None = None) -> int:
 
     now_utc = datetime.now(timezone.utc)
     now_npt = now_utc.astimezone(NPT_TZ)
-    errors: list[str] = []
-    sections: dict[str, Any] = {
-        "gbif_aves": {"total_count": None, "records": []},
-        "gbif_butterflies": {"total_count": None, "records": []},
-        "inat_birds": {"total_results": None, "records": []},
-        "inat_butterflies": {"total_results": None, "records": []},
+    queries = {
+        "gbif_aves": (gbif_aves_url, "gbif"),
+        "gbif_butterflies": (gbif_butterflies_url, "gbif"),
+        "inat_birds": (inat_birds_url, "inat"),
+        "inat_butterflies": (inat_butterflies_url, "inat"),
     }
-
-    queries = [
-        ("gbif_aves", gbif_aves_url, "gbif"),
-        ("gbif_butterflies", gbif_butterflies_url, "gbif"),
-        ("inat_birds", inat_birds_url, "inat"),
-        ("inat_butterflies", inat_butterflies_url, "inat"),
-    ]
-
-    successes = 0
-    for key, url, kind in queries:
+    fresh: dict[str, Any] = {}
+    errors: dict[str, str] = {}
+    for key, (url, kind) in queries.items():
         try:
             data = fetch_json(url, timeout=args.timeout)
+            results = data.get("results") or []
             if kind == "gbif":
-                sections[key] = {
-                    "total_count": data.get("count"),
-                    "records": normalize_gbif_records(data.get("results") or []),
-                }
+                records = normalize_gbif_records(results)
+                section = {"total_count": data.get("count"), "records": records}
             else:
-                sections[key] = {
-                    "total_results": data.get("total_results"),
-                    "records": normalize_inat_records(data.get("results") or []),
-                }
-            successes += 1
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            errors.append(f"{key}: {exc}")
+                records = normalize_inat_records(results)
+                section = {"total_results": data.get("total_results"), "records": records}
+            if results and len(records) < len(results) / 2:
+                raise ValueError(
+                    f"only {len(records)} of {len(results)} records are inside Nepal; is the place filter right?"
+                )
+            fresh[key] = section
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            errors[key] = f"{type(exc).__name__}: {exc}"
+        time.sleep(1)  # iNaturalist asks for about one request a second
 
-    if successes == 0:
+    if not fresh:
         print("ERROR: All GBIF/iNaturalist fetches failed; preserving any existing snapshot.", file=sys.stderr)
         return 1
 
+    sections, status = merge_sections(read_json(args.output), fresh, errors, queries, now_utc)
     payload = {
         "metadata": {
             "sources": [
                 "GBIF Occurrence API v1 (country=NP; Aves=212; 6 Papilionoidea families)",
-                "iNaturalist API v1 (place_id=6681; Birds=3; Butterflies=47224)",
+                f"iNaturalist API v1 (place_id={INAT_NEPAL_PLACE_ID} Nepal; Birds=3; Butterflies=47224)",
             ],
             "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
             "synced_utc": now_utc.isoformat(),
             "synced_npt": now_npt.isoformat(),
             "data_kind": "live_api_snapshot",
-            "successful_endpoints": successes,
-            "errors": errors,
+            "sections": status,
             "caveat": (
                 "GBIF butterfly queries filter explicitly to the 6 Papilionoidea family keys "
-                "(9417, 7017, 5481, 5473, 6953, 1933999) to exclude moths. Threatened species "
-                "coordinates on iNaturalist may be obscured."
+                "(9417, 7017, 5481, 5473, 6953, 1933999) to exclude moths. Records are clipped to Nepal's "
+                "outline. iNaturalist obscures the coordinates of threatened species."
             ),
         },
         **sections,
     }
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = args.output.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp_path.replace(args.output)
-    print(f"Synced GBIF + iNaturalist Nepal snapshot ({successes}/4 endpoints) -> {args.output}")
+    write_json_atomic(args.output, payload)
+    for key in queries:
+        state = "ok" if status[key]["ok"] else f"KEPT PREVIOUS ({status[key]['error']})"
+        print(f"  {key}: {state}")
+    print(f"Synced GBIF + iNaturalist Nepal snapshot ({len(fresh)}/4 endpoints) -> {args.output}")
     return 0
 
 
