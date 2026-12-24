@@ -1,0 +1,72 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "title": "Babai at Ghuiyabari",
+      "basin": "Babai ",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          81.825,
+          28.303
+        ]
+      },
+      "waterLevel": 1.15,
+      "warningLevel": 4.5,
+      "dangerLevel": 5.0,
+      "waterLevelOn": "2026-12-25T00:10:00+05:45",
+      "steady": "STEADY"
+    },
+    {
+      "id": 2,
+      "title": "No levels set",
+      "basin": null,
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          85.3,
+          27.7
+        ]
+      },
+      "waterLevel": 0.4,
+      "warningLevel": null,
+      "dangerLevel": null,
+      "waterLevelOn": "2026-12-24T20:10:00+05:45",
+      "steady": ""
+    },
+    {
+      "id": 3,
+      "title": "Above danger in 2020",
+      "basin": "Koshi",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          87.1,
+          26.9
+        ]
+      },
+      "waterLevel": 9.0,
+      "warningLevel": 5.8,
+      "dangerLevel": 7.0,
+      "waterLevelOn": "2020-10-29T10:50:00+05:45",
+      "steady": "RISING"
+    },
+    {
+      "id": 4,
+      "title": "No reading",
+      "basin": "Koshi",
+      "point": {
+        "type": "Point",
+        "coordinates": [
+          87.1,
+          26.9
+        ]
+      },
+      "waterLevel": null,
+      "warningLevel": 5.8,
+      "dangerLevel": 7.0,
+      "waterLevelOn": null,
+      "steady": ""
+    }
+  ]
+}

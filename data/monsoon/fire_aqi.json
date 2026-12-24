@@ -164,12 +164,6 @@
   "openFeeds": {
     "nasaFirms24hCsv": [
       {
-        "id": "suomi_npp",
-        "sensor": "VIIRS Suomi-NPP (375 m)",
-        "coverage": "South Asia · Last 24h (Keyless CSV)",
-        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_Asia_24h.csv"
-      },
-      {
         "id": "noaa_20",
         "sensor": "VIIRS NOAA-20 / J1 (375 m)",
         "coverage": "South Asia · Last 24h (Keyless CSV)",

@@ -2,8 +2,8 @@ name: Sync Nepal Open Data Snapshots
 
 on:
   schedule:
-    # Daily at 01:00 UTC (~06:45 NPT, Asia/Kathmandu)
-    - cron: "0 1 * * *"
+    # Daily at 05:17 UTC (11:02 in Nepal). Off the hour, when GitHub's queue is shorter.
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,15 +34,15 @@ jobs:
         continue-on-error: true
         run: python scripts/sync_gbif_inat.py
 
-      - name: Sync NASA FIRMS 24h Nepal fires & NDRRMA BIPAD hazards
+      - name: Sync NASA FIRMS fires & BIPAD incidents, river and rain gauges
         continue-on-error: true
         run: python scripts/sync_firms_bipad.py
 
-      - name: Sync KFVMDB Kalimati daily wholesale prices (best-effort)
+      - name: Sync Kalimati daily wholesale prices
         continue-on-error: true
         run: python scripts/sync_kalimati.py
 
-      - name: Validate updated snapshots & Nepal bbox integrity
+      - name: Validate updated snapshots
         run: python scripts/validate.py
 
       - name: Run unit tests
@@ -57,5 +57,11 @@ jobs:
             echo "No snapshot changes to commit."
           else
             git commit -m "chore(data): daily automated Nepal open-data snapshot sync"
+            git pull --rebase origin main
             git push
           fi
+
+      # Last on purpose: today's data is already saved. The steps above carry on past errors,
+      # so this is what tells you when a source has quietly stopped working.
+      - name: Fail if any source has been out of date for more than 3 days
+        run: python scripts/validate.py --max-age-days 3

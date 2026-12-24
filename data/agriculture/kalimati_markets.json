@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Kalimati Wholesale Market Seasonal Benchmarks & Supply-Corridor Shocks",
-    "nepaliTitle": "कालीमाटी थोक बजार मौसमी मूल्य सूचक र आपूर्ति अवरोध विश्लेषण",
+    "title": "Kalimati Wholesale Market: Commodity Notes & Supply-Corridor Shocks",
+    "nepaliTitle": "कालीमाटी थोक बजार: वस्तु विवरण र आपूर्ति अवरोध विश्लेषण",
     "provenance": "Kalimati Fruits and Vegetable Market Development Board (KFVMDB) & Open Data Nepal",
     "urls": [
       {
@@ -14,13 +14,47 @@
       }
     ],
     "trackedCommoditiesCount": 135,
-    "schemaColumns": ["Commodity", "Date", "Unit", "Minimum", "Maximum", "Average"],
+    "schemaColumns": [
+      "date",
+      "commodity",
+      "commodity_en",
+      "unit",
+      "min_price",
+      "max_price",
+      "avg_price"
+    ],
     "currency": "NPR/kg",
-    "dataKind": "Seasonal Benchmark Model",
-    "benchmarkNotice": "Multi-year seasonal benchmark curves modeled from KFVMDB/OpenDataNepal ranges; live snapshots synced via scripts/sync_kalimati.py",
-    "benchmarkNoticeNe": "KFVMDB र OpenDataNepal को बहुवर्षीय दायरामा आधारित मौसमी सूचक वक्र; प्रत्यक्ष अद्यावधिक scripts/sync_kalimati.py मार्फत सिङ्क गरिन्छ।",
-    "bsMonthsEn": ["Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"],
-    "bsMonthsNe": ["वैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कार्तिक", "मंसिर", "पुस", "माघ", "फागुन", "चैत"]
+    "dataKind": "Curated notes; prices are measured, in kalimati_history.json",
+    "benchmarkNotice": "Prices here are measured: they are the daily averages KFVMDB publishes, read from its price page. Until December 2026 this page showed modelled seasonal curves, which measured prices did not support, so they were removed.",
+    "benchmarkNoticeNe": "यहाँका मूल्य वास्तविक हुन्: KFVMDB ले आफ्नो मूल्य पृष्ठमा दैनिक प्रकाशित गर्ने औसत। डिसेम्बर २०२६ सम्म यस पृष्ठमा मोडलमा आधारित मौसमी वक्र थियो, जुन वास्तविक मूल्यसँग मेल खाएन, त्यसैले हटाइयो।",
+    "bsMonthsEn": [
+      "Baisakh",
+      "Jestha",
+      "Ashadh",
+      "Shrawan",
+      "Bhadra",
+      "Ashwin",
+      "Kartik",
+      "Mangsir",
+      "Poush",
+      "Magh",
+      "Falgun",
+      "Chaitra"
+    ],
+    "bsMonthsNe": [
+      "वैशाख",
+      "जेठ",
+      "असार",
+      "साउन",
+      "भदौ",
+      "असोज",
+      "कार्तिक",
+      "मंसिर",
+      "पुस",
+      "माघ",
+      "फागुन",
+      "चैत"
+    ]
   },
   "commodities": [
     {
@@ -29,14 +63,14 @@
       "nepali": "गोलभेडा ठूलो (नेपाली/भारतीय)",
       "category": "Fresh Vegetable",
       "unit": "kg",
-      "typicalAvg": 65,
       "color": "#c94432",
-      "monthlyAvgNpr": [50, 60, 82, 112, 124, 86, 62, 46, 36, 36, 40, 46],
-      "glutWindow": "Poush–Magh (Dec–Feb)",
-      "peakWindow": "Shrawan–Bhadra (Jul–Sep)",
       "supplyCorridors": "Kavre (Panchkhal), Dhading, Sarlahi (Lalbandi), Makawanpur & Indian imports",
-      "farmerStrategy": "Mid-hill plastic-tunnel (polyhouse) tomato timed for Ashadh–Bhadra captures 2.5–3.4x winter glut prices.",
-      "farmerStrategyNe": "मध्यपहाडमा प्लास्टिक टनेलमा असार–भदौ लक्षित गोलभेडा उत्पादनले हिउँदे मूल्यभन्दा २.५–३.४ गुणा बढी भाउ पाउँछ।"
+      "farmerStrategy": "Plastic-tunnel tomatoes from the mid-hills can reach the market during the monsoon, but the price is hard to predict: the same month has differed two-fold between years. Check the current price and its recent trend before timing a crop.",
+      "farmerStrategyNe": "मध्यपहाडमा प्लास्टिक टनेलको गोलभेडा मनसुनमा पनि बजार पुर्‍याउन सकिन्छ, तर मूल्य अनुमान गर्न गाह्रो छ: एउटै महिनाको मूल्य वर्षपिच्छे दोब्बरसम्म फरक परेको छ। बाली लगाउनुअघि हालको मूल्य र पछिल्लो प्रवृत्ति हेर्नुहोस्।",
+      "historyNames": [
+        "गोलभेडा ठूलो(नेपाली)",
+        "गोलभेडा ठूलो(भारतीय)"
+      ]
     },
     {
       "id": "potato_red",
@@ -44,14 +78,13 @@
       "nepali": "रातो आलु",
       "category": "Tuber / Staple",
       "unit": "kg",
-      "typicalAvg": 49,
       "color": "#b86f09",
-      "monthlyAvgNpr": [42, 46, 50, 54, 60, 64, 66, 56, 42, 36, 35, 37],
-      "glutWindow": "Magh–Falgun (Jan–Mar)",
-      "peakWindow": "Ashwin–Kartik (Sep–Nov)",
       "supplyCorridors": "Kavre, Makawanpur (Palung/Daman), Mude (Sindhupalchok), Bara/Parsa & Cold Stores",
       "farmerStrategy": "High-hill summer harvest (Mude/Palung) entering Ashwin–Kartik avoids Terai Magh–Falgun glut; rustic store grading adds 40–60% margin.",
-      "farmerStrategyNe": "उच्च पहाडी आलु (मुडे/पालुङ) असोज–कार्तिकमा बजार पठाउँदा र ग्रेडिङ/भण्डारण गर्दा ४०–६०% बढी नाफा हुन्छ।"
+      "farmerStrategyNe": "उच्च पहाडी आलु (मुडे/पालुङ) असोज–कार्तिकमा बजार पठाउँदा र ग्रेडिङ/भण्डारण गर्दा ४०–६०% बढी नाफा हुन्छ।",
+      "historyNames": [
+        "आलु रातो(लाम्चो)"
+      ]
     },
     {
       "id": "onion_dry",
@@ -59,14 +92,13 @@
       "nepali": "सुकेको प्याज (भारतीय)",
       "category": "Bulb / Import Sensitive",
       "unit": "kg",
-      "typicalAvg": 65,
       "color": "#8c3b6b",
-      "monthlyAvgNpr": [48, 50, 56, 64, 74, 86, 92, 82, 68, 58, 52, 50],
-      "glutWindow": "Chaitra–Baisakh (Mar–May)",
-      "peakWindow": "Ashwin–Kartik (Sep–Nov)",
       "supplyCorridors": "Predominantly imported via Birgunj/Bhairahawa/Kakarbhitta; domestic Terai/Dang pockets in spring",
       "farmerStrategy": "Cured domestic dry onion stored through monsoon to Dashain–Tihar (Ashwin–Kartik) captures peak festive price & buffers import shocks.",
-      "farmerStrategyNe": "चैत–वैशाखको स्वदेशी प्याज राम्रोसँग सुकाई दसैँ–तिहारसम्म भण्डारण गर्दा उच्च मूल्य प्राप्त हुन्छ।"
+      "farmerStrategyNe": "चैत–वैशाखको स्वदेशी प्याज राम्रोसँग सुकाई दसैँ–तिहारसम्म भण्डारण गर्दा उच्च मूल्य प्राप्त हुन्छ।",
+      "historyNames": [
+        "प्याज सुकेको (भारतीय)"
+      ]
     },
     {
       "id": "cauli_local",
@@ -74,14 +106,13 @@
       "nepali": "स्थानीय काउली",
       "category": "Cole Crop",
       "unit": "kg",
-      "typicalAvg": 57,
       "color": "#1b5e43",
-      "monthlyAvgNpr": [52, 64, 80, 94, 96, 74, 54, 38, 30, 29, 34, 43],
-      "glutWindow": "Poush–Magh (Dec–Feb · ~30 NPR)",
-      "peakWindow": "Shrawan–Bhadra (Jul–Sep · ~95 NPR)",
       "supplyCorridors": "Dhading, Makawanpur (Thaha), Kavre, Bhaktapur & Dhankuta (Sindhuwa/Jorpati)",
       "farmerStrategy": "Cool upper mid-hill pockets (1,600–2,200 m, e.g., Palung/Dhankuta) supply off-season monsoon cauliflower at >3x winter Terai rates.",
-      "farmerStrategyNe": "१,६००–२,२०० मिटरका चिसो पहाडी पकेट (पालुङ/सिन्धुवा) ले साउन–भदौमा बेमौसमी काउलीबाट ३ गुणाभन्दा बढी मूल्य पाउँछन्।"
+      "farmerStrategyNe": "१,६००–२,२०० मिटरका चिसो पहाडी पकेट (पालुङ/सिन्धुवा) ले साउन–भदौमा बेमौसमी काउलीबाट ३ गुणाभन्दा बढी मूल्य पाउँछन्।",
+      "historyNames": [
+        "काउली स्थानिय"
+      ]
     },
     {
       "id": "rayo_saag",
@@ -89,14 +120,13 @@
       "nepali": "रायोको साग",
       "category": "Leafy Green",
       "unit": "kg",
-      "typicalAvg": 65,
       "color": "#2f855a",
-      "monthlyAvgNpr": [54, 66, 82, 98, 102, 78, 56, 42, 38, 40, 56, 68],
-      "glutWindow": "Mangsir–Magh (Nov–Feb)",
-      "peakWindow": "Shrawan–Bhadra (Jul–Sep)",
       "supplyCorridors": "Kathmandu Valley peri-urban (Bhaktapur/Lalitpur/Tokha), Kavre & Dhading",
       "farmerStrategy": "Rain-sheltered peri-urban monsoon production of heat-tolerant broadleaf mustard commands >2.5x winter rates with rapid 35-day turnover.",
-      "farmerStrategyNe": "सहरी आसपास वर्षा ओतमुनि साउन–भदौमा रायो उत्पादन गर्दा ३५ दिनमै हिउँदभन्दा २.५ गुणा बढी मूल्य मिल्छ।"
+      "farmerStrategyNe": "सहरी आसपास वर्षा ओतमुनि साउन–भदौमा रायो उत्पादन गर्दा ३५ दिनमै हिउँदभन्दा २.५ गुणा बढी मूल्य मिल्छ।",
+      "historyNames": [
+        "रायो साग"
+      ]
     },
     {
       "id": "ginger",
@@ -104,14 +134,13 @@
       "nepali": "अदुवा",
       "category": "Spice / Export Cash Crop",
       "unit": "kg",
-      "typicalAvg": 92,
       "color": "#c57b17",
-      "monthlyAvgNpr": [92, 98, 106, 114, 118, 112, 96, 82, 74, 70, 70, 72],
-      "glutWindow": "Poush–Falgun (Dec–Mar)",
-      "peakWindow": "Shrawan–Ashwin (Jul–Oct)",
       "supplyCorridors": "Ilam, Salyan, Palpa, Nawalparasi, Syangja, Makawanpur & Kailali",
       "farmerStrategy": "Leaving mother rhizome (Mau) or delayed harvest/washing & grading into dry Sutho hedges against Poush–Magh harvest dips.",
-      "farmerStrategyNe": "पुस–माघको सस्तो सिजनमा माउ झिकेर वा सुठो बनाएर राख्दा र साउन–असोजमा बेच्दा उच्च प्रतिफल पाइन्छ।"
+      "farmerStrategyNe": "पुस–माघको सस्तो सिजनमा माउ झिकेर वा सुठो बनाएर राख्दा र साउन–असोजमा बेच्दा उच्च प्रतिफल पाइन्छ।",
+      "historyNames": [
+        "अदुवा"
+      ]
     },
     {
       "id": "garlic_dry",
@@ -119,14 +148,14 @@
       "nepali": "सुकेको लसुन",
       "category": "Spice / Bulb",
       "unit": "kg",
-      "typicalAvg": 252,
       "color": "#394989",
-      "monthlyAvgNpr": [202, 208, 224, 240, 258, 272, 286, 296, 304, 290, 242, 202],
-      "glutWindow": "Chaitra–Baisakh (Mar–May)",
-      "peakWindow": "Mangsir–Poush (Nov–Jan)",
       "supplyCorridors": "Chinese dry imports via Rasuwagadhi/Tatopani & domestic mountain/hill garlic",
       "farmerStrategy": "High-altitude cured Nepali garlic commands premium taste pricing when held 5–7 months in aerated braided racks into Mangsir–Poush.",
-      "farmerStrategyNe": "पहाडी र हिमाली सुकेको लसुन हावादार झुप्पामा ५–७ महिना भण्डारण गरी मंसिर–पुसमा बेच्दा राम्रो भाउ पाइन्छ।"
+      "farmerStrategyNe": "पहाडी र हिमाली सुकेको लसुन हावादार झुप्पामा ५–७ महिना भण्डारण गरी मंसिर–पुसमा बेच्दा राम्रो भाउ पाइन्छ।",
+      "historyNames": [
+        "लसुन सुकेको नेपाली",
+        "लसुन सुकेको चाइनिज"
+      ]
     },
     {
       "id": "gundruk",
@@ -134,14 +163,13 @@
       "nepali": "गुन्द्रुक",
       "category": "Value-Added Heritage Food",
       "unit": "kg",
-      "typicalAvg": 325,
       "color": "#5f6f52",
-      "monthlyAvgNpr": [305, 315, 330, 345, 358, 362, 348, 325, 305, 292, 290, 325],
-      "glutWindow": "Magh–Falgun (Jan–Mar)",
-      "peakWindow": "Bhadra–Ashwin (Aug–Oct)",
       "supplyCorridors": "Mid-hill women's cooperatives (Kavre, Nuwakot, Dhading, Lamjung, Ilam) & Valley mills",
-      "farmerStrategy": "Fermenting surplus Poush–Magh Rayo/Cauli leaves into solar-dried hygienic Gundruk turns 30–38 NPR fresh glut into ~325+ NPR year-round value-add.",
-      "farmerStrategyNe": "पुस–माघको सस्तो रायो र काउलीको पात सोलार ड्रायरमा गुन्द्रुक बनाउँदा वर्षैभरि रू ३२५/केजीभन्दा बढी मूल्य पाइन्छ।"
+      "farmerStrategy": "Surplus Poush–Falgun mustard and cauliflower leaves can be fermented and solar-dried into gundruk, which keeps and has sold for roughly 275–325 NPR/kg all year. Count the many kilos of fresh leaf that go into one kilo.",
+      "farmerStrategyNe": "पुस–फागुनको सस्तो रायो र काउलीको पात गुन्द्रुक बनाएर सोलार ड्रायरमा सुकाउँदा धेरै समय टिक्छ र वर्षैभरि करिब रू २७५–३२५/केजीमा बिकेको छ। एक केजी गुन्द्रुकलाई धेरै केजी हरियो पात लाग्छ भन्ने हिसाब गर्नुहोस्।",
+      "historyNames": [
+        "गुन्दुक"
+      ]
     },
     {
       "id": "apple_fuji",
@@ -149,14 +177,13 @@
       "nepali": "फुजी स्याउ",
       "category": "Temperate Fruit",
       "unit": "kg",
-      "typicalAvg": 325,
       "color": "#b8323e",
-      "monthlyAvgNpr": [348, 358, 362, 348, 322, 292, 286, 298, 312, 320, 324, 330],
-      "glutWindow": "Ashwin–Kartik (Sep–Nov)",
-      "peakWindow": "Jestha–Ashadh (May–Jul)",
       "supplyCorridors": "High-density Mustang/Manang/Jumla orchards + Chinese & Indian cold-store imports",
       "farmerStrategy": "Controlled-atmosphere cold storage of Mustang/Jumla/Manang high-density Fuji & Gala apples extends sales beyond Ashwin harvest dip.",
-      "farmerStrategyNe": "मुस्ताङ, मनाङ र जुम्लाका सघन फुजी स्याउ शीतभण्डार गरी वैशाख–असारसम्म बिक्री गर्दा उच्च मूल्य सुनिश्चित हुन्छ।"
+      "farmerStrategyNe": "मुस्ताङ, मनाङ र जुम्लाका सघन फुजी स्याउ शीतभण्डार गरी वैशाख–असारसम्म बिक्री गर्दा उच्च मूल्य सुनिश्चित हुन्छ।",
+      "historyNames": [
+        "स्याउ(फूजी)"
+      ]
     }
   ],
   "supplyShocks": [
@@ -167,7 +194,12 @@
       "corridor": "BP Highway (Roshi/Kavre–Sindhuli) & Prithvi Highway (Jhyaplekhola/Dhading)",
       "season": "Late Monsoon (Ashwin / Sept 2024)",
       "priceImpact": "+45% to +80% temporary Kathmandu leafy greens & tomato wholesale spikes",
-      "affectedCommodities": ["Tomato Big", "Rayo Saag", "Cauli Local", "Green Beans"],
+      "affectedCommodities": [
+        "Tomato Big",
+        "Rayo Saag",
+        "Cauli Local",
+        "Green Beans"
+      ],
       "mechanism": "Extreme cloudburst rainfall (>240–320 mm/24h in Bagmati) severed both eastern (Kavre/Panchkhal/Terai) and western (Dhading/Chitwan) vegetable arteries simultaneously for multi-day periods.",
       "mitigation": "Link municipal collection centers with monsoon weather & Dahal-Hasegawa landslide exceedance advisories before dispatch; expand cold-chain buffer storage inside Kathmandu Valley."
     },
@@ -178,7 +210,13 @@
       "corridor": "Narayangadh–Mugling Highway (Chitwan · 36 km gorge)",
       "season": "Peak Monsoon (Ashadh–Bhadra / Jun–Sep)",
       "priceImpact": "+25% to +50% transient spikes & high perishable post-harvest loss",
-      "affectedCommodities": ["Tomato Big", "Cucumber", "Okra", "Banana", "Potato"],
+      "affectedCommodities": [
+        "Tomato Big",
+        "Cucumber",
+        "Okra",
+        "Banana",
+        "Potato"
+      ],
       "mechanism": "Recurrent debris flows at Simaltal, Kalikhola, and Tuin Khola strand non-refrigerated Terai produce trucks for 12–48 hours in humid heat.",
       "mitigation": "Pre-monsoon road-corridor risk monitoring and shift perishable wholesale sourcing toward higher-hill Dhading/Makawanpur/Kavre pockets during high-exceedance storms."
     },
@@ -189,7 +227,9 @@
       "corridor": "Birgunj / Bhairahawa / Kakarbhitta Cross-Border Customs",
       "season": "Post-Monsoon / Festive (Ashwin–Mangsir)",
       "priceImpact": "+60% to +110% surge above baseline NPR 65/kg",
-      "affectedCommodities": ["Onion Dry (Indian)"],
+      "affectedCommodities": [
+        "Onion Dry (Indian)"
+      ],
       "mechanism": "Because Nepal's urban wholesale markets depend heavily on Indian dry onions during off-season months, Indian minimum export price (MEP) hikes or export bans transmit to Kalimati within 72 hours.",
       "mitigation": "Scale domestic Terai/Inner-Terai spring onion storage structures (ventilated bamboo/brick godowns) and incentivize monsoon-gap procurement."
     },
@@ -200,7 +240,11 @@
       "corridor": "Madhesh & Lumbini Plains (Bara, Parsa, Sarlahi, Rupandehi, Kapilbastu)",
       "season": "Peak Winter (Poush–Magh / Dec–Feb)",
       "priceImpact": "Early quality dip followed by +20% to +35% late-winter tuber & tomato tightening",
-      "affectedCommodities": ["Potato Red", "Tomato Big", "Mustard Greens"],
+      "affectedCommodities": [
+        "Potato Red",
+        "Tomato Big",
+        "Mustard Greens"
+      ],
       "mechanism": "Prolonged dense fog (10–18°C, >85% RH) triggers rapid Phytophthora infestans late blight epidemics in unprotected winter potato and open-field tomato plots.",
       "mitigation": "Issue 48-hour fog/humidity IPM alerts for preventive Mancozeb spraying and expand blight-tolerant NARC varieties (Khumal Seto-1, Janak Dev)."
     }

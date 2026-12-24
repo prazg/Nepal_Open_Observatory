@@ -18,4 +18,4 @@
 
 ## Hazard & Emergency Disclaimer
 
-This observatory is an open-science research and educational resource and is **not** a certified emergency-alert system. For life-threatening monsoon floods, landslides, or wildfires in Nepal, immediately contact **NDRRMA Toll-Free 1149**, **Nepal Police 100**, or official **DHM (`hydrology.gov.np`)** channels.
+This observatory is an open-science research and educational resource and is **not** a certified emergency-alert system. For life-threatening monsoon floods, landslides, or wildfires in Nepal, immediately contact the national disaster hotline **1234** (toll-free), **Nepal Police 100**, or official **DHM (`hydrology.gov.np`)** channels.

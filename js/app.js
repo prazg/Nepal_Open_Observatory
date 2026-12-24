@@ -64,6 +64,9 @@ export function navigate(hubId, subTab = null) {
 
 function renderChrome() {
   document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.lang = state.lang;
+  const activeHub = HUBS.find((h) => h.id === state.activeHub) || HUBS[0];
+  document.title = `${t(activeHub.en, activeHub.ne)} · ${t('Prakriti Nepal', 'प्रकृति नेपाल')}`;
   brandNameEl.textContent = t('Prakriti Nepal', 'प्रकृति नेपाल');
   brandTaglineEl.textContent = t(
     '60 m – 8,848.86 m · Open Agriculture, Monsoon, Biodiversity & Himalayan Commons',
@@ -80,7 +83,7 @@ function renderChrome() {
 
   navEl.innerHTML = HUBS.map(
     (h) => `
-      <button type="button" class="hub-tab${state.activeHub === h.id ? ' active' : ''}" data-hub="${h.id}">
+      <button type="button" class="hub-tab${state.activeHub === h.id ? ' active' : ''}" data-hub="${h.id}"${state.activeHub === h.id ? ' aria-current="page"' : ''}>
         <span aria-hidden="true">${h.icon}</span>
         <span>${escapeHtml(t(h.en, h.ne))}</span>
       </button>
@@ -90,6 +93,9 @@ function renderChrome() {
   navEl.querySelectorAll('.hub-tab').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.dataset.hub));
   });
+  // On a phone the current tab can be off-screen in the scrolling bar.
+  const active = navEl.querySelector('.hub-tab.active');
+  if (active) navEl.scrollLeft = active.offsetLeft - (navEl.clientWidth - active.offsetWidth) / 2;
 }
 
 let renderToken = 0;
@@ -144,7 +150,37 @@ window.addEventListener('hashchange', handleRoute);
 
 // Register PWA Service Worker (gracefully ignored on file://)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker
+    .register('./sw.js')
+    .then((registration) => {
+      const offer = () => {
+        // No controller means this is the first visit, so there is nothing to update from.
+        if (registration.waiting && navigator.serviceWorker.controller) offerUpdate(registration.waiting);
+      };
+      offer();
+      registration.addEventListener('updatefound', () => {
+        registration.installing?.addEventListener('statechange', offer);
+      });
+    })
+    .catch((err) => console.warn('Offline mode unavailable:', err));
+}
+
+/** A small bar offering the new version. Nothing reloads until the reader asks. */
+function offerUpdate(worker) {
+  if (document.getElementById('update-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'update-bar';
+  bar.className = 'update-bar';
+  bar.setAttribute('role', 'status');
+  bar.innerHTML = `
+    <span>${escapeHtml(t('A newer version of this site is ready.', 'यस साइटको नयाँ संस्करण तयार छ।'))}</span>
+    <button type="button" class="btn btn-sm btn-primary">${escapeHtml(t('Update now', 'अहिले अपडेट गर्नुहोस्'))}</button>
+  `;
+  bar.querySelector('button').addEventListener('click', () => {
+    navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true });
+    worker.postMessage('activate-update');
+  });
+  document.body.appendChild(bar);
 }
 
 // Initial boot

@@ -3,7 +3,10 @@
     "title": "Ritu Watch · Nepal Phenology & Seasonal Shift Observatory",
     "titleNe": "ऋतु वाच · नेपाल जैविक ऋतुचक्र र मौसमी परिवर्तन वेधशाला",
     "baselinePeriod": "Historical Mid-20th Century Baseline",
-    "warmingSignal": "+1.5 °C Himalayan warming (1982–2006) driving 15–30 days earlier spring flowering & fruiting",
+    "warmingSignal": "The Himalayas warmed about 1.5 °C between 1982 and 2006, and the growing season began about 4.7 days earlier over those 25 years (Shrestha et al., 2012)",
+    "warmingSignalNe": "सन् १९८२–२००६ मा हिमालय क्षेत्र करिब १.५ °से तातियो र बोटबिरुवा बढ्ने मौसम ती २५ वर्षमा करिब ४.७ दिन चाँडो सुरु हुन थाल्यो (Shrestha et al., 2012)",
+    "scenarioNote": "The 15–30 day shift below is a teaching scenario, not a published measurement. The satellite record cited here shows about 4.7 days over 25 years. Local observations are what would settle it, so please submit yours.",
+    "scenarioNoteNe": "तलको १५–३० दिनको परिवर्तन सिकाइका लागि बनाइएको परिदृश्य हो, प्रकाशित मापन होइन। यहाँ उद्धृत उपग्रह अभिलेखले २५ वर्षमा करिब ४.७ दिन मात्र देखाउँछ। स्थानीय अवलोकनले नै यसको पुष्टि गर्छ, त्यसैले आफ्नो अवलोकन पठाउनुहोस्।",
     "license": "CC-BY-4.0",
     "citations": [
       {
@@ -12,15 +15,15 @@
         "title": "Widespread Climate Change in the Himalayas and Associated Changes in Local Ecosystems",
         "journal": "PLoS ONE 7(5): e36741",
         "doi": "10.1371/journal.pone.0036741",
-        "finding": "Documented ~1.5 °C warming across the Himalayas (1982–2006) with start of growing season advancing ~4.7 days/decade."
+        "finding": "Annual mean temperature rose 1.5 °C from 1982 to 2006, and the start of the growing season advanced by 4.7 days over the same 25 years (0.19 days a year)."
       },
       {
         "authors": "Ranjitkar, S., Luedeling, E., Shrestha, K. K., Guan, K., & Xu, J.",
         "year": 2013,
         "title": "Flowering phenology of tree rhododendron along an elevation gradient in two sites in the Eastern Himalayas",
-        "journal": "PLoS ONE / International Journal of Biometeorology",
-        "doi": "10.1371/journal.pone.0056817",
-        "finding": "Observed 15–30 days earlier flowering and fruiting shifts across Himalayan rhododendron & forest species."
+        "journal": "International Journal of Biometeorology 57(2): 225–240",
+        "doi": "10.1007/s00484-012-0548-4",
+        "finding": "In Gaoligong (China) and Kanchenjunga (Nepal), winter temperature was the strongest predictor of first and peak flowering, and warmer winters and springs brought bloom forward."
       }
     ]
   },

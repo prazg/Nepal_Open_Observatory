@@ -44,10 +44,15 @@ export const BS_MONTHS = [
 ];
 
 /**
- * Nepal Panchanga BS month day lookup table (2075–2085 BS).
- * Anchor: 2075-01-01 BS == 2018-04-14 AD (UTC/NPT calendar date).
- * Note: Years beyond the latest gazetted Nepal Panchanga Nirnayak Bikash Samiti
- * patro (2083+ BS) are astronomical projections subject to ±1 day official adjustment.
+ * Days in each Bikram Sambat month, 2075–2085 BS.
+ * Anchor: 2075-01-01 BS == 2018-04-14 AD.
+ *
+ * scripts/nepal_common.py holds the same table and tests/test_observatory.py fails if the
+ * two differ. Checked against the BS dates printed on Kalimati market's government price
+ * page, which the daily price sync keeps comparing with this table.
+ *
+ * 2084 and 2085 are projections. They can move by a day when the official patro is
+ * published, so adToBs() marks them provisional.
  */
 export const BS_MONTH_DAYS = {
   2075: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2019-04-14
@@ -55,13 +60,15 @@ export const BS_MONTH_DAYS = {
   2077: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31], // 366 -> 2021-04-14
   2078: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2022-04-14
   2079: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2023-04-14
-  2080: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30], // 365 -> 2024-04-13
-  2081: [31, 31, 32, 31, 32, 30, 30, 30, 29, 30, 30, 30], // 366 -> 2025-04-14
-  2082: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30], // 365 -> 2026-04-14
-  2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2027-04-14 (provisional)
+  2080: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30], // 365 -> 2024-04-13
+  2081: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31], // 366 -> 2025-04-14
+  2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2026-04-14
+  2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30], // 365 -> 2027-04-14
   2084: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30], // 365 -> 2028-04-13 (provisional)
   2085: [31, 32, 31, 32, 30, 31, 30, 30, 29, 30, 30, 30], // 366 -> 2029-04-14 (provisional)
 };
+
+export const FIRST_PROVISIONAL_BS_YEAR = 2084;
 
 const ANCHOR_AD_UTC = Date.UTC(2018, 3, 14); // 2018-04-14 == 2075-01-01 BS
 const MS_PER_DAY = 86400000;
@@ -113,13 +120,18 @@ export function adToBs(dateInput) {
           season: mMeta.season,
           fiscalYear: `${fyStart}/${String((fyStart + 1) % 100).padStart(2, '0')}`,
           isoBs: `${bsYear}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-          provisional: bsYear >= 2083,
+          provisional: bsYear >= FIRST_PROVISIONAL_BS_YEAR,
         };
       }
       diffDays -= mDays;
     }
   }
   return { year: 2085, month: 12, day: 30, monthNameEn: 'Chaitra', monthNameNe: 'चैत', fiscalYear: '2085/86', outOfRange: true };
+}
+
+/** Today's Gregorian date in Nepal, as YYYY-MM-DD, wherever the visitor is. */
+export function todayInNepal(now = Date.now()) {
+  return new Date(now + 345 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 export function bsToAd(bsYear, bsMonth, bsDay) {
@@ -228,6 +240,43 @@ export async function loadJson(path) {
   return data;
 }
 
+/**
+ * Load a file that the daily sync rewrites. Unlike loadJson this asks the server for the
+ * current copy; offline, the service worker answers with the last one it saw.
+ */
+const snapshotCache = new Map();
+const SNAPSHOT_REUSE_MS = 5 * 60 * 1000;
+
+export async function loadSnapshot(path) {
+  const held = snapshotCache.get(path);
+  if (held && Date.now() - held.at < SNAPSHOT_REUSE_MS) return held.data;
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`Failed to load ${path} (HTTP ${res.status})`);
+  const data = await res.json();
+  snapshotCache.set(path, { at: Date.now(), data });
+  return data;
+}
+
+/** "12 min ago", "5 h ago", "3 days ago" in the current language. */
+export function formatAge(isoTime, now = Date.now()) {
+  const then = Date.parse(isoTime || '');
+  if (Number.isNaN(then)) return t('time unknown', 'समय अज्ञात');
+  const minutes = Math.max(0, Math.round((now - then) / 60000));
+  if (minutes < 60) return t(`${minutes} min ago`, `${toDevanagariDigits(minutes)} मिनेट अघि`);
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return t(`${hours} h ago`, `${toDevanagariDigits(hours)} घण्टा अघि`);
+  const days = Math.round(hours / 24);
+  return t(`${days} days ago`, `${toDevanagariDigits(days)} दिन अघि`);
+}
+
+/** Clock time in Nepal, as "14:05". */
+export function formatNptTime(isoTime) {
+  const then = Date.parse(isoTime || '');
+  if (Number.isNaN(then)) return '—';
+  const text = new Date(then + 345 * 60000).toISOString().slice(11, 16);
+  return state.lang === 'ne' ? toDevanagariDigits(text) : text;
+}
+
 export function showToast(msg) {
   let el = document.getElementById('noo-toast');
   if (!el) {
@@ -259,7 +308,8 @@ export function downloadCSV(filename, rows, columns = null) {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  // The byte-order mark makes Excel read the Devanagari columns as UTF-8.
+  const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
   triggerDownload(filename, blob);
   showToast(t(`Exported ${rows.length} rows to ${filename}`, `${filename} निर्यात भयो`));
 }
@@ -338,14 +388,29 @@ export async function fetchGBIFNepal({ taxonKeys = [212], limit = 25 } = {}) {
   return fetchWithTimeout(url);
 }
 
+/** iNaturalist's place id for Nepal. (6681, used before, is India.) */
+export const INAT_NEPAL_PLACE_ID = 7335;
+
 export async function fetchINatNepal({ taxonId = 47224, perPage = 16 } = {}) {
-  const url = `https://api.inaturalist.org/v1/observations?place_id=6681&taxon_id=${encodeURIComponent(taxonId)}&quality_grade=research&per_page=${perPage}`;
+  const url = `https://api.inaturalist.org/v1/observations?place_id=${INAT_NEPAL_PLACE_ID}&taxon_id=${encodeURIComponent(taxonId)}&quality_grade=research&per_page=${perPage}`;
   return fetchWithTimeout(url);
 }
 
 export async function fetchBipadNepal(endpoint = 'incident', query = 'limit=20') {
   const url = `https://bipadportal.gov.np/api/v1/${endpoint}/?${query}`;
   return fetchWithTimeout(url);
+}
+
+/** Current level at every DHM river gauge. (/river/ is an archive that starts in 2020.) */
+export async function fetchRiverStations() {
+  const fields = 'id,title,basin,point,water_level,warning_level,danger_level,water_level_on,steady';
+  return fetchWithTimeout(`https://bipadportal.gov.np/api/v1/river-stations/?limit=2000&fields=${fields}`, 20000);
+}
+
+/** Current 1–24 h totals at every DHM rain gauge. */
+export async function fetchRainStations() {
+  const fields = 'id,title,basin,point,measured_on,averages';
+  return fetchWithTimeout(`https://bipadportal.gov.np/api/v1/rain-stations/?limit=2000&fields=${fields}`, 20000);
 }
 
 export async function fetchCoolrNepal(limit = 40) {

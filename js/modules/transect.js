@@ -18,6 +18,7 @@ import {
   downloadCSV,
   PROVINCE_COLORS,
 } from '../core/nepalCore.js';
+import { mountTodayPanel } from './livewatch.js';
 import { createNepalMap } from '../core/mapEngine.js';
 
 const LENS_CONFIG = {
@@ -295,7 +296,7 @@ export async function renderOverviewHub(container, ctx) {
     { val: '892', label: t('Bird Species', 'चरा प्रजाति'), note: t('~9% of global avifauna', 'विश्वको ~९% पक्षी'), cls: '' },
     { val: '429', label: t('Royal Bengal Tigers', 'पाटे बाघ'), note: t('2026 National Survey', '२०२६ राष्ट्रिय सर्वेक्षण'), cls: 'crimson' },
     { val: '752', label: t('One-Horned Rhinos', 'एकसिङ्गे गैंडा'), note: t('2021 National Census', '२०२१ राष्ट्रिय गणना'), cls: 'amber' },
-    { val: '$477M/yr', label: t('Pollination Value', 'परागसेचन मूल्य'), note: t('~9–10% AGDP · Devkota 2024', 'Devkota 2024 Sci. Rep.'), cls: 'teal' },
+    { val: '$477M/yr', label: t('Pollination Value', 'परागसेचन मूल्य'), note: t('9% of farm revenue · Devkota 2024', 'कृषि आम्दानीको ९% · Devkota 2024'), cls: 'teal' },
     { val: '74%', label: t('Drying Springs', 'सुक्दै गएका मूल'), note: t('ICIMOD/NWCF 300 Palikas', '३०० पालिका सर्वेक्षण'), cls: 'coral' },
     { val: '>20×', label: t('Rain-Shadow Drop', 'वृष्टिछायाँ वर्षा गिरावट'), note: t('Lumle ~5,500 → Jomsom ~270mm', 'लुम्ले ५,५०० → जोमसोम २७० मि.मि.'), cls: 'indigo' },
   ];
@@ -314,6 +315,8 @@ export async function renderOverviewHub(container, ctx) {
           .join('')}
       </div>
     </section>
+
+    <section class="card mb-2" id="today-panel" hidden></section>
 
     <section class="kpi-grid kpi-grid-5" aria-label="${escapeHtml(t('National Observatory Key Indicators', 'राष्ट्रिय मुख्य सूचकहरू'))}">
       ${kpis
@@ -473,6 +476,9 @@ export async function renderOverviewHub(container, ctx) {
       </div>
     </section>
   `;
+
+  // Filled in when its files arrive, so a slow network does not hold up the page.
+  mountTodayPanel(container.querySelector('#today-panel'), ctx).catch((err) => console.warn('Today panel:', err));
 
   // Wire navigation buttons
   container.querySelectorAll('[data-nav-hub]').forEach((btn) => {
@@ -664,7 +670,7 @@ export async function renderOverviewHub(container, ctx) {
     if (ui.elevM >= 1200 && ui.elevM <= 2100 && ui.warmingC >= 1.0) {
       dynamicAlerts.push(
         t(
-          'Citrus Greening vector (Diaphorina citri) pushes past 1,400 m into core Suntala mandarin zones; Lali Gurans & Kaphal flower 15–30 days earlier.',
+          'Citrus Greening vector (Diaphorina citri) pushes past 1,400 m into core Suntala mandarin zones; warmer winters bring Lali Gurans into bloom earlier.',
           'सिट्रस ग्रिनिङ सार्ने कीरा (Diaphorina citri) १,४०० मिटरमाथि सुन्तला क्षेत्रमा प्रवेश; लालीगुराँस र काफल १५–३० दिन छिटो फुल्दै।'
         )
       );

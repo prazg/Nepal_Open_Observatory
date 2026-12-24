@@ -65,10 +65,10 @@
       }
     ],
     "iNaturalist": {
-      "placeId": 6681,
+      "placeId": 7335,
       "taxonId": 47224,
       "label": "Papilionoidea in Nepal (Research Grade)",
-      "exploreUrl": "https://www.inaturalist.org/observations?place_id=6681&taxon_id=47224"
+      "exploreUrl": "https://www.inaturalist.org/observations?place_id=7335&taxon_id=47224"
     },
     "legalNoteEn": "Insects (including butterflies) are NOT listed in Schedule 1 of Nepal's National Parks and Wildlife Conservation (NPWC) Act 1973, which strictly protects 27 mammals, 9 birds, and 3 reptiles. Threatened butterflies such as Teinopalpus imperialis (Kaiser-i-Hind) and Troides aeacus (Golden Birdwing) are instead legally protected against international trade and unauthorized collection via CITES Appendix II (enforced under Nepal's CITES Act 2017) and Protected Area regulations.",
     "legalNoteNe": "कीराहरू (पुतलीहरू सहित) नेपालको राष्ट्रिय निकुञ्ज तथा वन्यजन्तु संरक्षण ऐन २०२९ (१९७३) को अनुसूची १ (२७ स्तनधारी, ९ चरा र ३ सरिसृप) मा सूचीकृत छैनन्। यद्यपि, कैसर-ए-हिन्द (Teinopalpus imperialis) र सुनौलो पखेटे (Troides aeacus) जस्ता दुर्लभ पुतलीहरू CITES अनुसूची II (नेपालको साइटिस ऐन २०७३) तथा संरक्षित क्षेत्र कानुनद्वारा अवैध व्यापार र संकलनबाट संरक्षित छन्।",
@@ -78,7 +78,7 @@
       "van der Poel, P. & Smetacek, P. (2022). An Annotated Catalogue of the Butterflies of Nepal. Bionotes Occasional Paper 1 (692 spp.).",
       "Smith, C. (1994/2010). Butterflies of Nepal / Illustrated Checklist of Nepal's Butterflies (660–661 spp. baseline).",
       "KC, S., van der Poel, P., & Limbu, M. S. (2023–2025). Additional verified butterfly records for Nepal (~695+ spp.).",
-      "GBIF Backbone Taxonomy (Papilionoidea family taxonKeys: 9417, 7017, 5481, 5473, 6953, 1933999) & iNaturalist (place_id=6681, taxon_id=47224).",
+      "GBIF Backbone Taxonomy (Papilionoidea family taxonKeys: 9417, 7017, 5481, 5473, 6953, 1933999) & iNaturalist (place_id=7335, taxon_id=47224).",
       "Government of Nepal: NPWC Act 1973 (2029 BS) & CITES Act 2017 (2073 BS)."
     ]
   },

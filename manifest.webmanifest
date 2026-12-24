@@ -1,11 +1,22 @@
 {
+  "id": "./",
   "name": "Prakriti Nepal · Nepal Open Observatory",
   "short_name": "Prakriti Nepal",
-  "description": "Open-access ecological, agricultural, monsoon, wildlife & Himalayan observatory for Nepal (60 m – 8,848.86 m).",
-  "start_url": "./index.html",
+  "description": "Live rivers, rain and fires, Kalimati market prices, crop calendars and wildlife for Nepal. Works offline, in English and Nepali.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f4ef",
   "theme_color": "#1b5e43",
   "lang": "en",
-  "categories": ["education", "weather", "science", "utilities"]
+  "categories": ["education", "weather", "science", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Live Watch", "url": "./#monsoon/live" },
+    { "name": "Kalimati prices", "url": "./#agriculture/markets" }
+  ]
 }

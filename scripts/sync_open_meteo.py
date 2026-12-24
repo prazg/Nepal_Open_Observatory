@@ -16,14 +16,15 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from nepal_common import NPT_TZ, REPO_ROOT, USER_AGENT, read_json, write_json_atomic  # noqa: E402
+
 DEFAULT_OUTPUT = REPO_ROOT / "data" / "monsoon" / "live_weather_snapshot.json"
-USER_AGENT = "PrakritiNepal-OpenObservatory/1.0 (+https://github.com/prazg/Nepal_Open_Observatory)"
-NPT_TZ = timezone(timedelta(hours=5, minutes=45))
 
 NEPAL_STATIONS: list[dict[str, Any]] = [
     {"id": "kathmandu", "name": "Kathmandu", "province": "Bagmati", "zone": "Mid-Hills", "elevation_m": 1350, "lat": 27.7172, "lon": 85.3240},
@@ -99,6 +100,29 @@ def collect_station(station: dict[str, Any], timeout: int) -> dict[str, Any]:
     return record
 
 
+def keep_last_good(
+    results: list[dict[str, Any]], previous: dict[str, Any], now_utc: datetime
+) -> list[dict[str, Any]]:
+    """Where one half of a station failed, keep the last good copy and its date."""
+    old_stations = {s.get("id"): s for s in previous.get("stations") or []}
+    old_sync = (previous.get("metadata") or {}).get("synced_utc")
+    for record in results:
+        old = old_stations.get(record["id"]) or {}
+        for stamp, fields in (
+            ("forecast_fetched_utc", ("current_weather", "daily_forecast", "model_elevation_m")),
+            ("air_quality_fetched_utc", ("air_quality",)),
+        ):
+            if record.get(fields[0]) is not None:
+                record[stamp] = now_utc.isoformat()
+            elif old.get(fields[0]) is not None:
+                for field in fields:
+                    record[field] = old.get(field)
+                record[stamp] = old.get(stamp) or old_sync
+            else:
+                record[stamp] = None
+    return results
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Sync 7-day Open-Meteo weather forecasts and CAMS AQI for 8 Nepal climate stations."
@@ -119,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results = [collect_station(st, timeout=args.timeout) for st in NEPAL_STATIONS]
     ok_count = sum(1 for r in results if r["status"] in ("ok", "partial"))
+    results = keep_last_good(results, read_json(args.output), now_utc)
 
     if ok_count == 0:
         print("ERROR: All Open-Meteo station fetches failed; preserving any existing snapshot.", file=sys.stderr)
@@ -141,10 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         "stations": results,
     }
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = args.output.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp_path.replace(args.output)
+    write_json_atomic(args.output, payload)
     print(f"Synced Open-Meteo weather + AQI for {ok_count}/{len(results)} stations -> {args.output}")
     return 0
 

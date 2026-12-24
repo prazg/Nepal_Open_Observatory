@@ -5,7 +5,7 @@
  * Sub-tabs:
  *  1. calendar — 7 Provinces -> 77 Districts -> 753 Palikas + Elevation Slider (60-4,200 m),
  *                BS 12-month Agro-Ecological Crop Calendar, MoALD SINA trends & NARC/SQCC varieties
- *  2. markets  — Kalimati (KFVMDB) seasonal wholesale benchmarks, Glut vs Peak selling matrix,
+ *  2. markets  — Kalimati (KFVMDB) daily wholesale prices and measured seasonality, Glut vs Peak selling matrix,
  *                and documented highway/border/cold-wave supply-shock alerts
  *  3. heirloom — Raithane Bali heirloom landraces, altitudinal range chart, interactive
  *                NAGRC + Community Seed Banks map & GitHub Issue submission builder
@@ -20,6 +20,10 @@ import {
   BS_MONTHS,
   formatBsDate,
   loadJson,
+  loadSnapshot,
+  adToBs,
+  bsToAd,
+  toDevanagariDigits,
   downloadJSON,
   downloadCSV,
   generateGitHubIssueUrl,
@@ -30,10 +34,12 @@ import {
 import { createNepalMap } from '../core/mapEngine.js';
 import {
   renderLineChart,
+  renderTimeSeriesChart,
   renderBarChart,
   renderElevationRangeChart,
   renderCalendarHeatmap,
 } from '../core/charts.js';
+import { monthlyPrices, priceChange, seasonalExtremes } from '../core/priceLogic.js';
 
 /* Representative agricultural baseline elevation (m) for all 77 Nepal districts
    (matched to data/geo/local_units.json district names). Users can freely override
@@ -80,7 +86,11 @@ const ui = {
   varietyMatchElev: true,
 
   // Sub-tab 2: Markets
-  selectedCommodities: ['tomato_big', 'cauli_local', 'potato_red'],
+  selectedCommodities: ['tomato_big'],
+  priceSearch: '',
+  priceSort: 'market',
+  priceShowAll: false,
+  priceFocus: 'गोलभेडा ठूलो(नेपाली)',
 
   // Sub-tab 3: Heirloom
   heirloomCategory: 'All',
@@ -224,7 +234,7 @@ function renderLensBanner() {
   if (lens === 'researcher') {
     return `<div class="callout"><strong>${escapeHtml(t('Researcher Lens Active:', 'अनुसन्धानकर्ता दृष्टिकोण:'))}</strong> ${escapeHtml(
       t(
-        'All tables include 1-click CSV & JSON export. Official NSO 2021/22, MoALD SINA, NARC/SQCC, NAGRC (WIEWS NPL069), and PQPMC baselines are separated from modeled Kalimati seasonal curves.',
+        'All tables include 1-click CSV & JSON export. Official NSO 2021/22, MoALD SINA, NARC/SQCC, NAGRC (WIEWS NPL069), and PQPMC baselines sit alongside measured Kalimati prices.',
         'सबै तालिकामा एक-क्लिक CSV/JSON निर्यात उपलब्ध छ। आधिकारिक कृषि गणना, नार्क/SQCC, NAGRC (NPL069) र मोडेल गरिएका कालीमाटी वक्रहरू स्पष्ट छुट्याइएका छन्।'
       )
     )}</div>`;
@@ -259,8 +269,8 @@ export async function renderAgricultureHub(container, ctx) {
       <h1>${escapeHtml(t('Agriculture, Markets & Raithane Agrobiodiversity', 'नेपाल कृषि, कालीमाटी बजार र रैथाने बीउ विविधीकरण'))}</h1>
       <p>${escapeHtml(
         t(
-          '753-Palika Bikram Sambat crop calendars (60–4,200 m), 32 NARC/SQCC crop varieties, Kalimati seasonal wholesale benchmarks & highway shock alerts, NAGRC / Community Seed Bank landraces, and PQPMC Pest IPM triage.',
-          '७५३ पालिकाको वि.सं. बाली पात्रो (६०–४,२०० मि), ३२ नार्क/SQCC जातहरू, कालीमाटी मौसमी मूल्य वक्र र राजमार्ग अवरोध, रैथाने बीउ बैंक तथा PQPMC रोग-कीरा IPM मार्गदर्शन।'
+          '753-Palika Bikram Sambat crop calendars (60–4,200 m), 32 NARC/SQCC crop varieties, daily Kalimati wholesale prices & highway shock alerts, NAGRC / Community Seed Bank landraces, and PQPMC Pest IPM triage.',
+          '७५३ पालिकाको वि.सं. बाली पात्रो (६०–४,२०० मि), ३२ नार्क/SQCC जातहरू, कालीमाटीको दैनिक थोक मूल्य र राजमार्ग अवरोध, रैथाने बीउ बैंक तथा PQPMC रोग-कीरा IPM मार्गदर्शन।'
         )
       )}</p>
       <div class="hero-actions">
@@ -752,107 +762,147 @@ async function renderCalendarTab(root, ctx, calData) {
    SUB-TAB 2: KALIMATI WHOLESALE MARKETS & SUPPLY-CORRIDOR SHOCKS
    ========================================================================== */
 
+/** Draw a chart at the size it will be shown, so its text is neither tiny nor huge. */
+function chartWidth(host) {
+  return Math.max(300, Math.min(920, host.clientWidth || 500));
+}
+
 async function renderMarketsTab(root, ctx) {
   const mkt = await loadJson('./data/agriculture/kalimati_markets.json');
-  const labels = state.lang === 'ne' ? mkt.metadata.bsMonthsNe : mkt.metadata.bsMonthsEn.map((m) => m.slice(0, 3));
+  let history = null;
+  let latest = null;
+  let loadError = null;
+  try {
+    [history, latest] = await Promise.all([
+      loadSnapshot('./data/agriculture/kalimati_history.json'),
+      loadSnapshot('./data/agriculture/live_kalimati_snapshot.json'),
+    ]);
+  } catch (err) {
+    loadError = err;
+  }
+  if (!root.isConnected) return;
+
+  const monthNames = BS_MONTHS.map((m) => t(m.en, m.ne));
+  const shortMonths = BS_MONTHS.map((m) => (state.lang === 'ne' ? m.ne : m.en.slice(0, 3)));
+  const priceDate = latest?.metadata.observation_date_npt;
+  const daysOld = priceDate ? Math.floor((Date.now() + 345 * 60000 - Date.parse(priceDate)) / 86400000) : null;
 
   root.innerHTML = `
-    <div class="callout warn">
-      <strong>${escapeHtml(t('Dataset Provenance & Honesty Notice:', 'तथ्याङ्क स्रोत र पारदर्शिता सूचना:'))}</strong>
-      ${escapeHtml(t(mkt.metadata.benchmarkNotice, mkt.metadata.benchmarkNoticeNe))}
-      <div class="text-xs mt-1">
-        ${escapeHtml(t('Tracked commodities:', 'ट्र्याक गरिएका वस्तु:'))} <strong>~${formatNumber(mkt.metadata.trackedCommoditiesCount)}</strong> ·
-        ${escapeHtml(t('6-column schema:', '६-स्तम्भ ढाँचा:'))} <code>${escapeHtml(mkt.metadata.schemaColumns.join(', '))}</code> ·
-        <a href="https://kalimatimarket.gov.np" target="_blank" rel="noopener">kalimatimarket.gov.np ↗</a> ·
-        <a href="https://opendatanepal.com/dataset/kalimati-tarkari-dataset" target="_blank" rel="noopener">Open Data Nepal ↗</a>
+    ${
+      loadError
+        ? `<div class="callout danger"><strong>${escapeHtml(t('Prices could not be loaded', 'मूल्य लोड भएन'))}:</strong> ${escapeHtml(loadError.message)}</div>`
+        : `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">${escapeHtml(t('Kalimati wholesale prices', 'कालीमाटी थोक मूल्य'))}: ${escapeHtml(formatBsDate(adToBs(priceDate)))}</h2>
+          <p class="card-subtitle">
+            ${escapeHtml(t(`${latest.prices.length} commodities, as published by the market board.`, `बजार समितिले प्रकाशित गरेका ${formatNumber(latest.prices.length)} वस्तु।`))}
+            ${daysOld > 1 ? `<strong>${escapeHtml(t(`These prices are ${daysOld} days old.`, `यो मूल्य ${formatNumber(daysOld)} दिन पुरानो हो।`))}</strong>` : ''}
+            <a href="https://kalimatimarket.gov.np/price" target="_blank" rel="noopener">kalimatimarket.gov.np ↗</a>
+          </p>
+        </div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" id="btn-price-csv">⬇ ${escapeHtml(t('Today CSV', 'आजको CSV'))}</button>
+          <button type="button" class="btn btn-sm" id="btn-history-csv">⬇ ${escapeHtml(t('History CSV', 'इतिहास CSV'))}</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="price-search">${escapeHtml(t('Find a commodity', 'वस्तु खोज्नुहोस्'))}</label>
+          <input type="text" id="price-search" value="${escapeHtml(ui.priceSearch)}" placeholder="${escapeHtml(t('tomato, गोलभेडा, saag…', 'गोलभेडा, आलु, साग…'))}" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="price-sort">${escapeHtml(t('Order', 'क्रम'))}</label>
+          <select id="price-sort">
+            ${[
+              ['market', t('Market order', 'बजारको क्रम')],
+              ['up', t('Biggest rise this week', 'यो हप्ता सबैभन्दा बढी बढेको')],
+              ['down', t('Biggest fall this week', 'यो हप्ता सबैभन्दा बढी घटेको')],
+              ['cheap', t('Cheapest for the season', 'मौसमअनुसार सबैभन्दा सस्तो')],
+            ]
+              .map(([id, label]) => `<option value="${id}"${ui.priceSort === id ? ' selected' : ''}>${escapeHtml(label)}</option>`)
+              .join('')}
+          </select>
+        </div>
+      </div>
+      <div class="split-60-40">
+        <div id="price-table"></div>
+        <div id="price-detail"></div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">${escapeHtml(t('Kalimati 12-Month BS Seasonal Wholesale Curves (NPR/kg)', 'कालीमाटी १२-महिने वि.सं. थोक मूल्य वक्र (रू/केजी)'))}</h2>
+          <h2 class="card-title">${escapeHtml(t('Measured price by month (NPR/kg)', 'महिनाअनुसार वास्तविक मूल्य (रू/केजी)'))}</h2>
           <p class="card-subtitle">${escapeHtml(
             t(
-              'Click commodity chips below to compare up to 4 seasonal curves across Baisakh–Chaitra. Notice the sharp monsoon vs winter spread on perishable vegetables.',
-              'वैशाख–चैतसम्मको मौसमी मूल्य तुलना गर्न तलका ४ वटासम्म वस्तु छान्नुहोस्। तरकारीमा हिउँद र मनसुनको मूल्य अन्तर हेर्नुहोस्।'
+              `Middle value across years for each BS month, from ${history.metadata.day_count} market days since Baisakh 2079. Choose up to 4. With one chosen, the shaded band runs from the cheapest year to the dearest.`,
+              `२०७९ वैशाखदेखिका ${formatNumber(history.metadata.day_count)} बजार दिनका आधारमा हरेक महिनाको बीचको मूल्य। ४ वटासम्म छान्नुहोस्। एउटा मात्र छान्दा छायाले सबैभन्दा सस्तो र महँगो वर्षबीचको दायरा देखाउँछ।`
             )
           )}</p>
         </div>
-        <div class="flex-row">
-          <button type="button" class="btn btn-sm" id="btn-mkt-csv">⬇ CSV</button>
-          <button type="button" class="btn btn-sm" id="btn-mkt-json">⬇ JSON</button>
-        </div>
+        <button type="button" class="btn btn-sm" id="btn-mkt-csv">⬇ CSV</button>
       </div>
-
       <div class="chip-row mb-2" id="mkt-commodity-chips">
         ${mkt.commodities
           .map(
             (c) => `
-          <button type="button" class="chip${ui.selectedCommodities.includes(c.id) ? ' active' : ''}" data-cid="${escapeHtml(c.id)}">
+          <button type="button" class="chip${ui.selectedCommodities.includes(c.id) ? ' active' : ''}" aria-pressed="${ui.selectedCommodities.includes(c.id)}" data-cid="${escapeHtml(c.id)}">
             <span class="legend-swatch" style="display:inline-block;vertical-align:middle;margin-right:4px;background:${c.color}"></span>
-            ${escapeHtml(t(c.name, c.nepali))} (Avg ~${formatNumber(c.typicalAvg)})
-          </button>
-        `
+            ${escapeHtml(t(c.name, c.nepali))}
+          </button>`
           )
           .join('')}
       </div>
-
-      <div id="mkt-chart-wrap"></div>
-      <div id="mkt-selected-insights" class="grid-3 mt-2"></div>
+      <div id="mkt-chart-wrap" style="max-width:920px"></div>
     </div>
 
     <div class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title">${escapeHtml(t('Glut vs Peak Selling Opportunity Matrix (9 Benchmark Commodities)', 'सस्तो (Glut) बनाम उच्च मूल्य (Peak) बिक्री अवसर तालिका'))}</h2>
-          <p class="card-subtitle">${escapeHtml(t('Farmer marketing windows and value-addition strategies derived from seasonal wholesale spreads', 'मौसमी मूल्य अन्तरमा आधारित किसान बजार रणनीति'))}</p>
+          <h2 class="card-title">${escapeHtml(t('When each crop is cheap and dear', 'कुन बाली कहिले सस्तो, कहिले महँगो'))}</h2>
+          <p class="card-subtitle">${escapeHtml(t('From measured prices. Where the same month differs a lot between years, the season alone is a poor guide.', 'वास्तविक मूल्यबाट। एउटै महिनाको मूल्य वर्षपिच्छे धेरै फरक भए मौसम मात्र हेरेर अनुमान गर्नु ठीक हुँदैन।'))}</p>
         </div>
       </div>
-
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
               <th>${escapeHtml(t('Commodity', 'वस्तु'))}</th>
-              <th>${escapeHtml(t('Annual Avg', 'वार्षिक औसत'))}</th>
-              <th>${escapeHtml(t('Glut Window (Low)', 'सस्तो सिजन'))}</th>
-              <th>${escapeHtml(t('Peak Window (High)', 'उच्च मूल्य सिजन'))}</th>
-              <th>${escapeHtml(t('Peak / Glut Spread', 'मूल्य अन्तर'))}</th>
-              <th>${escapeHtml(t('Marketing & Off-Season Strategy', 'बजार तथा बेमौसमी रणनीति'))}</th>
+              <th>${escapeHtml(t('Cheapest month', 'सबैभन्दा सस्तो महिना'))}</th>
+              <th>${escapeHtml(t('Dearest month', 'सबैभन्दा महँगो महिना'))}</th>
+              <th class="num">${escapeHtml(t('Dear ÷ cheap', 'महँगो ÷ सस्तो'))}</th>
+              <th class="num">${escapeHtml(t('Same month, between years', 'उही महिना, वर्षबीच'))}</th>
+              <th style="min-width:280px">${escapeHtml(t('Marketing notes', 'बजार सुझाव'))}</th>
             </tr>
           </thead>
           <tbody>
             ${mkt.commodities
               .map((c) => {
-                const minP = Math.min(...c.monthlyAvgNpr);
-                const maxP = Math.max(...c.monthlyAvgNpr);
-                const spreadPct = Math.round(((maxP - minP) / minP) * 100);
+                const monthly = monthlyPrices(history, c.historyNames);
+                const season = seasonalExtremes(monthly);
+                if (!season) return '';
+                const spreads = monthly.filter((m) => m && m.years > 2).map((m) => m.high / m.low).sort((a, b) => a - b);
+                const typicalSpread = spreads[spreads.length >> 1];
                 return `
                   <tr>
-                    <td>
-                      <strong>${escapeHtml(t(c.name, c.nepali))}</strong>
-                      <div class="text-xs text-muted">${escapeHtml(c.category)} · ${escapeHtml(c.unit)}</div>
-                    </td>
-                    <td class="font-mono"><strong>NPR ${formatNumber(c.typicalAvg)}</strong></td>
-                    <td class="text-xs">
-                      <span class="badge badge-green">NPR ${formatNumber(minP)}</span>
-                      <div class="text-muted mt-1">${escapeHtml(c.glutWindow)}</div>
-                    </td>
-                    <td class="text-xs">
-                      <span class="badge badge-crimson">NPR ${formatNumber(maxP)}</span>
-                      <div class="text-muted mt-1">${escapeHtml(c.peakWindow)}</div>
-                    </td>
-                    <td class="font-mono"><span class="badge badge-amber">+${formatNumber(spreadPct)}%</span></td>
+                    <td><strong>${escapeHtml(t(c.name, c.nepali))}</strong><div class="text-xs text-muted">${escapeHtml(c.category)}</div></td>
+                    <td>${escapeHtml(monthNames[season.low.month])}<div class="text-xs text-muted">${escapeHtml(t('NPR', 'रू'))} ${formatNumber(season.low.price)}</div></td>
+                    <td>${escapeHtml(monthNames[season.high.month])}<div class="text-xs text-muted">${escapeHtml(t('NPR', 'रू'))} ${formatNumber(season.high.price)}</div></td>
+                    <td class="num">${formatNumber(season.high.price / season.low.price, 1)}×</td>
+                    <td class="num">${typicalSpread ? `${formatNumber(typicalSpread, 1)}×` : '—'}</td>
                     <td class="text-xs text-muted">${escapeHtml(t(c.farmerStrategy, c.farmerStrategyNe))}</td>
-                  </tr>
-                `;
+                  </tr>`;
               })
               .join('')}
           </tbody>
         </table>
       </div>
-    </div>
+      <p class="text-xs text-muted" style="margin:0.7rem 0 0">${escapeHtml(t(mkt.metadata.benchmarkNotice, mkt.metadata.benchmarkNoticeNe))}</p>
+    </div>`
+    }
 
     <div class="card">
       <div class="card-header">
@@ -886,52 +936,178 @@ async function renderMarketsTab(root, ctx) {
     </div>
   `;
 
-  const chartWrap = root.querySelector('#mkt-chart-wrap');
-  const insightsWrap = root.querySelector('#mkt-selected-insights');
+  root.querySelector('#btn-goto-landslide').addEventListener('click', () => {
+    ctx.navigate('monsoon', 'landslide');
+  });
+  if (loadError) return;
 
-  function updateMarketChart() {
-    const selected = mkt.commodities.filter((c) => ui.selectedCommodities.includes(c.id));
-    const activeList = selected.length ? selected : [mkt.commodities[0]];
+  // 1. Today's prices, with how unusual each one is
+  const { month: bsMonthNumber, year: thisYear } = adToBs(priceDate);
+  const bsMonthNow = bsMonthNumber - 1;
+  const rows = latest.prices.map((p) => {
+    const usual = monthlyPrices(history, [p.commodity], thisYear)[bsMonthNow];
+    return {
+      ...p,
+      week: priceChange(history, p.commodity, 7),
+      usual,
+      // Only call something cheap or dear when there are other years to compare with.
+      vsUsual: usual && usual.years > 2 ? ((p.avg_price - usual.median) / usual.median) * 100 : null,
+    };
+  });
+  const pct = (value) =>
+    value === null || value === undefined
+      ? '<span class="text-muted">—</span>'
+      : Math.round(value) === 0
+        ? '0%'
+        : `<span class="${value > 0 ? 'pct-up' : 'pct-down'}">${value > 0 ? '▲' : '▼'} ${formatNumber(Math.abs(value))}%</span>`;
+  const unitLabel = (unit) =>
+    ({ kg: t('kg', 'केजी'), dozen: t('dozen', 'दर्जन'), piece: t('piece', 'गोटा') })[unit] || unit;
+  const nameOf = (p) => t(p.commodity_en || p.commodity, p.commodity);
 
-    const series = activeList.map((c) => ({
-      name: t(c.name, c.nepali),
-      color: c.color,
-      values: c.monthlyAvgNpr,
-      fill: activeList.length === 1,
-    }));
+  const tableHost = root.querySelector('#price-table');
+  const detailHost = root.querySelector('#price-detail');
 
-    const referenceLines =
-      activeList.length === 1
-        ? [{ value: activeList[0].typicalAvg, label: `${t('Annual Avg', 'वार्षिक औसत')}: NPR ${activeList[0].typicalAvg}/kg`, color: activeList[0].color }]
-        : [];
-
-    chartWrap.innerHTML = renderLineChart({
-      labels,
-      series,
-      referenceLines,
-      height: 270,
-      yLabel: t('Wholesale NPR/kg', 'थोक मूल्य रू/केजी'),
-      unit: '',
+  function paintPrices() {
+    const query = ui.priceSearch.trim().toLowerCase();
+    let list = rows.filter((r) => !query || `${r.commodity} ${r.commodity_en || ''}`.toLowerCase().includes(query));
+    const by = (key, direction) => (a, b) => (key(a) === null) - (key(b) === null) || direction * (key(a) - key(b));
+    if (ui.priceSort === 'up') list = [...list].sort(by((r) => r.week?.pct ?? null, -1));
+    if (ui.priceSort === 'down') list = [...list].sort(by((r) => r.week?.pct ?? null, 1));
+    if (ui.priceSort === 'cheap') list = [...list].sort(by((r) => r.vsUsual, 1));
+    const shown = query || ui.priceShowAll ? list : list.slice(0, 14);
+    tableHost.innerHTML = !list.length
+      ? `<div class="empty-state">${escapeHtml(t('No commodity matches that search.', 'खोजसँग मिल्ने वस्तु छैन।'))}</div>`
+      : `
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(t('Commodity', 'वस्तु'))}</th>
+              <th class="num">${escapeHtml(t('Average, NPR', 'औसत, रू'))}</th>
+              <th class="num">${escapeHtml(t('Low–high', 'न्यून–उच्च'))}</th>
+              <th class="num">${escapeHtml(t('In a week', 'एक हप्तामा'))}</th>
+              <th class="num">${escapeHtml(t(`Against a usual ${monthNames[bsMonthNow]}`, `सामान्य ${monthNames[bsMonthNow]}को तुलनामा`))}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${shown
+              .map(
+                (r) => `
+              <tr data-row="${escapeHtml(r.commodity)}" aria-selected="${r.commodity === ui.priceFocus}">
+                <td><button type="button" class="link-btn">${escapeHtml(nameOf(r))}</button></td>
+                <td class="num"><strong>${formatNumber(r.avg_price, r.avg_price % 1 ? 1 : 0)}</strong> <span class="text-xs text-muted">/${escapeHtml(unitLabel(r.unit))}</span></td>
+                <td class="num">${formatNumber(r.min_price)}–${formatNumber(r.max_price)}</td>
+                <td class="num">${pct(r.week?.pct)}</td>
+                <td class="num">${pct(r.vsUsual)}</td>
+              </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+      ${list.length > shown.length ? `<button type="button" class="btn btn-sm mt-1" id="btn-price-all">${escapeHtml(t(`Show all ${list.length}`, `सबै ${formatNumber(list.length)} देखाउनुहोस्`))}</button>` : ''}
+    `;
+    tableHost.querySelector('#btn-price-all')?.addEventListener('click', () => {
+      ui.priceShowAll = true;
+      paintPrices();
     });
-
-    insightsWrap.innerHTML = activeList
-      .map((c) => {
-        const minP = Math.min(...c.monthlyAvgNpr);
-        const maxP = Math.max(...c.monthlyAvgNpr);
-        return `
-          <div style="border:1px solid var(--border);border-top:3px solid ${c.color};border-radius:var(--radius-sm);padding:0.75rem 0.85rem;background:var(--surface-elevated)">
-            <div class="flex-between">
-              <strong>${escapeHtml(t(c.name, c.nepali))}</strong>
-              <span class="font-mono text-xs">NPR ${formatNumber(minP)}–${formatNumber(maxP)}</span>
-            </div>
-            <div class="text-xs text-muted mt-1"><strong>${escapeHtml(t('Supply Belt:', 'आपूर्ति क्षेत्र:'))}</strong> ${escapeHtml(c.supplyCorridors)}</div>
-            <div class="text-xs mt-1">${escapeHtml(t(c.farmerStrategy, c.farmerStrategyNe))}</div>
-          </div>
-        `;
-      })
-      .join('');
+    tableHost.querySelectorAll('[data-row]').forEach((tr) => {
+      tr.addEventListener('click', () => {
+        ui.priceFocus = tr.dataset.row;
+        tableHost.querySelectorAll('[data-row]').forEach((el) => el.setAttribute('aria-selected', String(el === tr)));
+        paintDetail();
+        if (window.matchMedia('(max-width: 980px)').matches) detailHost.scrollIntoView({ block: 'nearest' });
+      });
+    });
   }
 
+  function paintDetail() {
+    const row = rows.find((r) => r.commodity === ui.priceFocus) || rows[0];
+    const values = history.commodities[row.commodity].avg;
+    const points = history.dates
+      .map((date, i) => ({ date, value: values[i], title: formatBsDate(adToBs(date)).replace(/ \(.*\)$/, '') }))
+      .filter((p) => p.value !== null);
+    const firstYear = adToBs(history.dates[0]).year;
+    const lastYear = adToBs(history.dates[history.dates.length - 1]).year;
+    const ticks = [];
+    for (let y = firstYear; y <= lastYear; y++) {
+      ticks.push({ date: bsToAd(y, 1, 1), label: state.lang === 'ne' ? toDevanagariDigits(y) : `${y} BS` });
+    }
+    detailHost.innerHTML = `
+      <h3 style="margin-bottom:0.15rem">${escapeHtml(nameOf(row))}</h3>
+      <p class="text-sm" style="margin-bottom:0.4rem">${escapeHtml(t(row.commodity, row.commodity_en || ''))} · ${escapeHtml(t('NPR per', 'रू प्रति'))} ${escapeHtml(unitLabel(row.unit))}</p>
+      ${renderTimeSeriesChart({
+        points,
+        ticks,
+        color: 'var(--monsoon)',
+        width: chartWidth(detailHost),
+        label: t(`Wholesale price of ${nameOf(row)} over time`, `${nameOf(row)} को थोक मूल्य`),
+        unit: ' NPR',
+      })}
+      <p class="text-xs text-muted" style="margin:0.4rem 0 0">
+        ${escapeHtml(t('About one day a week in earlier years, every market day recently.', 'अघिल्ला वर्षमा हप्ताको करिब एक दिन, हालका महिनामा हरेक बजार दिन।'))}
+        ${
+          row.usual && row.usual.years > 2
+            ? escapeHtml(
+                t(
+                  `In the ${row.usual.years} earlier years on record, it averaged ${formatNumber(row.usual.low)} to ${formatNumber(row.usual.high)} NPR in ${monthNames[bsMonthNow]}.`,
+                  `अघिल्ला ${formatNumber(row.usual.years)} वर्षमा ${monthNames[bsMonthNow]} महिनाको औसत रू ${formatNumber(row.usual.low)} देखि ${formatNumber(row.usual.high)} सम्म छ।`
+                )
+              )
+            : ''
+        }
+      </p>
+    `;
+  }
+
+  paintPrices();
+  paintDetail();
+  root.querySelector('#price-search').addEventListener('input', (e) => {
+    ui.priceSearch = e.target.value;
+    paintPrices();
+  });
+  root.querySelector('#price-sort').addEventListener('change', (e) => {
+    ui.priceSort = e.target.value;
+    paintPrices();
+  });
+  root.querySelector('#btn-price-csv').addEventListener('click', () => {
+    downloadCSV(`kalimati_prices_${priceDate}.csv`, latest.prices, latest.metadata.schema);
+  });
+  root.querySelector('#btn-history-csv').addEventListener('click', () => {
+    const out = [];
+    for (const [name, entry] of Object.entries(history.commodities)) {
+      entry.avg.forEach((value, i) => {
+        if (value !== null) {
+          const bs = adToBs(history.dates[i]);
+          out.push({ date_ad: history.dates[i], date_bs: bs.isoBs, commodity: name, commodity_en: entry.en, unit: entry.unit, avg_price_npr: value });
+        }
+      });
+    }
+    out.sort((a, b) => a.date_ad.localeCompare(b.date_ad));
+    downloadCSV('kalimati_price_history.csv', out);
+  });
+
+  // 2. Measured seasonal curves
+  const chartWrap = root.querySelector('#mkt-chart-wrap');
+  function updateMarketChart() {
+    const active = mkt.commodities.filter((c) => ui.selectedCommodities.includes(c.id));
+    const curves = active.map((c) => ({ c, monthly: monthlyPrices(history, c.historyNames) }));
+    const only = curves.length === 1 ? curves[0] : null;
+    chartWrap.innerHTML = renderLineChart({
+      labels: shortMonths,
+      series: curves.map(({ c, monthly }) => ({
+        name: t(c.name, c.nepali),
+        color: c.color,
+        values: monthly.map((m) => (m ? Math.round(m.median) : NaN)),
+      })),
+      band: only
+        ? { low: only.monthly.map((m) => (m ? m.low : NaN)), high: only.monthly.map((m) => (m ? m.high : NaN)), color: only.c.color }
+        : null,
+      width: chartWidth(chartWrap),
+      height: 270,
+      yLabel: t('Wholesale NPR/kg', 'थोक मूल्य रू/केजी'),
+    });
+  }
   updateMarketChart();
 
   root.querySelectorAll('#mkt-commodity-chips .chip').forEach((chip) => {
@@ -945,37 +1121,29 @@ async function renderMarketsTab(root, ctx) {
         ui.selectedCommodities = [...ui.selectedCommodities.slice(-3), id];
       }
       root.querySelectorAll('#mkt-commodity-chips .chip').forEach((c) => {
-        c.classList.toggle('active', ui.selectedCommodities.includes(c.dataset.cid));
+        const on = ui.selectedCommodities.includes(c.dataset.cid);
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', String(on));
       });
       updateMarketChart();
     });
   });
 
-  root.querySelector('#btn-goto-landslide').addEventListener('click', () => {
-    ctx.navigate('monsoon', 'landslide');
-  });
-
-  const exportRows = mkt.commodities.map((c) => {
-    const row = {
-      id: c.id,
-      commodity: c.name,
-      nepali: c.nepali,
-      unit: c.unit,
-      annualAvgNpr: c.typicalAvg,
-      glutWindow: c.glutWindow,
-      peakWindow: c.peakWindow,
-    };
-    mkt.metadata.bsMonthsEn.forEach((m, i) => {
-      row[m] = c.monthlyAvgNpr[i];
-    });
-    return row;
-  });
-
   root.querySelector('#btn-mkt-csv').addEventListener('click', () => {
-    downloadCSV('nepal_kalimati_seasonal_benchmarks.csv', exportRows);
-  });
-  root.querySelector('#btn-mkt-json').addEventListener('click', () => {
-    downloadJSON('nepal_kalimati_seasonal_benchmarks.json', mkt);
+    downloadCSV(
+      'kalimati_measured_price_by_bs_month.csv',
+      mkt.commodities.flatMap((c) =>
+        monthlyPrices(history, c.historyNames).map((m, i) => ({
+          commodity: c.name,
+          commodity_ne: c.nepali,
+          bs_month: BS_MONTHS[i].en,
+          median_npr: m ? m.median.toFixed(1) : '',
+          cheapest_year_npr: m ? m.low.toFixed(1) : '',
+          dearest_year_npr: m ? m.high.toFixed(1) : '',
+          years: m ? m.years : 0,
+        }))
+      )
+    );
   });
 }
 

@@ -11,18 +11,18 @@
     "license": "CC-BY-4.0",
     "citations": [
       {
-        "authors": "Devkota, K., Dos Santos, C. F., & Blochtein, B.",
+        "authors": "Devkota, K., dos Santos, C. F., Ferreira, A. B., & Timberlake, T. P.",
         "year": 2024,
-        "title": "Economic valuation and nutritional contribution of animal pollination in Nepal",
+        "title": "Assessing the economic and nutritional value of pollination services in Nepal",
         "journal": "Scientific Reports 14:25037",
         "doi": "10.1038/s41598-024-75584-x",
-        "highlight": "Animal pollination contributes US $477M/yr (~9–10% of Nepal's AGDP) and supplies 40% of plant-based Vitamin A and 14% of Vitamin C nationally."
+        "highlight": "Animal pollination contributes US $477M/yr (9% of Nepal's agricultural revenue) and supplies 40% of plant-based Vitamin A and 14% of Vitamin C nationally."
       },
       {
         "authors": "Timberlake, T. P., et al.",
         "year": 2026,
-        "title": "Insect pollination drives smallholder income and micronutrient security in mountain farming systems (Jumla, Karnali)",
-        "journal": "Nature",
+        "title": "Pollinators support the nutrition and income of vulnerable communities",
+        "journal": "Nature 654: 683–688",
         "doi": "10.1038/s41586-026-10421-x",
         "highlight": "In Jumla (Karnali), insect pollinators generate 44% of smallholder farm income and >20% of dietary Vitamin A, folate, and Vitamin E; up to 70% of Karnali crops depend on animal pollinators."
       },
@@ -31,7 +31,7 @@
         "year": 2002,
         "title": "Warning Signals from the Apple Valleys of the Hindu Kush-Himalayas: Productivity Concerns and Pollination Problems",
         "journal": "ICIMOD, Kathmandu",
-        "doi": "10.53055/ICIMOD.373",
+        "doi": "10.53055/icimod.395",
         "highlight": "First regional evidence of apple pollination deficits across HKH mountain valleys (including Mustang & Jumla) driven by wild pollinator loss and improper pesticide use."
       }
     ]

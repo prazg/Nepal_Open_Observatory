@@ -3,6 +3,7 @@
  * Pillar 3: Monsoon, Weather & Mountain Hazards Hub
  *
  * Sub-tabs:
+ *  0. live         — River gauges, rain gauges, fires and incidents now (see livewatch.js)
  *  1. monsoon      — DHM 1991–2020 Normals, 4 River Basins, Live Open-Meteo + GloFAS, Asar 15 Ropai Calculator
  *  2. fire         — Pre-Monsoon Dadhelo Wildfires, Bimodal Haze/PM2.5, Live Open-Meteo CAMS AQI, NASA FIRMS & OpenAQ
  *  3. landslide    — Dahal & Hasegawa (2008) Log-Log I-D Interactive Simulator, 6 Highway Corridors, Live BIPAD & NASA COOLR
@@ -29,13 +30,14 @@ import {
 } from '../core/nepalCore.js';
 
 import { createNepalMap } from '../core/mapEngine.js';
+import { renderLiveWatchTab } from './livewatch.js';
 import {
   renderLineChart,
   renderBarChart,
   renderLandslideIDChart,
 } from '../core/charts.js';
 
-const VALID_TABS = ['monsoon', 'fire', 'landslide', 'microclimate'];
+const VALID_TABS = ['live', 'monsoon', 'fire', 'landslide', 'microclimate'];
 
 const BASIN_FILL_COLORS = {
   Koshi: 'rgba(15, 110, 140, 0.30)',
@@ -126,7 +128,7 @@ function buildDistrictToBasinLookup(districtBasinMap) {
 /* ---------- Main Exported Entrypoint ---------- */
 
 export async function renderMonsoonHub(container, ctx = {}) {
-  const activeTab = VALID_TABS.includes(ctx.subTab) ? ctx.subTab : 'monsoon';
+  const activeTab = VALID_TABS.includes(ctx.subTab) ? ctx.subTab : 'live';
 
   const [hydroData, fireData, landslideData, microData] = await Promise.all([
     loadJson('./data/monsoon/monsoon_hydrology.json'),
@@ -145,40 +147,16 @@ export async function renderMonsoonHub(container, ctx = {}) {
   const lensHint = getLensHint();
 
   const tabs = [
+    { id: 'live', icon: '📡', en: 'Live Watch', ne: 'लाइभ वाच' },
     { id: 'monsoon', icon: '🌧', en: 'Monsoon & River Basins', ne: 'मनसुन र नदी बेसिन' },
     { id: 'fire', icon: '🔥', en: 'Wildfire (Dadhelo) & AQI', ne: 'डढेलो र वायु गुणस्तर' },
     { id: 'landslide', icon: '⛰', en: 'Landslides & Highways', ne: 'पहिरो र राजमार्ग' },
     { id: 'microclimate', icon: '❄', en: 'Microclimate & Cryosphere', ne: 'सूक्ष्म जलवायु र हिमनदी' },
   ];
 
-  container.innerHTML = `
-    <section class="hero-banner" aria-label="${escapeHtml(t('Monsoon, Weather and Mountain Hazards', 'मनसुन, मौसम र हिमाली विपद्'))}">
-      <div class="hero-eyebrow">
-        <span>🌧 ${escapeHtml(t('DHM 1991–2020 Normals · Live Open-Meteo & Hazard Observatory', 'DHM १९९१–२०२० सामान्य मान · प्रत्यक्ष मौसम र विपद् वेधशाला'))}</span>
-      </div>
-      <h1>${escapeHtml(t('Monsoon, Weather & Mountain Hazards', 'मनसुन, मौसम र हिमाली विपद्'))}</h1>
-      <p>
-        ${escapeHtml(
-          t(
-            'Integrated hydro-meteorological, wildfire, landslide, and Himalayan cryosphere intelligence for Nepal — pairing verified DHM & ICIMOD scientific baselines with keyless live forecasts, GloFAS discharge, CAMS air quality, and interactive hazard models.',
-            'नेपालका लागि एकीकृत जलवायु, बाढी, डढेलो, पहिरो र हिमाली हिमनदी वेधशाला — प्रमाणित DHM र ICIMOD आधारभूत तथ्याङ्कलाई प्रत्यक्ष Open-Meteo, GloFAS प्रवाह, वायु गुणस्तर र अन्तरक्रियात्मक जोखिम मोडलसँग जोडिएको छ।'
-          )
-        )}
-      </p>
-      <div class="hero-actions">
-        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;padding:0.32rem 0.72rem">
-          ☎ ${escapeHtml(t('DHM Flood Hotline: 1155 (Toll-Free)', 'DHM बाढी हटलाइन: ११५५ (निःशुल्क)'))}
-        </span>
-        ${bsSeason ? `<span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;padding:0.32rem 0.72rem">📅 ${escapeHtml(bsSeason)}</span>` : ''}
-        <a class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#162127;border:none" href="https://hydrology.gov.np/" target="_blank" rel="noopener">
-          ${escapeHtml(t('DHM Flood Portal ↗', 'DHM बाढी पोर्टल ↗'))}
-        </a>
-        <a class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)" href="https://bipadportal.gov.np/" target="_blank" rel="noopener">
-          ${escapeHtml(t('BIPAD Portal (NDRRMA) ↗', 'बिपद पोर्टल ↗'))}
-        </a>
-      </div>
-    </section>
-
+  // Climate normals and reading advice. Left out of Live Watch, where someone may be
+  // checking a river on a phone and current readings should come first.
+  const baselineHtml = `
     <section class="kpi-grid" aria-label="${escapeHtml(t('National Hydro-Climate Key Indicators', 'राष्ट्रिय जलवायु प्रमुख सूचकहरू'))}">
       <div class="kpi-card teal">
         <div class="kpi-label">${escapeHtml(t('Normal Onset', 'सामान्य आगमन'))}</div>
@@ -217,6 +195,37 @@ export async function renderMonsoonHub(container, ctx = {}) {
         ? `<div class="callout science"><strong>${escapeHtml(t('Active Audience Lens', 'सक्रिय दृष्टिकोण'))}:</strong> ${escapeHtml(t(lensHint.en, lensHint.ne))}</div>`
         : ''
     }
+  `;
+
+  container.innerHTML = `
+    <section class="hero-banner${activeTab === 'live' ? ' compact' : ''}" aria-label="${escapeHtml(t('Monsoon, Weather and Mountain Hazards', 'मनसुन, मौसम र हिमाली विपद्'))}">
+      <div class="hero-eyebrow">
+        <span>🌧 ${escapeHtml(t('DHM 1991–2020 Normals · Live Open-Meteo & Hazard Observatory', 'DHM १९९१–२०२० सामान्य मान · प्रत्यक्ष मौसम र विपद् वेधशाला'))}</span>
+      </div>
+      <h1>${escapeHtml(t('Monsoon, Weather & Mountain Hazards', 'मनसुन, मौसम र हिमाली विपद्'))}</h1>
+      <p>
+        ${escapeHtml(
+          t(
+            'Integrated hydro-meteorological, wildfire, landslide, and Himalayan cryosphere intelligence for Nepal — pairing verified DHM & ICIMOD scientific baselines with keyless live forecasts, GloFAS discharge, CAMS air quality, and interactive hazard models.',
+            'नेपालका लागि एकीकृत जलवायु, बाढी, डढेलो, पहिरो र हिमाली हिमनदी वेधशाला — प्रमाणित DHM र ICIMOD आधारभूत तथ्याङ्कलाई प्रत्यक्ष Open-Meteo, GloFAS प्रवाह, वायु गुणस्तर र अन्तरक्रियात्मक जोखिम मोडलसँग जोडिएको छ।'
+          )
+        )}
+      </p>
+      <div class="hero-actions">
+        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;padding:0.32rem 0.72rem">
+          ☎ ${escapeHtml(t('DHM Flood Hotline: 1155 (Toll-Free)', 'DHM बाढी हटलाइन: ११५५ (निःशुल्क)'))}
+        </span>
+        ${bsSeason ? `<span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;padding:0.32rem 0.72rem">📅 ${escapeHtml(bsSeason)}</span>` : ''}
+        <a class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#162127;border:none" href="https://hydrology.gov.np/" target="_blank" rel="noopener">
+          ${escapeHtml(t('DHM Flood Portal ↗', 'DHM बाढी पोर्टल ↗'))}
+        </a>
+        <a class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35)" href="https://bipadportal.gov.np/" target="_blank" rel="noopener">
+          ${escapeHtml(t('BIPAD Portal (NDRRMA) ↗', 'बिपद पोर्टल ↗'))}
+        </a>
+      </div>
+    </section>
+
+    ${activeTab === 'live' ? '' : baselineHtml}
 
     <nav class="subnav" role="tablist" aria-label="${escapeHtml(t('Monsoon & Hazards Modules', 'मनसुन र विपद् खण्डहरू'))}">
       ${tabs
@@ -246,12 +255,14 @@ export async function renderMonsoonHub(container, ctx = {}) {
 
   const panel = container.querySelector('#monsoon-subtab-panel');
 
-  if (activeTab === 'monsoon') {
+  if (activeTab === 'live') {
+    await renderLiveWatchTab(panel);
+  } else if (activeTab === 'monsoon') {
     await renderMonsoonHydrologyTab(panel, hydroData);
   } else if (activeTab === 'fire') {
     await renderFireAqiTab(panel, fireData);
   } else if (activeTab === 'landslide') {
-    await renderLandslideHighwayTab(panel, landslideData);
+    await renderLandslideHighwayTab(panel, landslideData, ctx);
   } else if (activeTab === 'microclimate') {
     await renderMicroclimateCryosphereTab(panel, microData);
   }
@@ -919,11 +930,12 @@ async function renderFireAqiTab(panel, data) {
           </div>
         </div>
 
-        <pre class="text-xs" style="margin-bottom:0"><code># Filter NASA FIRMS 24h CSV to Nepal BBOX (26.35–30.45°N, 80.06–88.20°E)
+        <pre class="text-xs" style="margin-bottom:0"><code># NASA FIRMS 24h CSV, cut to the rectangle around Nepal. This still includes parts of
+# India and Tibet; clip to data/geo/nepal_outline.json for Nepal alone.
 import pandas as pd
 df = pd.read_csv("${escapeHtml(data.openFeeds.nasaFirms24hCsv[0].url)}")
 nepal = df[(df.latitude.between(26.347, 30.447)) & (df.longitude.between(80.058, 88.201))]
-print(f"Active 24h VIIRS hotspots in Nepal: {len(nepal)}")</code></pre>
+print(f"24h VIIRS detections in and around Nepal: {len(nepal)}")</code></pre>
       </div>
     </div>
 
@@ -1124,10 +1136,9 @@ print(f"Active 24h VIIRS hotspots in Nepal: {len(nepal)}")</code></pre>
    SUB-TAB 3: LANDSLIDE THRESHOLDS (DAHAL & HASEGAWA 2008) & HIGHWAY CORRIDORS
    ========================================================================== */
 
-async function renderLandslideHighwayTab(panel, data) {
-  const issueHref = generateGitHubIssueUrl('road_hazard.yml', '[Road Hazard] Nepal Highway Landslide / Blockage Report', {
-    corridor: 'Prithvi / BP / Narayangadh-Mugling / Araniko / Karnali / Siddhartha',
-    rainfall_24h_mm: String(uiState.stormRainMm),
+async function renderLandslideHighwayTab(panel, data, ctx) {
+  const issueHref = generateGitHubIssueUrl('landslide-road-report.yml', '[Landslide/Road] ', {
+    bs_date: ctx.bsToday?.isoBs ? `${ctx.bsToday.isoBs} BS` : '',
   });
 
   panel.innerHTML = `
@@ -1328,7 +1339,7 @@ async function renderLandslideHighwayTab(panel, data) {
           <strong>${
             exceeded
               ? `⚠ ${escapeHtml(t('HIGH LANDSLIDE EXCEEDANCE ZONE', 'उच्च पहिरो जोखिम क्षेत्र पार'))} (${ratio.toFixed(2)}×)`
-              : `✓ ${escapeHtml(t('BELOW REGIONAL THRESHOLD', 'क्षेत्रीय पहिरो सीमा भित्र (सुरक्षित)'))} (${ratio.toFixed(2)}×)`
+              : `✓ ${escapeHtml(t('BELOW REGIONAL THRESHOLD', 'क्षेत्रीय पहिरो सीमाभन्दा कम'))} (${ratio.toFixed(2)}×)`
           }</strong>
           <span class="badge ${exceeded ? 'badge-crimson' : 'badge-green'}">I = ${intensity.toFixed(2)} mm/h vs I_crit = ${critI.toFixed(2)} mm/h</span>
         </div>
@@ -1527,7 +1538,7 @@ async function renderLandslideHighwayTab(panel, data) {
   panel.querySelector('#btn-fetch-bipad').addEventListener('click', async () => {
     feedBox.innerHTML = `<div class="callout">${escapeHtml(t('Connecting to Nepal NDRRMA BIPAD Portal API…', 'नेपाल बिपद पोर्टल (BIPAD) एपीआई जडान हुँदैछ…'))}</div>`;
     try {
-      const res = await fetchBipadNepal('incident', 'limit=12&ordering=-incidentOn');
+      const res = await fetchBipadNepal('incident', 'limit=12&ordering=-incident_on');
       const items = Array.isArray(res) ? res : res?.results || [];
       uiState.bipadCache = items;
       if (!items.length) {

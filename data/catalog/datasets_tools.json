@@ -215,7 +215,7 @@
       "name": "OpenDataNepal Kalimati Tarkari Wholesale Price Dataset",
       "category": "Agriculture & Markets",
       "url": "https://opendatanepal.com/dataset/kalimati-tarkari-dataset",
-      "endpoint": "https://opendatanepal.com/api/3/action/package_show?id=kalimati-tarkari-dataset",
+      "endpoint": "https://opendatanepal.com/dataset/kalimati-tarkari-dataset",
       "format": "CSV / CKAN JSON",
       "license": "Open / Public Data (KFVMDB origin)",
       "auth": "None",
@@ -376,8 +376,8 @@
       "license": "Government Open Disaster Data",
       "auth": "None",
       "corsBrowser": "Yes",
-      "description": "National Disaster Risk Reduction and Management Authority (NDRRMA) Building Information Platform Against Disaster exposing live keyless endpoints for /incident/, /river/, /rain/, /alert/, and /earthquake/.",
-      "caveat": "Incident counts depend on local authority verification lag; paginate carefully (limit/offset) and handle occasional monsoon-peak server timeouts gracefully."
+      "description": "National Disaster Risk Reduction and Management Authority (NDRRMA) Building Information Platform Against Disaster exposing keyless endpoints for /incident/, /river-stations/ and /rain-stations/ (current gauge readings), /alert/, and /earthquake/.",
+      "caveat": "Use /river-stations/ and /rain-stations/, not /river/ and /rain/, whose first page is from 2020, and check each reading's time. Incident counts depend on local authority verification lag; paginate carefully (limit/offset) and handle occasional monsoon-peak server timeouts gracefully."
     },
     {
       "id": "haz-open-meteo",
@@ -423,13 +423,13 @@
       "name": "NASA FIRMS — Active Fire 24h South Asia CSVs & Area API",
       "category": "Monsoon, Weather & Hazards",
       "url": "https://firms.modaps.eosdis.nasa.gov/",
-      "endpoint": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_Asia_24h.csv",
+      "endpoint": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_Asia_24h.csv",
       "format": "CSV / GeoJSON / WMS",
       "license": "Public Domain (NASA EOSDIS)",
       "auth": "None",
       "corsBrowser": "No/CI-Only",
       "description": "Near-real-time VIIRS 375m and MODIS 1km thermal anomaly detections tracking pre-monsoon (Chaitra–Jestha) forest fires and agricultural residue burning across Nepal.",
-      "caveat": "Public 24h South Asia CSV files are keyless (ideal for daily CI sync filtered to Nepal's bbox), whereas the FIRMS Area API requires a free MAP_KEY; cloud cover and deep valley terrain can mask small understory fires."
+      "caveat": "Public 24h South Asia CSV files are keyless (ideal for a daily CI sync clipped to Nepal's border), whereas the FIRMS Area API requires a free MAP_KEY; cloud cover and deep valley terrain can mask small understory fires."
     },
     {
       "id": "haz-openaq-v3",
@@ -485,15 +485,15 @@
     },
     {
       "id": "bio-inaturalist-api",
-      "name": "iNaturalist API v1 (Nepal place_id=6681)",
+      "name": "iNaturalist API v1 (Nepal place_id=7335)",
       "category": "Biodiversity & Bioacoustics",
       "url": "https://www.inaturalist.org/places/nepal",
-      "endpoint": "https://api.inaturalist.org/v1/observations?place_id=6681&quality_grade=research",
+      "endpoint": "https://api.inaturalist.org/v1/observations?place_id=7335&quality_grade=research",
       "format": "JSON REST API",
       "license": "Per-observation CC / All Rights Reserved",
       "auth": "None",
       "corsBrowser": "Yes",
-      "description": "Keyless, CORS-enabled citizen-science biodiversity API for Nepal (place_id=6681) supporting Birds (taxon_id=3), Lepidoptera (47157), Butterflies (47224), flora, and phenology annotations.",
+      "description": "Keyless, CORS-enabled citizen-science biodiversity API for Nepal (place_id=7335) supporting Birds (taxon_id=3), Lepidoptera (47157), Butterflies (47224), flora, and phenology annotations.",
       "caveat": "Observe iNaturalist fair-use rate limits (~60 requests/min); Threatened species coordinates are automatically obscured (~0.2° bounding box) to prevent poaching."
     },
     {
@@ -654,16 +654,16 @@
     },
     {
       "id": "tool-opendatanepal-ckan",
-      "name": "OpenDataNepal CKAN API v3",
+      "name": "OpenDataNepal Catalogue",
       "category": "Calendar & Civic-Tech Tools",
       "url": "https://opendatanepal.com/",
-      "endpoint": "https://opendatanepal.com/api/3/action/package_list",
-      "format": "JSON REST API (CKAN v3)",
+      "endpoint": "https://opendatanepal.com/",
+      "format": "Web catalogue (CSV / XLSX / PDF downloads)",
       "license": "Varies per dataset (predominantly CC BY / Open)",
       "auth": "None",
       "corsBrowser": "No/CI-Only",
-      "description": "Nepal's premier civic open-data catalog operated by Open Knowledge Nepal, exposing hundreds of public datasets via standard CKAN v3 Action API endpoints.",
-      "caveat": "Browser CORS headers vary across resource downloads; query CKAN APIs in CI pipelines or Python research scripts and inspect individual package license_id fields."
+      "description": "Nepal's premier civic open-data catalog operated by Open Knowledge Nepal, listing hundreds of public datasets for download.",
+      "caveat": "Its CKAN API (/api/3/action/) returned 404 when checked in December 2026, so use the website. Check the licence of each dataset."
     },
     {
       "id": "tool-nepalmap",
@@ -747,13 +747,13 @@
       "id": "sci-shrestha-ranjitkar-phenology",
       "name": "Shrestha et al. (2012) & Ranjitkar et al. (2013) — Himalayan Phenology Benchmarks",
       "category": "Scientific Benchmarks & DOIs",
-      "url": "https://scholar.google.com/scholar?q=Shrestha+2012+Ranjitkar+2013+Himalaya+phenology+Rhododendron",
-      "endpoint": "https://scholar.google.com/scholar?q=Ranjitkar+2013+Rhododendron+Nepal+phenology",
+      "url": "https://doi.org/10.1371/journal.pone.0036741",
+      "endpoint": "https://doi.org/10.1007/s00484-012-0548-4",
       "format": "Peer-Reviewed Phenology Studies",
       "license": "Academic Literature",
       "auth": "None",
       "corsBrowser": "N/A",
-      "description": "Benchmark studies quantifying elevation-dependent warming, advancing start-of-season greening, and earlier spring flowering of Himalayan Rhododendron (Lali Gurans) across Nepal's altitudinal gradients.",
+      "description": "Satellite evidence of 1.5 °C warming and a growing season starting 4.7 days earlier across the Himalayas from 1982 to 2006, and field evidence from Kanchenjunga and Gaoligong that winter temperature is the strongest control on Rhododendron arboreum flowering.",
       "caveat": "Satellite NDVI start-of-season and ground-observed Rhododendron bloom dates respond differently to winter precipitation deficits versus spring warming."
     },
     {

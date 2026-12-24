@@ -53,11 +53,11 @@ This Markdown catalog mirrors the machine-readable JSON registry at [`data/catal
 | Resource | Format | License | Auth | CORS | Endpoint / URL | Key Caveat |
 | --- | --- | --- | --- | --- | --- | --- |
 | **DHM (`dhm.gov.np` / `hydrology.gov.np`)** | Telemetry Portal | GoN Public Hazard | None | No/CI-Only | `https://hydrology.gov.np/` | Missing consistent browser CORS headers; historical station archives gated. |
-| **BIPAD Portal API v1 (NDRRMA)** | JSON REST API | GoN Open Disaster | None | Yes | `https://bipadportal.gov.np/api/v1/` | Incident counts lag local verification; handle peak-monsoon latency. |
+| **BIPAD Portal API v1 (NDRRMA)** | JSON REST API | GoN Open Disaster | None | Yes | `https://bipadportal.gov.np/api/v1/` | Use `/river-stations/` and `/rain-stations/` for current gauges; `/river/` and `/rain/` start in 2020. Incident counts lag local verification. |
 | **Open-Meteo Suite (Forecast/ERA5/GloFAS/Elevation/AQI)** | JSON REST API | CC BY 4.0 | None | Yes | `https://api.open-meteo.com/v1/forecast` | Coarse ERA5 grids **overestimate rainfall** in rain-shadow Jomsom/Mustang. |
 | **CHIRPS v3.0 Gridded Rainfall** | GeoTIFF / NetCDF (0.05°) | Public Domain | None | No/CI-Only | `https://data.chc.ucsb.edu/products/CHIRPS/v3.0/` | Can underestimate extreme localized Himalayan cloudbursts (>150 mm/day). |
 | **NASA POWER Agroclimatology API** | JSON / CSV / NetCDF | Public Domain | None | Yes | `https://power.larc.nasa.gov/api/temporal/daily/point` | Coarse 0.5°×0.625° MERRA-2 grid requires lapse-rate elevation correction. |
-| **NASA FIRMS South Asia 24h CSV & Area API** | CSV / GeoJSON / WMS | Public Domain | None | No/CI-Only | `https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_Asia_24h.csv` | 24h CSV is keyless (Area API needs free MAP_KEY); clouds mask small fires. |
+| **NASA FIRMS South Asia 24h CSV & Area API** | CSV / GeoJSON / WMS | Public Domain | None | No/CI-Only | `https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_Asia_24h.csv` | 24h CSV is keyless (Area API needs free MAP_KEY); clouds mask small fires. |
 | **OpenAQ v3 (`countries_id=145`)** | JSON REST API | CC BY 4.0 / Source | Free API Key | Yes | `https://api.openaq.org/v3/locations?countries_id=145` | Requires `X-API-Key`; sync via CI secrets or use Open-Meteo CAMS AQI in browser. |
 | **NASA COOLR Landslide Catalog FeatureServer** | GeoJSON / ArcGIS REST | Public Domain | None | Yes | `https://maps.nccs.nasa.gov/server/rest/services/global_landslide_catalog/glc_viewer_service/FeatureServer/0/query?where=country_name%3D%27Nepal%27&f=geojson` | Media-biased toward major highways and populated valleys. |
 | **ICIMOD SERVIR-HKH & HI-WISE** | WMS / Reports / GeoTIFF | CC BY 4.0 / Open | None | No/CI-Only | `https://servir.icimod.org/` | Verify service terms before hotlinking external tile endpoints. |
@@ -69,7 +69,7 @@ This Markdown catalog mirrors the machine-readable JSON registry at [`data/catal
 | Resource | Format | License | Auth | CORS | Endpoint / URL | Key Caveat |
 | --- | --- | --- | --- | --- | --- | --- |
 | **GBIF API v1 (`country=NP`)** | JSON REST / DwC-A | Per-record CC | None | Yes | `https://api.gbif.org/v1/occurrence/search?country=NP&hasCoordinate=true` | Use 6 Papilionoidea keys (`9417,7017,5481,5473,6953,1933999`) to exclude moths. |
-| **iNaturalist API v1 (`place_id=6681`)** | JSON REST API | Per-obs CC | None | Yes | `https://api.inaturalist.org/v1/observations?place_id=6681&quality_grade=research` | Respect ~60 req/min rate limit; threatened species coordinates obscured. |
+| **iNaturalist API v1 (`place_id=7335`)** | JSON REST API | Per-obs CC | None | Yes | `https://api.inaturalist.org/v1/observations?place_id=7335&quality_grade=research` | Respect ~60 req/min rate limit; threatened species coordinates obscured. |
 | **eBird API v2 (`NP`)** | JSON REST / EBD | eBird ToU | Free API Key | No/CI-Only | `https://api.ebird.org/v2/data/obs/NP/recent` | Requires `X-eBirdApiToken`; never expose token in client-side JS. |
 | **Xeno-canto API v3 (`cnt:Nepal`)** | JSON + Audio/Sonogram | Per-track CC | Free API Key | No/CI-Only | `https://xeno-canto.org/api/3/recordings?query=cnt:Nepal` | v3 requires free key; many tracks are NC/ND—do not re-bundle blindly. |
 | **BirdLife DataZone — Nepal IBAs** | Web Portal / Factsheets | BirdLife Terms | Registration | N/A | `https://datazone.birdlife.org/country/nepal` | Spatial IBA shapefiles require submitting a data request. |
@@ -89,7 +89,7 @@ This Markdown catalog mirrors the machine-readable JSON registry at [`data/catal
 | **`nepali-date-library`** | JavaScript Library | MIT | None | N/A | `https://github.com/opensource-nepal/nepali-date-library` | Always anchor date math in NPT (UTC+05:45) to avoid off-by-one shifts. |
 | **`nepali-datetime` (Python)** | Python Package | Apache-2.0 | None | N/A | `https://github.com/dxillar/nepali-datetime` | Verify BS lookup coverage beyond 2082 BS before statutory use. |
 | **`py-nepali` (Python)** | Python Package | MIT | None | N/A | `https://github.com/opensource-nepal/py-nepali` | Recommended for local notebooks; CI scripts stay zero-pip stdlib. |
-| **OpenDataNepal CKAN API v3** | JSON REST API | Per-dataset CC | None | No/CI-Only | `https://opendatanepal.com/api/3/action/package_list` | Check per-package `license_id` and run bulk pulls in CI/Python. |
+| **OpenDataNepal Catalogue** | Web catalogue | Per-dataset CC | None | No/CI-Only | `https://opendatanepal.com/` | Its CKAN API returned 404 in December 2026; use the website. |
 | **NepalMap (`nepalmap_app`)** | Open-Source Web App | MIT | None | N/A | `https://github.com/CodeforNepal/nepalmap_app` | Distinguish 2011 vs. 2021 census vintages across federal units. |
 
 ---
