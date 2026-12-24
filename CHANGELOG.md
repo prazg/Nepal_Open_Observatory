@@ -27,6 +27,7 @@ If you reused data from this site before this release, please check these.
 
 ### Fixed
 
+- A fire in a thin gap between two simplified district shapes had no district. It now gets the nearest one. The gaps cover about 0.27% of Nepal.
 - The site was never redeployed after a daily sync, so visitors did not get new data.
 - "Report Road Blockage" and "Report Spring" opened forms that do not exist, and the sighting form dropped most of what it was given.
 - The simulator described rain below the landslide threshold as safe (सुरक्षित).

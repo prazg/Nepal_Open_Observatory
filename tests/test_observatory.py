@@ -204,6 +204,23 @@ class TestInsideNepal(unittest.TestCase):
                 self.assertFalse(nepal_common.in_nepal(lat, lon))
         self.assertFalse(nepal_common.in_nepal(None, "x"))
 
+    def test_point_between_district_shapes_gets_the_nearest_one(self) -> None:
+        for lat, lon, district in (
+            (27.7230, 85.5043, "Bhaktapur"),  # between Bhaktapur and Kathmandu
+            (28.1995, 85.7992, "Rasuwa"),  # between Rasuwa and Sindhupalchok
+            (26.7550, 85.2390, "Rautahat"),  # between Rautahat and the Indian border
+        ):
+            with self.subTest(district):
+                self.assertTrue(nepal_common.in_nepal(lat, lon))
+                inside = [n for n, _, g, _ in nepal_common._districts() if nepal_common.point_in_geometry(lat, lon, g)]
+                self.assertEqual(inside, [], "no longer a gap; pick another point")
+                self.assertEqual(nepal_common.district_of(lat, lon)[0], district)
+        # Nearest is for gaps only: a point over the border has no district, even under 1 km from one.
+        for lat, lon in ((28.1103, 86.7084), (26.7500, 85.2390), (27.0410, 88.2000)):
+            self.assertFalse(nepal_common.in_nepal(lat, lon))
+            self.assertIsNone(nepal_common.district_of(lat, lon))
+        self.assertIsNone(nepal_common.district_of("x", None))
+
 
 class TestFailedSourcesKeepOldData(unittest.TestCase):
     def test_failed_section_keeps_last_good_copy_and_its_age(self) -> None:
