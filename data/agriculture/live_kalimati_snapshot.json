@@ -2,9 +2,9 @@
   "metadata": {
     "source": "Kalimati Fruits and Vegetable Market Development Board (KFVMDB)",
     "source_url": "https://kalimatimarket.gov.np/price",
-    "synced_utc": "2026-12-23T06:44:47.341241+00:00",
-    "synced_npt": "2026-12-23T12:29:47.341241+05:45",
-    "observation_date_npt": "2026-12-23",
+    "synced_utc": "2026-12-24T06:55:43.582335+00:00",
+    "synced_npt": "2026-12-24T12:40:43.582335+05:45",
+    "observation_date_npt": "2026-12-24",
     "currency": "NPR",
     "schema": [
       "date",
@@ -14,13 +14,21 @@
       "max_price",
       "avg_price"
     ],
-    "row_count": 113,
+    "row_count": 114,
     "data_kind": "live_scraped_snapshot",
     "caveat": "KFVMDB publishes daily HTML tables without a formal versioned API. Verify units (Kg vs Dozen/Piece) when calculating seasonal price changes."
   },
   "prices": [
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
+      "commodity": "गोलभेडा ठूलो(नेपाली)",
+      "unit": "के.जी.",
+      "min_price": 60.0,
+      "max_price": 70.0,
+      "avg_price": 65.0
+    },
+    {
+      "date": "2026-12-24",
       "commodity": "गोलभेडा ठूलो(भारतीय)",
       "unit": "केजी",
       "min_price": 60.0,
@@ -28,31 +36,31 @@
       "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गोलभेडा सानो(लोकल)",
       "unit": "के.जी.",
-      "min_price": 20.0,
-      "max_price": 30.0,
-      "avg_price": 25.0
+      "min_price": 25.0,
+      "max_price": 35.0,
+      "avg_price": 30.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गोलभेडा सानो(टनेल)",
       "unit": "के जी",
-      "min_price": 28.0,
-      "max_price": 52.0,
-      "avg_price": 37.57
+      "min_price": 40.0,
+      "max_price": 55.0,
+      "avg_price": 45.83
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गोलभेडा सानो(तराई)",
       "unit": "के जी",
-      "min_price": 30.0,
-      "max_price": 45.0,
-      "avg_price": 36.25
+      "min_price": 40.0,
+      "max_price": 55.0,
+      "avg_price": 45.83
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "आलु रातो(लाम्चो)",
       "unit": "के.जी.",
       "min_price": 40.0,
@@ -60,7 +68,7 @@
       "avg_price": 42.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "रातो आलु(गोलो)",
       "unit": "के जी",
       "min_price": 40.0,
@@ -68,39 +76,39 @@
       "avg_price": 42.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "आलु रातो(भारतीय)",
       "unit": "के जी",
       "min_price": 30.0,
       "max_price": 35.0,
-      "avg_price": 32.5
+      "avg_price": 32.17
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "आलु सेतो",
       "unit": "के.जी.",
       "min_price": 30.0,
       "max_price": 35.0,
-      "avg_price": 32.5
+      "avg_price": 32.17
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "प्याज सुकेको (भारतीय)",
       "unit": "के.जी.",
       "min_price": 50.0,
       "max_price": 55.0,
-      "avg_price": 52.2
+      "avg_price": 52.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गाजर(लोकल)",
       "unit": "के.जी.",
-      "min_price": 80.0,
+      "min_price": 90.0,
       "max_price": 100.0,
-      "avg_price": 91.67
+      "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गाजर(तराई)",
       "unit": "केजी",
       "min_price": 60.0,
@@ -108,7 +116,7 @@
       "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "बन्दा(लोकल)",
       "unit": "के.जी.",
       "min_price": 20.0,
@@ -116,31 +124,31 @@
       "avg_price": 25.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "काउली स्थानिय",
       "unit": "के.जी.",
       "min_price": 60.0,
-      "max_price": 70.0,
-      "avg_price": 65.0
+      "max_price": 80.0,
+      "avg_price": 72.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्थानीय काउली(ज्यापु)",
       "unit": "केजी",
-      "min_price": 70.0,
-      "max_price": 80.0,
-      "avg_price": 75.0
+      "min_price": 80.0,
+      "max_price": 90.0,
+      "avg_price": 85.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "काउली तराई",
       "unit": "के.जी.",
       "min_price": 50.0,
       "max_price": 60.0,
-      "avg_price": 54.29
+      "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मूला रातो",
       "unit": "के.जी.",
       "min_price": 20.0,
@@ -148,7 +156,7 @@
       "avg_price": 25.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सेतो मूला(हाइब्रीड)",
       "unit": "केजी",
       "min_price": 20.0,
@@ -156,23 +164,23 @@
       "avg_price": 25.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "भन्टा लाम्चो",
       "unit": "के.जी.",
-      "min_price": 50.0,
-      "max_price": 60.0,
-      "avg_price": 55.0
+      "min_price": 60.0,
+      "max_price": 70.0,
+      "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "भन्टा डल्लो",
       "unit": "के.जी.",
-      "min_price": 60.0,
+      "min_price": 70.0,
       "max_price": 80.0,
-      "avg_price": 67.5
+      "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "बोडी(तने)",
       "unit": "के.जी.",
       "min_price": 90.0,
@@ -180,7 +188,7 @@
       "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मकै बोडी",
       "unit": "केजी",
       "min_price": 70.0,
@@ -188,39 +196,39 @@
       "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मटरकोशा",
       "unit": "के.जी.",
       "min_price": 100.0,
       "max_price": 120.0,
-      "avg_price": 105.0
+      "avg_price": 110.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "घिउ सिमी(लोकल)",
       "unit": "के.जी.",
       "min_price": 80.0,
-      "max_price": 90.0,
-      "avg_price": 85.0
+      "max_price": 100.0,
+      "avg_price": 92.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "घिउ सिमी(हाइब्रीड)",
       "unit": "केजी",
       "min_price": 80.0,
-      "max_price": 90.0,
-      "avg_price": 85.0
+      "max_price": 100.0,
+      "avg_price": 92.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "घिउ सिमी(राजमा)",
       "unit": "केजी",
       "min_price": 120.0,
-      "max_price": 140.0,
-      "avg_price": 126.67
+      "max_price": 130.0,
+      "avg_price": 125.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "टाटे सिमी",
       "unit": "के.जी.",
       "min_price": 90.0,
@@ -228,15 +236,15 @@
       "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तितो करेला",
       "unit": "के.जी.",
       "min_price": 100.0,
       "max_price": 120.0,
-      "avg_price": 110.0
+      "avg_price": 111.67
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "लौका",
       "unit": "के.जी.",
       "min_price": 70.0,
@@ -244,23 +252,23 @@
       "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "परवर(तराई)",
       "unit": "केजी",
       "min_price": 120.0,
       "max_price": 140.0,
-      "avg_price": 128.75
+      "avg_price": 130.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "घिरौला",
       "unit": "के.जी.",
-      "min_price": 120.0,
-      "max_price": 130.0,
-      "avg_price": 125.0
+      "min_price": 100.0,
+      "max_price": 120.0,
+      "avg_price": 110.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "फर्सी पाकेको",
       "unit": "के.जी.",
       "min_price": 60.0,
@@ -268,31 +276,31 @@
       "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "फर्सी हरियो(लाम्चो)",
       "unit": "के.जी.",
-      "min_price": 40.0,
-      "max_price": 50.0,
-      "avg_price": 42.0
+      "min_price": 50.0,
+      "max_price": 60.0,
+      "avg_price": 52.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "हरियो फर्सी(डल्लो)",
       "unit": "केजी",
-      "min_price": 40.0,
-      "max_price": 50.0,
-      "avg_price": 42.0
+      "min_price": 50.0,
+      "max_price": 60.0,
+      "avg_price": 52.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "भिण्डी",
       "unit": "के.जी.",
       "min_price": 90.0,
-      "max_price": 100.0,
-      "avg_price": 95.0
+      "max_price": 110.0,
+      "avg_price": 97.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सखरखण्ड",
       "unit": "के.जी.",
       "min_price": 50.0,
@@ -300,7 +308,15 @@
       "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
+      "commodity": "बरेला",
+      "unit": "के.जी.",
+      "min_price": 100.0,
+      "max_price": 120.0,
+      "avg_price": 112.5
+    },
+    {
+      "date": "2026-12-24",
       "commodity": "पिंडालू",
       "unit": "के.जी.",
       "min_price": 50.0,
@@ -308,23 +324,23 @@
       "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्कूस",
       "unit": "के.जी.",
       "min_price": 15.0,
-      "max_price": 20.0,
-      "avg_price": 17.5
+      "max_price": 25.0,
+      "avg_price": 21.25
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "रायो साग",
       "unit": "के.जी.",
-      "min_price": 80.0,
+      "min_price": 60.0,
       "max_price": 100.0,
-      "avg_price": 90.0
+      "avg_price": 86.67
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "पालूगो साग",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -332,7 +348,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "चमसूरको साग",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -340,15 +356,15 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तोरीको साग",
       "unit": "के.जी.",
-      "min_price": 80.0,
+      "min_price": 50.0,
       "max_price": 100.0,
-      "avg_price": 90.0
+      "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मेथीको साग",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -356,23 +372,23 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "प्याज हरियो",
       "unit": "के.जी.",
       "min_price": 80.0,
-      "max_price": 150.0,
-      "avg_price": 102.5
+      "max_price": 120.0,
+      "avg_price": 100.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "बकूला",
       "unit": "के.जी.",
-      "min_price": 90.0,
-      "max_price": 100.0,
-      "avg_price": 95.0
+      "min_price": 100.0,
+      "max_price": 120.0,
+      "avg_price": 111.25
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तरुल",
       "unit": "के.जी.",
       "min_price": 60.0,
@@ -380,23 +396,23 @@
       "avg_price": 70.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "च्याउ(कन्य)",
       "unit": "के.जी.",
-      "min_price": 260.0,
+      "min_price": 250.0,
       "max_price": 300.0,
-      "avg_price": 280.0
+      "avg_price": 277.5
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "च्याउ(डल्ले)",
       "unit": "के जी",
-      "min_price": 450.0,
-      "max_price": 500.0,
-      "avg_price": 475.0
+      "min_price": 400.0,
+      "max_price": 450.0,
+      "avg_price": 440.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "राजा च्याउ",
       "unit": "के.जी.",
       "min_price": 330.0,
@@ -404,7 +420,7 @@
       "avg_price": 340.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सिताके च्याउ",
       "unit": "के.जी.",
       "min_price": 800.0,
@@ -412,15 +428,15 @@
       "avg_price": 900.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "ब्रोकाउली",
       "unit": "के.जी.",
       "min_price": 90.0,
       "max_price": 110.0,
-      "avg_price": 97.5
+      "avg_price": 103.33
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "चुकुन्दर",
       "unit": "के.जी.",
       "min_price": 70.0,
@@ -428,7 +444,7 @@
       "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सजिवन",
       "unit": "के.जी.",
       "min_price": 250.0,
@@ -436,7 +452,7 @@
       "avg_price": 275.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "रातो बन्दा",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -444,7 +460,7 @@
       "avg_price": 165.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "जिरीको साग",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -452,7 +468,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सेलरी",
       "unit": "के.जी.",
       "min_price": 300.0,
@@ -460,7 +476,7 @@
       "avg_price": 350.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "पार्सले",
       "unit": "के.जी.",
       "min_price": 1800.0,
@@ -468,7 +484,7 @@
       "avg_price": 1900.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सौफको साग",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -476,7 +492,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "पुदीना",
       "unit": "के.जी.",
       "min_price": 500.0,
@@ -484,7 +500,7 @@
       "avg_price": 550.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गान्टे मूला",
       "unit": "के.जी.",
       "min_price": 80.0,
@@ -492,7 +508,7 @@
       "avg_price": 100.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "इमली",
       "unit": "के.जी.",
       "min_price": 160.0,
@@ -500,7 +516,7 @@
       "avg_price": 170.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तामा",
       "unit": "के.जी.",
       "min_price": 140.0,
@@ -508,7 +524,7 @@
       "avg_price": 150.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तोफु",
       "unit": "के.जी.",
       "min_price": 140.0,
@@ -516,7 +532,7 @@
       "avg_price": 150.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "गुन्दुक",
       "unit": "के.जी.",
       "min_price": 300.0,
@@ -524,7 +540,7 @@
       "avg_price": 325.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "रुख टमाटर",
       "unit": "केजी",
       "min_price": 100.0,
@@ -532,7 +548,7 @@
       "avg_price": 125.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्याउ(फूजी)",
       "unit": "के जी",
       "min_price": 300.0,
@@ -540,7 +556,7 @@
       "avg_price": 325.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्याउ(जुम्ला)",
       "unit": "के.जी.",
       "min_price": 250.0,
@@ -548,7 +564,7 @@
       "avg_price": 275.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्याउ(मुस्ताङ्ग)",
       "unit": "के.जी.",
       "min_price": 200.0,
@@ -556,7 +572,7 @@
       "avg_price": 225.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "केरा(नेपाली)",
       "unit": "दर्जन",
       "min_price": 100.0,
@@ -564,7 +580,7 @@
       "avg_price": 125.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "केरा(मालभोग)",
       "unit": "दर्जन",
       "min_price": 100.0,
@@ -572,7 +588,7 @@
       "avg_price": 125.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "कागती",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -580,7 +596,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अनार",
       "unit": "के.जी.",
       "min_price": 300.0,
@@ -588,7 +604,7 @@
       "avg_price": 350.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अंगुर(हरियो)",
       "unit": "के.जी.",
       "min_price": 300.0,
@@ -596,7 +612,7 @@
       "avg_price": 350.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अंगुर(कालो)",
       "unit": "केजी",
       "min_price": 400.0,
@@ -604,7 +620,7 @@
       "avg_price": 450.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सुन्तला(नेपाली)",
       "unit": "के.जी.",
       "min_price": 100.0,
@@ -612,7 +628,7 @@
       "avg_price": 115.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "सुन्तला(भारतीय)",
       "unit": "केजी",
       "min_price": 100.0,
@@ -620,7 +636,7 @@
       "avg_price": 110.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "तरबुजा(हरियो)",
       "unit": "के.जी.",
       "min_price": 60.0,
@@ -628,7 +644,7 @@
       "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मौसम",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -636,7 +652,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "जुनार",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -644,7 +660,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "भुई कटहर",
       "unit": "प्रति गोटा",
       "min_price": 150.0,
@@ -652,15 +668,15 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "काक्रो(लोकल)",
       "unit": "के.जी.",
-      "min_price": 100.0,
-      "max_price": 120.0,
-      "avg_price": 110.0
+      "min_price": 110.0,
+      "max_price": 130.0,
+      "avg_price": 120.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "काक्रो(हाइब्रीड)",
       "unit": "के जी",
       "min_price": 50.0,
@@ -668,15 +684,15 @@
       "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "काक्रो(लोकलक्रस)",
       "unit": "के.जी.",
-      "min_price": 100.0,
-      "max_price": 120.0,
-      "avg_price": 110.0
+      "min_price": 110.0,
+      "max_price": 130.0,
+      "avg_price": 120.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "निबुवा",
       "unit": "के.जी.",
       "min_price": 50.0,
@@ -684,7 +700,7 @@
       "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "नासपाती(चाइनिज)",
       "unit": "केजी",
       "min_price": 250.0,
@@ -692,7 +708,7 @@
       "avg_price": 275.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मेवा(नेपाली)",
       "unit": "के.जी.",
       "min_price": 50.0,
@@ -700,7 +716,7 @@
       "avg_price": 55.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "मेवा(भारतीय)",
       "unit": "केजी",
       "min_price": 100.0,
@@ -708,7 +724,7 @@
       "avg_price": 110.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अम्बा",
       "unit": "के.जी.",
       "min_price": 200.0,
@@ -716,7 +732,7 @@
       "avg_price": 225.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "लप्सी",
       "unit": "के.जी.",
       "min_price": 90.0,
@@ -724,7 +740,7 @@
       "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "स्ट्रबेरी भुईऐसेलु",
       "unit": "के.जी.",
       "min_price": 300.0,
@@ -732,7 +748,7 @@
       "avg_price": 350.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "किवि",
       "unit": "केजी",
       "min_price": 250.0,
@@ -740,7 +756,7 @@
       "avg_price": 300.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "शरीफा",
       "unit": "के‍.जी",
       "min_price": 200.0,
@@ -748,7 +764,7 @@
       "avg_price": 225.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "आभोकाडो",
       "unit": "के.जी",
       "min_price": 250.0,
@@ -756,7 +772,7 @@
       "avg_price": 300.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अमला",
       "unit": "के.जी",
       "min_price": 70.0,
@@ -764,7 +780,7 @@
       "avg_price": 75.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "नरिवल(काँचो)",
       "unit": "के जी",
       "min_price": 60.0,
@@ -772,7 +788,7 @@
       "avg_price": 70.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "नरिवल(हरियो)",
       "unit": "के जी",
       "min_price": 150.0,
@@ -780,7 +796,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "ड्रागन फ्रुट(नेपाली)",
       "unit": "के.जी.",
       "min_price": 400.0,
@@ -788,15 +804,15 @@
       "avg_price": 450.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "अदुवा",
       "unit": "के.जी.",
-      "min_price": 80.0,
+      "min_price": 90.0,
       "max_price": 100.0,
-      "avg_price": 91.67
+      "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "खु्र्सानी सुकेको",
       "unit": "के.जी.",
       "min_price": 500.0,
@@ -804,7 +820,7 @@
       "avg_price": 531.67
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "खुर्सानी हरियो(लाम्चो)",
       "unit": "के जी",
       "min_price": 60.0,
@@ -812,7 +828,7 @@
       "avg_price": 65.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "खुर्सानी हरियो(बुलेट)",
       "unit": "के जी",
       "min_price": 80.0,
@@ -820,31 +836,23 @@
       "avg_price": 85.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "खुर्सानी हरियो(माछे)",
       "unit": "के जी",
+      "min_price": 90.0,
+      "max_price": 110.0,
+      "avg_price": 100.0
+    },
+    {
+      "date": "2026-12-24",
+      "commodity": "भेडे खु्र्सानी",
+      "unit": "के.जी.",
       "min_price": 90.0,
       "max_price": 100.0,
       "avg_price": 95.0
     },
     {
-      "date": "2026-12-23",
-      "commodity": "खुर्सानी हरियो(अकबरे)",
-      "unit": "के जी",
-      "min_price": 400.0,
-      "max_price": 500.0,
-      "avg_price": 450.0
-    },
-    {
-      "date": "2026-12-23",
-      "commodity": "भेडे खु्र्सानी",
-      "unit": "के.जी.",
-      "min_price": 80.0,
-      "max_price": 100.0,
-      "avg_price": 91.67
-    },
-    {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "लसुन हरियो",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -852,7 +860,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "हरियो धनिया",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -860,7 +868,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "लसुन सुकेको चाइनिज",
       "unit": "के.जी.",
       "min_price": 240.0,
@@ -868,7 +876,7 @@
       "avg_price": 250.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "लसुन सुकेको नेपाली",
       "unit": "के.जी.",
       "min_price": 240.0,
@@ -876,7 +884,7 @@
       "avg_price": 250.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "छ्यापी सुकेको",
       "unit": "के.जी.",
       "min_price": 180.0,
@@ -884,7 +892,7 @@
       "avg_price": 190.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "छ्यापी हरियो",
       "unit": "के.जी.",
       "min_price": 150.0,
@@ -892,7 +900,7 @@
       "avg_price": 175.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "माछा सुकेको",
       "unit": "के.जी.",
       "min_price": 800.0,
@@ -900,7 +908,7 @@
       "avg_price": 900.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "ताजा माछा(रहु)",
       "unit": "के जी",
       "min_price": 340.0,
@@ -908,15 +916,15 @@
       "avg_price": 355.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "ताजा माछा(बचुवा)",
       "unit": "के जी",
       "min_price": 280.0,
-      "max_price": 300.0,
-      "avg_price": 290.0
+      "max_price": 330.0,
+      "avg_price": 305.0
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "commodity": "ताजा माछा(छडी)",
       "unit": "के जी",
       "min_price": 300.0,
