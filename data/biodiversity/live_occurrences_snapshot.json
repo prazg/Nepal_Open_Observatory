@@ -2,28 +2,28 @@
   "metadata": {
     "sources": ["GBIF Occurrence API v1 (country=NP; Aves=212; 6 Papilionoidea families)", "iNaturalist API v1 (place_id=7335 Nepal; Birds=3; Butterflies=47224)"],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-28T14:29:54.961647+00:00",
-    "synced_npt": "2026-12-28T20:14:54.961647+05:45",
+    "synced_utc": "2026-12-29T13:39:55.696238+00:00",
+    "synced_npt": "2026-12-29T19:24:55.696238+05:45",
     "data_kind": "live_api_snapshot",
     "sections": {
       "gbif_aves": {
         "ok": true,
-        "fetched_utc": "2026-12-28T14:29:54.961647+00:00",
+        "fetched_utc": "2026-12-29T13:39:55.696238+00:00",
         "error": null
       },
       "gbif_butterflies": {
         "ok": true,
-        "fetched_utc": "2026-12-28T14:29:54.961647+00:00",
+        "fetched_utc": "2026-12-29T13:39:55.696238+00:00",
         "error": null
       },
       "inat_birds": {
         "ok": true,
-        "fetched_utc": "2026-12-28T14:29:54.961647+00:00",
+        "fetched_utc": "2026-12-29T13:39:55.696238+00:00",
         "error": null
       },
       "inat_butterflies": {
         "ok": true,
-        "fetched_utc": "2026-12-28T14:29:54.961647+00:00",
+        "fetched_utc": "2026-12-29T13:39:55.696238+00:00",
         "error": null
       }
     },
@@ -119,9 +119,12 @@
     ]
   },
   "inat_birds": {
-    "total_results": 31742,
+    "total_results": 31754,
     "records": [
+      {"inat_id": 422261231, "species": "Glaucidium cuculoides", "common_name": "Asian Barred Owlet", "observed_on": "2026-12-28", "lat": 27.97932, "lon": 83.07034, "place_guess": "X3WV+VQ6, Sandhikharka, Lumbini Province 32700, Nepal", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422261231"},
+      {"inat_id": 422215261, "species": "Gypaetus barbatus", "common_name": "Bearded Vulture", "observed_on": "2026-12-28", "lat": 27.82561, "lon": 86.73359, "place_guess": "Khumjung, Koshi Province, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422215261"},
       {"inat_id": 422231697, "species": "Upupa epops", "common_name": "Common Hoopoe", "observed_on": "2026-12-27", "lat": 27.72453, "lon": 85.377, "place_guess": "Shankarchowk Marg, Gokarneshwar, Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231697"},
+      {"inat_id": 422258213, "species": "Mycerobas carnipes", "common_name": "White-winged Grosbeak", "observed_on": "2026-12-27", "lat": 27.83486, "lon": 86.75431, "place_guess": "Posizione: 27,834863, 86,754307", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422258213"},
       {"inat_id": 421912514, "species": "Aethopyga siparaja", "common_name": "Crimson Sunbird", "observed_on": "2026-12-26", "lat": 28.186, "lon": 83.99347, "place_guess": "5XPV+MJ, Pokhara, Gandaki Province 33700, Nepal", "geoprivacy": "open", "license_code": "cc-by", "uri": "https://www.inaturalist.org/observations/421912514"},
       {"inat_id": 421908548, "species": "Pyrrhocorax pyrrhocorax", "common_name": "Red-billed Chough", "observed_on": "2026-12-26", "lat": 27.80518, "lon": 86.71095, "place_guess": "Namche Bazar, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421908548"},
       {"inat_id": 421908451, "species": "Trochalopteron affine", "common_name": "Black-faced Laughingthrush", "observed_on": "2026-12-26", "lat": 27.79607, "lon": 86.71312, "place_guess": "Namche Bazar, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421908451"},
@@ -147,10 +150,7 @@
       {"inat_id": 421913416, "species": "Passer domesticus", "common_name": "House Sparrow", "observed_on": "2026-12-24", "lat": 27.7042, "lon": 85.30759, "place_guess": "P835+J33, Katmandu, Bagmati 44600, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421913416"},
       {"inat_id": 421582172, "species": "Corvus splendens", "common_name": "House Crow", "observed_on": "2026-12-24", "lat": 27.7042, "lon": 85.30759, "place_guess": "P835+J33, Katmandu, Bagmati 44600, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421582172"},
       {"inat_id": 421576549, "species": "Corvus splendens", "common_name": "House Crow", "observed_on": "2026-12-24", "lat": 27.70968, "lon": 85.30996, "place_guess": "P855+RWV, Katmandu, Bagmati 44600, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421576549"},
-      {"inat_id": 422231840, "species": "Halcyon smyrnensis", "common_name": "White-throated Kingfisher", "observed_on": "2026-12-23", "lat": 27.62469, "lon": 85.33323, "place_guess": "Bhimsen Mali Marg, Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231840"},
-      {"inat_id": 422231717, "species": "Alcedo atthis", "common_name": "Common Kingfisher", "observed_on": "2026-12-23", "lat": 27.62466, "lon": 85.3332, "place_guess": "Bagmati, NP-MM, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231717"},
-      {"inat_id": 422231708, "species": "Anas platyrhynchos", "common_name": "Mallard", "observed_on": "2026-12-23", "lat": 27.62467, "lon": 85.33299, "place_guess": "Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231708"},
-      {"inat_id": 421681653, "species": "Dicaeum ignipectus", "common_name": "Fire-breasted Flowerpecker", "observed_on": "2026-12-23", "lat": 27.73216, "lon": 85.32078, "place_guess": "Panipokhari, Kathmandu, Bagmati Province 44600, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc-nd", "uri": "https://www.inaturalist.org/observations/421681653"}
+      {"inat_id": 422231840, "species": "Halcyon smyrnensis", "common_name": "White-throated Kingfisher", "observed_on": "2026-12-23", "lat": 27.62469, "lon": 85.33323, "place_guess": "Bhimsen Mali Marg, Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231840"}
     ]
   },
   "inat_butterflies": {
