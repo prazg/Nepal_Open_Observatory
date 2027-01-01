@@ -2,35 +2,35 @@
   "metadata": {
     "sources": ["GBIF Occurrence API v1 (country=NP; Aves=212; 6 Papilionoidea families)", "iNaturalist API v1 (place_id=7335 Nepal; Birds=3; Butterflies=47224)"],
     "license_note": "Per-record Creative Commons licenses apply; inspect each record's license field.",
-    "synced_utc": "2026-12-31T13:14:44.128827+00:00",
-    "synced_npt": "2026-12-31T18:59:44.128827+05:45",
+    "synced_utc": "2027-01-01T13:45:44.157888+00:00",
+    "synced_npt": "2027-01-01T19:30:44.157888+05:45",
     "data_kind": "live_api_snapshot",
     "sections": {
       "gbif_aves": {
         "ok": true,
-        "fetched_utc": "2026-12-31T13:14:44.128827+00:00",
+        "fetched_utc": "2027-01-01T13:45:44.157888+00:00",
         "error": null
       },
       "gbif_butterflies": {
         "ok": true,
-        "fetched_utc": "2026-12-31T13:14:44.128827+00:00",
+        "fetched_utc": "2027-01-01T13:45:44.157888+00:00",
         "error": null
       },
       "inat_birds": {
         "ok": true,
-        "fetched_utc": "2026-12-31T13:14:44.128827+00:00",
+        "fetched_utc": "2027-01-01T13:45:44.157888+00:00",
         "error": null
       },
       "inat_butterflies": {
         "ok": true,
-        "fetched_utc": "2026-12-31T13:14:44.128827+00:00",
+        "fetched_utc": "2027-01-01T13:45:44.157888+00:00",
         "error": null
       }
     },
     "caveat": "GBIF butterfly queries filter explicitly to the 6 Papilionoidea family keys (9417, 7017, 5481, 5473, 6953, 1933999) to exclude moths. Records are clipped to Nepal's outline. iNaturalist obscures the coordinates of threatened species."
   },
   "gbif_aves": {
-    "total_count": 1734548,
+    "total_count": 1734557,
     "records": [
       {"gbif_key": 5938403713, "species": null, "scientific_name": "Myophonus Temminck, 1822", "taxon_rank": "GENUS", "family": "Muscicapidae", "event_date": "2026-01-01T14:56:49", "lat": 27.73379, "lon": 85.52687, "elevation_m": null, "locality": "Central", "basis_of_record": "HUMAN_OBSERVATION", "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"},
       {"gbif_key": 5938622538, "species": "Columba livia", "scientific_name": "Columba livia var. domestica J.F.Gmelin, 1789", "taxon_rank": "VARIETY", "family": "Columbidae", "event_date": "2026-01-05T16:07:42", "lat": 27.65875, "lon": 85.32472, "elevation_m": null, "locality": "Central", "basis_of_record": "HUMAN_OBSERVATION", "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"},
@@ -119,43 +119,45 @@
     ]
   },
   "inat_birds": {
-    "total_results": 31792,
+    "total_results": 31854,
     "records": [
+      {"inat_id": 422781906, "species": "Lanius schach", "common_name": "Long-tailed Shrike", "observed_on": "2026-12-31", "lat": 28.20378, "lon": 83.96424, "place_guess": "Lake Side, Pokhara, Gandaki Province 33700, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422781906"},
+      {"inat_id": 422780070, "species": "Motacilla maderaspatensis", "common_name": "White-browed Wagtail", "observed_on": "2026-12-31", "lat": 28.20262, "lon": 83.96351, "place_guess": "Pokhara, Gandaki, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422780070"},
+      {"inat_id": 422811962, "species": "Parus monticolus", "common_name": "Green-backed Tit", "observed_on": "2026-12-31", "lat": 27.76751, "lon": 85.46687, "place_guess": "Gagalphedi, Bagmati Province 44600, Nepal", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422811962"},
+      {"inat_id": 422916851, "species": "Picumnus innominatus", "common_name": "Speckled Piculet", "observed_on": "2026-12-31", "lat": 27.76304, "lon": 85.46926, "place_guess": "QF6C+W36, Shankharapur, Bagmati Province 44600, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422916851"},
+      {"inat_id": 422934968, "species": "Acridotheres tristis", "common_name": "Common Myna", "observed_on": "2026-12-30", "lat": 27.68031, "lon": 85.28455, "place_guess": "M7JM+3VJ, Kirtipur, Bagmati Province 44618, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422934968"},
       {"inat_id": 422414943, "species": "Tragopan satyra", "common_name": "Satyr Tragopan", "observed_on": "2026-12-29", "lat": 26.99326, "lon": 88.02317, "place_guess": "Мечи зона, NP", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422414943"},
       {"inat_id": 422261231, "species": "Glaucidium cuculoides", "common_name": "Asian Barred Owlet", "observed_on": "2026-12-28", "lat": 27.97932, "lon": 83.07034, "place_guess": "X3WV+VQ6, Sandhikharka, Lumbini Province 32700, Nepal", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422261231"},
+      {"inat_id": 422924233, "species": "Ardeola grayii", "common_name": "Indian Pond-Heron", "observed_on": "2026-12-28", "lat": 27.56503, "lon": 84.36503, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422924233"},
+      {"inat_id": 422924138, "species": "Enicurus immaculatus", "common_name": "Black-backed Forktail", "observed_on": "2026-12-28", "lat": 27.56639, "lon": 84.36214, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422924138"},
+      {"inat_id": 422923849, "species": "Passer domesticus", "common_name": "House Sparrow", "observed_on": "2026-12-28", "lat": 27.56945, "lon": 84.36262, "place_guess": "Ring Road, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422923849"},
       {"inat_id": 422258526, "species": "Nannus troglodytes", "common_name": "Eurasian Wren", "observed_on": "2026-12-28", "lat": 27.82175, "lon": 86.71712, "place_guess": "Khumjung, Koshi Province, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422258526"},
       {"inat_id": 422215261, "species": "Gypaetus barbatus", "common_name": "Bearded Vulture", "observed_on": "2026-12-28", "lat": 27.82561, "lon": 86.73359, "place_guess": "Khumjung, Koshi Province, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422215261"},
+      {"inat_id": 422922789, "species": "Glareola lactea", "common_name": "Small Pratincole", "observed_on": "2026-12-27", "lat": 27.56731, "lon": 84.39201, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422922789"},
+      {"inat_id": 422922662, "species": "Motacilla maderaspatensis", "common_name": "White-browed Wagtail", "observed_on": "2026-12-27", "lat": 27.56427, "lon": 84.38144, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422922662"},
+      {"inat_id": 422922602, "species": "Tadorna ferruginea", "common_name": "Ruddy Shelduck", "observed_on": "2026-12-27", "lat": 27.56293, "lon": 84.40281, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422922602"},
+      {"inat_id": 422922544, "species": "Ardea alba", "common_name": "Great Egret", "observed_on": "2026-12-27", "lat": 27.55836, "lon": 84.41255, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422922544"},
+      {"inat_id": 422921888, "species": "Chrysocolaptes guttacristatus", "common_name": "Greater Flameback", "observed_on": "2026-12-27", "lat": 27.56274, "lon": 84.39117, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422921888"},
+      {"inat_id": 422921699, "species": "Lonchura punctulata", "common_name": "Scaly-breasted Munia", "observed_on": "2026-12-27", "lat": 27.55128, "lon": 84.4314, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422921699"},
+      {"inat_id": 422920982, "species": "Metopidius indicus", "common_name": "Bronze-winged Jacana", "observed_on": "2026-12-27", "lat": 27.56413, "lon": 84.38356, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422920982"},
+      {"inat_id": 422920922, "species": "Microcarbo niger", "common_name": "Little Cormorant", "observed_on": "2026-12-27", "lat": 27.56142, "lon": 84.41335, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422920922"},
+      {"inat_id": 422920851, "species": "Anhinga melanogaster", "common_name": "Oriental Darter", "observed_on": "2026-12-27", "lat": 27.55194, "lon": 84.42176, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422920851"},
+      {"inat_id": 422920817, "species": "Metopidius indicus", "common_name": "Bronze-winged Jacana", "observed_on": "2026-12-27", "lat": 27.55466, "lon": 84.4296, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422920817"},
+      {"inat_id": 422899295, "species": "Metopidius indicus", "common_name": "Bronze-winged Jacana", "observed_on": "2026-12-27", "lat": 27.55793, "lon": 84.43902, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422899295"},
+      {"inat_id": 422898372, "species": "Gallinula chloropus", "common_name": "Eurasian Moorhen", "observed_on": "2026-12-27", "lat": 27.5609, "lon": 84.44344, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422898372"},
+      {"inat_id": 422897914, "species": "Metopidius indicus", "common_name": "Bronze-winged Jacana", "observed_on": "2026-12-27", "lat": 27.55705, "lon": 84.44135, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422897914"},
+      {"inat_id": 422896911, "species": "Vanellus indicus", "common_name": "Red-wattled Lapwing", "observed_on": "2026-12-27", "lat": 27.55363, "lon": 84.44131, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422896911"},
+      {"inat_id": 422896722, "species": "Motacilla maderaspatensis", "common_name": "White-browed Wagtail", "observed_on": "2026-12-27", "lat": 27.55777, "lon": 84.45808, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422896722"},
       {"inat_id": 422231697, "species": "Upupa epops", "common_name": "Common Hoopoe", "observed_on": "2026-12-27", "lat": 27.72453, "lon": 85.377, "place_guess": "Shankarchowk Marg, Gokarneshwar, Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422231697"},
-      {"inat_id": 422258213, "species": "Mycerobas carnipes", "common_name": "White-winged Grosbeak", "observed_on": "2026-12-27", "lat": 27.83486, "lon": 86.75431, "place_guess": "Posizione: 27,834863, 86,754307", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422258213"},
-      {"inat_id": 422258346, "species": "Corvus macrorhynchos", "common_name": "Large-billed Crow", "observed_on": "2026-12-27", "lat": 27.83486, "lon": 86.75431, "place_guess": "Khumjung, Koshi Province, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422258346"},
-      {"inat_id": 422791945, "species": "Corvus macrorhynchos", "common_name": "Large-billed Crow", "observed_on": "2026-12-26", "lat": 27.58434, "lon": 84.48634, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422791945"},
-      {"inat_id": 422791909, "species": "Pycnonotus cafer", "common_name": "Red-vented Bulbul", "observed_on": "2026-12-26", "lat": 27.58363, "lon": 84.48509, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422791909"},
-      {"inat_id": 422734188, "species": "Pernis ptilorhynchus", "common_name": "Oriental Honey-buzzard", "observed_on": "2026-12-26", "lat": 27.58263, "lon": 84.48526, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422734188"},
-      {"inat_id": 422733956, "species": "Acridotheres tristis", "common_name": "Common Myna", "observed_on": "2026-12-26", "lat": 27.58398, "lon": 84.48348, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422733956"},
-      {"inat_id": 422733887, "species": "Acridotheres fuscus", "common_name": "Jungle Myna", "observed_on": "2026-12-26", "lat": 27.58418, "lon": 84.48603, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422733887"},
-      {"inat_id": 422733846, "species": "Corvus macrorhynchos", "common_name": "Large-billed Crow", "observed_on": "2026-12-26", "lat": 27.58412, "lon": 84.4861, "place_guess": "Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422733846"},
-      {"inat_id": 421912514, "species": "Aethopyga siparaja", "common_name": "Crimson Sunbird", "observed_on": "2026-12-26", "lat": 28.186, "lon": 83.99347, "place_guess": "5XPV+MJ, Pokhara, Gandaki Province 33700, Nepal", "geoprivacy": "open", "license_code": "cc-by", "uri": "https://www.inaturalist.org/observations/421912514"},
-      {"inat_id": 421908548, "species": "Pyrrhocorax pyrrhocorax", "common_name": "Red-billed Chough", "observed_on": "2026-12-26", "lat": 27.80518, "lon": 86.71095, "place_guess": "Namche Bazar, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421908548"},
-      {"inat_id": 421908451, "species": "Trochalopteron affine", "common_name": "Black-faced Laughingthrush", "observed_on": "2026-12-26", "lat": 27.79607, "lon": 86.71312, "place_guess": "Namche Bazar, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421908451"},
-      {"inat_id": 421884848, "species": "Nucifraga hemispila", "common_name": "Southern Nutcracker", "observed_on": "2026-12-26", "lat": 27.79607, "lon": 86.71312, "place_guess": "Namche Bazar, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421884848"},
-      {"inat_id": 422732592, "species": "Passer domesticus", "common_name": "House Sparrow", "observed_on": "2026-12-26", "lat": 27.71563, "lon": 85.31125, "place_guess": "Kathmandu Valley, Kathmandu, Bagmati, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422732592"},
-      {"inat_id": 421884845, "species": "Accipiter nisus", "common_name": "Eurasian Sparrowhawk", "observed_on": "2026-12-26", "lat": 27.79008, "lon": 86.71804, "place_guess": "Sagarmatha, NP-PW-OK, NP-PW, NP", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421884845"},
-      {"inat_id": 421862405, "species": "Corvus macrorhynchos", "common_name": "Large-billed Crow", "observed_on": "2026-12-26", "lat": 27.77743, "lon": 86.72119, "place_guess": "QPGC+XMW, Namche, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421862405"},
-      {"inat_id": 421852469, "species": "Urocissa flavirostris", "common_name": "Yellow-billed Blue-Magpie", "observed_on": "2026-12-26", "lat": 27.76145, "lon": 86.71433, "place_guess": "Sagarmatha, NP-PW, NP", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421852469"},
-      {"inat_id": 421763438, "species": "Schoeniclus pusillus", "common_name": "Little Bunting", "observed_on": "2026-12-25", "lat": 27.59207, "lon": 85.41849, "place_guess": "HCR9+RFJ, Ryale, Bagmati Province 44709, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421763438"},
-      {"inat_id": 421733870, "species": "Corvus macrorhynchos", "common_name": "Large-billed Crow", "observed_on": "2026-12-25", "lat": 27.74597, "lon": 86.70817, "place_guess": "Thulo Gumela, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421733870"},
-      {"inat_id": 421908679, "species": "Gyps himalayensis", "common_name": "Himalayan Griffon", "observed_on": "2026-12-25", "lat": 27.77823, "lon": 86.79276, "place_guess": "Sagarmatha, NP-PW, NP", "geoprivacy": "obscured", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421908679"},
-      {"inat_id": 421907085, "species": "Aegithalos concinnus", "common_name": "Black-throated Tit", "observed_on": "2026-12-25", "lat": 27.74924, "lon": 86.71322, "place_guess": "PPX7+935, Phakding, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421907085"},
-      {"inat_id": 421907229, "species": "Certhia nipalensis", "common_name": "Rusty-flanked Treecreeper", "observed_on": "2026-12-25", "lat": 27.74924, "lon": 86.71322, "place_guess": "PPX7+935, Phakding, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421907229"},
-      {"inat_id": 421907433, "species": "Lophophanes dichrous", "common_name": "Gray-crested Tit", "observed_on": "2026-12-25", "lat": 27.74924, "lon": 86.71322, "place_guess": "PPX7+935, Phakding, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421907433"},
-      {"inat_id": 421907370, "species": "Parus monticolus", "common_name": "Green-backed Tit", "observed_on": "2026-12-25", "lat": 27.74924, "lon": 86.71322, "place_guess": "PPX7+935, Phakding, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421907370"},
-      {"inat_id": 421907630, "species": "Phoenicurus frontalis", "common_name": "Blue-fronted Redstart", "observed_on": "2026-12-25", "lat": 27.75137, "lon": 86.71046, "place_guess": "QP25+WXH, Tok Tok, Koshi Province 56000, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421907630"},
-      {"inat_id": 421763168, "species": "Tarsiger chrysaeus", "common_name": "Golden Bush-Robin", "observed_on": "2026-12-25", "lat": 27.59195, "lon": 85.41847, "place_guess": "HCR9+RFJ, Ryale, Bagmati Province 44709, Nepal", "geoprivacy": "open", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421763168"}
+      {"inat_id": 422896228, "species": "Anastomus oscitans", "common_name": "Asian Openbill", "observed_on": "2026-12-27", "lat": 27.56374, "lon": 84.45134, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422896228"},
+      {"inat_id": 422896188, "species": "Argya striata", "common_name": "Jungle Babbler", "observed_on": "2026-12-27", "lat": 27.55546, "lon": 84.45131, "place_guess": "奇特旺国家森林公园, Narayani, NP", "geoprivacy": "open", "license_code": null, "uri": "https://www.inaturalist.org/observations/422896188"}
     ]
   },
   "inat_butterflies": {
-    "total_results": 8475,
+    "total_results": 8477,
     "records": [
+      {"inat_id": 422811961, "species": "Arhopala ganesa", "common_name": "Tailless Bushblue", "observed_on": "2026-12-31", "lat": 27.76749, "lon": 85.46707, "place_guess": "Gagalphedi, Bagmati Province 44600, Nepal", "geoprivacy": null, "license_code": null, "uri": "https://www.inaturalist.org/observations/422811961"},
+      {"inat_id": 422752028, "species": "Vanessa indica", "common_name": "Indian Red Admiral", "observed_on": "2026-12-31", "lat": 28.2003, "lon": 83.94404, "place_guess": "Pumdi Bhumdi, Gandaki Province, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/422752028"},
       {"inat_id": 421912171, "species": "Orsotriaena medus", "common_name": "Smooth-eyed Bushbrown", "observed_on": "2026-12-26", "lat": 28.18796, "lon": 83.99087, "place_guess": "5XQR+6HH, Pokhara, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by", "uri": "https://www.inaturalist.org/observations/421912171"},
       {"inat_id": 421631360, "species": "Cyrestis thyodamas", "common_name": "Common Mapwing", "observed_on": "2026-12-24", "lat": 28.33023, "lon": 83.87347, "place_guess": "8VHF+G8H, Lwang Ghalel, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by", "uri": "https://www.inaturalist.org/observations/421631360"},
       {"inat_id": 421485211, "species": "Aglais caschmirensis", "common_name": "Indian Tortoiseshell", "observed_on": "2026-12-23", "lat": 27.709, "lon": 85.22313, "place_guess": "Bagmati, NP-MM, NP", "geoprivacy": "obscured", "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/421485211"},
@@ -183,9 +185,7 @@
       {"inat_id": 419114864, "species": "Aglais caschmirensis", "common_name": "Indian Tortoiseshell", "observed_on": "2026-12-06", "lat": 27.78318, "lon": 85.38175, "place_guess": "Q9MJ+7PC, Budhanilkantha, Bagmati Province 44606, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/419114864"},
       {"inat_id": 418905654, "species": "Junonia iphita", "common_name": "Chocolate Pansy", "observed_on": "2026-12-06", "lat": 28.23475, "lon": 84.09687, "place_guess": "63MW+RW5, Thumako Danda, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418905654"},
       {"inat_id": 418727356, "species": "Pieris canidia", "common_name": "Indian Cabbage White", "observed_on": "2026-12-05", "lat": 27.43094, "lon": 85.032, "place_guess": "C2JJ+CQ5, Hetauda, Bagmati Province 44107, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418727356"},
-      {"inat_id": 418709732, "species": "Orsotriaena medus", "common_name": "Smooth-eyed Bushbrown", "observed_on": "2026-12-05", "lat": 28.23419, "lon": 84.0974, "place_guess": "63MW+RW5, Thumako Danda, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418709732"},
-      {"inat_id": 418709646, "species": "Jamides celeno", "common_name": "Common Cerulean", "observed_on": "2026-12-05", "lat": 28.23415, "lon": 84.0974, "place_guess": "63MW+RW5, Thumako Danda, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418709646"},
-      {"inat_id": 418709932, "species": "Pelopidas assamensis", "common_name": "Great Swift", "observed_on": "2026-12-05", "lat": 28.23415, "lon": 84.09742, "place_guess": "63MX+G2M, Thumako Danda, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418709932"}
+      {"inat_id": 418709732, "species": "Orsotriaena medus", "common_name": "Smooth-eyed Bushbrown", "observed_on": "2026-12-05", "lat": 28.23419, "lon": 84.0974, "place_guess": "63MW+RW5, Thumako Danda, Gandaki Province 33700, Nepal", "geoprivacy": null, "license_code": "cc-by-nc", "uri": "https://www.inaturalist.org/observations/418709732"}
     ]
   }
 }
